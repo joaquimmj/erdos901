@@ -1,1 +1,3 @@
 ../../constructions/product147.txt: n=6, 147 edges, 21 vertices; radius 2: 20 orbits of 3 deleted edges
+[4s] orbit 1/20: 5760 proper colourings, no repair
+done: 20 orbits, 0 repairs

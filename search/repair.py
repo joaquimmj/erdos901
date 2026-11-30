@@ -41,24 +41,26 @@ cand = [s for s in combinations(range(v), n)]
 cm = np.array([mask(s) for s in cand], dtype=np.int64); full = (1 << v) - 1
 
 def mono_bits(colours, masks):
-    """for each n-set, the colourings (indices into colours) in which it is monochromatic, as ints"""
-    out = []
-    for x in masks:
-        b = ((colours & x) == 0) | ((colours & x) == x)
-        out.append(int.from_bytes(np.packbits(b, bitorder="little").tobytes(), "little"))
-    return out
+    """for each n-set, the colourings in which it is monochromatic (as int bitsets),
+    and for each colouring the n-sets monochromatic in it"""
+    out, B = [], np.zeros((len(masks), len(colours)), bool)
+    for i, x in enumerate(masks):
+        B[i] = ((colours & x) == 0) | ((colours & x) == x)
+        out.append(int.from_bytes(np.packbits(B[i], bitorder="little").tobytes(), "little"))
+    return out, [np.flatnonzero(B[:, c]).tolist() for c in range(len(colours))]
 
-def cover(P, sets, depth):
+def cover(P, sets, depth, opts):
     """can `depth` n-sets (bit masks over P) cover every colouring of P?  returns the choice or None"""
     if P == 0: return []
     if depth == 0: return None
     best = None
-    for c in iter_bits(P, 40):                 # most constrained colouring among a sample
-        opts = [i for i, b in enumerate(sets) if b >> c & 1]
-        if best is None or len(opts) < len(best): best = opts
+    for c in iter_bits(P, 200):                # most constrained colouring among a sample
+        if best is None or len(opts[c]) < len(best): best = opts[c]
         if len(best) <= 1: break
+    if depth == 1:
+        return next(([i] for i in best if sets[i] & P == P), None)
     for i in best:
-        r = cover(P & ~sets[i], sets, depth - 1)
+        r = cover(P & ~sets[i], sets, depth - 1, opts)
         if r is not None: return [i] + r
     return None
 
@@ -74,9 +76,9 @@ for j, D in enumerate(reps):
     for e in keep:
         x = mask(e); bad |= ((col & x) == 0) | ((col & x) == x)
     colours = col[~bad]                                # proper colourings of the kept edges
-    sets = mono_bits(colours, cm)
+    sets, opts = mono_bits(colours, cm)
     P = (1 << len(colours)) - 1
-    r = cover(P, sets, k)
+    r = cover(P, sets, k, opts)
     if r is not None:
         found += 1; new = [cand[i] for i in r]
         H = [frozenset(e) for e in keep] + [frozenset(s) for s in new]

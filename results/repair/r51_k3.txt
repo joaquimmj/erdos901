@@ -1,1 +1,6 @@
 ../../constructions/aht51.txt: n=5, 51 edges, 17 vertices; radius 3: 65 orbits of 4 deleted edges
+[2s] orbit 1/65: 1975 proper colourings, no repair
+[44s] orbit 21/65: 1725 proper colourings, no repair
+[85s] orbit 41/65: 1697 proper colourings, no repair
+[127s] orbit 61/65: 2048 proper colourings, no repair
+done: 65 orbits, 0 repairs
