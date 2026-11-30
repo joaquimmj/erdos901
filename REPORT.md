@@ -428,3 +428,18 @@ Conséquence : **aucun hypergraphe 5-uniforme non 2-coloriable à 50 arêtes n'e
 Échanges exacts sur les meilleurs états à 50 arêtes de la recherche locale (v = 14 et 15, 2 arêtes enlevées puis 2 ajoutées, tous les choix) : aucun ne devient non 2-coloriable.
 
 **m(n, v) exact par ILP de couverture** (`search/exact_cover.py`) : retrouve m(4, 8) = 35, m(4, 9) = 26, m(5, 11) = 66. m(5, 12) = 66 (borne inférieure par comptage : une 5-partie n'est monochrome que dans 14 des 924 colorations 6-6 ; borne supérieure certifiée plus haut).
+
+**Lot ILP exact (run 46334705416, 5 h 25 par cas, HiGHS seul, sans certificat indépendant)** :
+
+| Cas | Résultat |
+|---|---|
+| m(4, 10) | **= 25** (optimal prouvé ; la descente donnait ≤ 25) |
+| m(4, 11) | = 23 |
+| m(4, 12) | ∈ [21, 23] |
+| m(5, 12) | = 66 (confirme le comptage) |
+| m(5, 13) | **≥ 50** (borne sup. 65) |
+| m(5, 14) | ≥ 49 (borne sup. 65) |
+| m(5, 15), m(5, 16) | ≥ 39 seulement |
+| m(6, 13), m(6, 14) | ≥ 218, ≥ 215 |
+
+Conséquence de m(5, 13) ≥ 50 : un hypergraphe 5-uniforme non 2-coloriable à moins de 50 arêtes a au moins 14 sommets. Passer à 51 pour v = 13 dirait qu'un 50 a au moins 14 sommets ; il faudrait plus de 6 h ou un meilleur encodage (cassage de symétrie). Nouveauté non vérifiée : Grill–Linzmayer donnent des bornes inférieures de m(5, v) pour d'autres v.
