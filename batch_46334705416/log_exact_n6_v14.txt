@@ -1,0 +1,1 @@
+m(6,14): status 1 (Time limit reached. (HiGHS Status 13: Time limit reached)); best 281, lower bound 215.00
