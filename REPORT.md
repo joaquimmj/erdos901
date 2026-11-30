@@ -445,3 +445,13 @@ Conséquence : **aucun hypergraphe 5-uniforme non 2-coloriable à 50 arêtes n'e
 Conséquence de m(5, 13) ≥ 50 : un hypergraphe 5-uniforme non 2-coloriable à moins de 50 arêtes a au moins 14 sommets. Passer à 51 pour v = 13 dirait qu'un 50 a au moins 14 sommets ; il faudrait plus de 6 h ou un meilleur encodage (cassage de symétrie). Nouveauté non vérifiée : Grill–Linzmayer donnent des bornes inférieures de m(5, v) pour d'autres v.
 
 **Découpage par degré minimal (« cubes »)** : pour prouver m(n, v) > K, on traite séparément chaque valeur d du plus petit degré (le sommet v − 1 a degré d, tous les autres au moins d), avec la contrainte « toutes les paires couvertes » (valide quand m(n, v − 1) > K). Calibrage : m(4, 10) > 24 prouvé cube par cube, d = 2 à 9, chaque cube infaisable en 1 à 5 min (seconde preuve de m(4, 10) = 25 ; l'ILP non découpé n'avait pas conclu en 10 min). Lancé pour m(5, 13) > 50 (d = 3 à 19, lot `batch/g`).
+
+### m(5, 13) ≥ 51 (30/11, HiGHS seul, vérification indépendante en cours)
+
+**Énoncé.** Tout hypergraphe 5-uniforme non 2-coloriable à au plus 50 arêtes a au moins 14 sommets.
+
+**Preuve.** Soit H un tel hypergraphe sur au plus 13 sommets. Comme m(5, 12) = 66 > 50 (comptage sur les colorations 6-6), H a exactement 13 sommets. Si deux sommets ne sont jamais dans une même arête, on les identifie : les arêtes restent de taille 5, leur nombre ne croît pas, et toute 2-coloration du nouvel hypergraphe donne une 2-coloration de H (réduction d'Agarwal), donc on obtient un hypergraphe non 2-coloriable à au plus 50 arêtes sur 12 sommets : impossible. Donc toutes les paires sont couvertes. L'ILP (`search/exact_cover.py --n 5 --v 13 --K 50 --pairs` : une variable par 5-partie, une contrainte par 2-coloration, au plus 50 arêtes, toutes les paires couvertes) est **infaisable** : HiGHS le prouve en 89 min (run 46400373705).
+
+Sans la contrainte des paires, HiGHS n'avait atteint que la borne 50 en 5 h 25. Variante avec degrés triés : pas de réponse en 5 h 25 ; SAT (CaDiCaL, totalisateur) : pas de réponse.
+
+**À faire avant d'y croire** : seconde implémentation indépendante (`verify/exact_cpsat.py`, OR-Tools CP-SAT, lancé sur GitHub) et découpage par degré minimal (`batch/g`). Nouveauté non vérifiée.
