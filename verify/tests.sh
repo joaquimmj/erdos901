@@ -66,5 +66,14 @@ with tempfile.TemporaryDirectory() as d:
     out = subprocess.run(["bash", "search/descend.sh", "3", "7", "9", "0", "90", d], capture_output=True, text=True).stdout
     assert "m(3,7) <= 7" in out, out
 print("ok  join optimum 23 for n=4; descent gives m(3,7) <= 7")
+# weighted products (general and symmetric), exact repairs, SAT pruning
+run = lambda *a: subprocess.run([sys.executable, *a], check=True, capture_output=True, text=True).stdout
+assert "cost 1163" in run("search/wprod.py", "--n", "8", "--weights", "5,3,3,1,1,1,1,1,1")
+assert "cost 421" in run("search/sym.py", "--n", "7", "--heavy", "5", "--pairs", "7")
+assert "0 repairs" in run("search/repair.py", "constructions/aht51.txt", "--group", "groups/aht51_aut.json", "--radius", "1")
+with tempfile.TemporaryDirectory() as d:
+    open(d + "/f.txt", "w").write("0 1 2\n0 3 4\n0 5 6\n1 3 5\n1 4 6\n2 3 6\n2 4 5\n0 1 3\n")
+    assert "seed 0: 7 edges" in run("search/prune.py", d + "/f.txt", "--out", d)
+print("ok  weighted products 1163 and 421, no radius-1 repair of the 51, pruning finds the Fano plane")
 print("ALL TESTS PASSED")
 EOF
