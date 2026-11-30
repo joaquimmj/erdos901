@@ -443,3 +443,5 @@ Conséquence : **aucun hypergraphe 5-uniforme non 2-coloriable à 50 arêtes n'e
 | m(6, 13), m(6, 14) | ≥ 218, ≥ 215 |
 
 Conséquence de m(5, 13) ≥ 50 : un hypergraphe 5-uniforme non 2-coloriable à moins de 50 arêtes a au moins 14 sommets. Passer à 51 pour v = 13 dirait qu'un 50 a au moins 14 sommets ; il faudrait plus de 6 h ou un meilleur encodage (cassage de symétrie). Nouveauté non vérifiée : Grill–Linzmayer donnent des bornes inférieures de m(5, v) pour d'autres v.
+
+**Découpage par degré minimal (« cubes »)** : pour prouver m(n, v) > K, on traite séparément chaque valeur d du plus petit degré (le sommet v − 1 a degré d, tous les autres au moins d), avec la contrainte « toutes les paires couvertes » (valide quand m(n, v − 1) > K). Calibrage : m(4, 10) > 24 prouvé cube par cube, d = 2 à 9, chaque cube infaisable en 1 à 5 min (seconde preuve de m(4, 10) = 25 ; l'ILP non découpé n'avait pas conclu en 10 min). Lancé pour m(5, 13) > 50 (d = 3 à 19, lot `batch/g`).
