@@ -415,8 +415,16 @@ Calibrage : 126 (exact, toutes les 5-parties) et 66 (valeur connue) sont retrouv
 | 51 (n = 5) | 1 | 6 | 0 (confirme Agarwal) |
 | 51 (n = 5) | **2** | 19 | **0** ; aussi avec un sommet nouveau commun aux deux arêtes ajoutées (les 20 825 triplets) |
 | 23 (n = 4) | 2 | 55 | 0 (attendu : m(4) = 23) |
+| 51 (n = 5) | **3** | 65 | **0** (sur les 17 sommets) |
+| 51 (n = 5) | **4** | 214 | **0** (sur les 17 sommets ; 16 machines GitHub, run 46333993182) |
 | 147 (n = 6) | 1 | 4 | 0 |
+| 147 (n = 6) | 2 | 20 | 0 |
+| 147 (n = 6) | 3 | 117 | 0 (sur ses 21 sommets ; 4 machines GitHub) |
 
-Conséquence : **aucun hypergraphe 5-uniforme non 2-coloriable à 50 arêtes n'est à distance 2 du 51** (3 arêtes enlevées, 2 ajoutées, sur ses 17 sommets ou avec un sommet de plus). Agarwal n'avait pas conclu au rayon 2. Une arête ajoutée qui contient seule un sommet nouveau ne sert à rien (on colore ce sommet contre elle), d'où la restriction sans perte.
+Conséquence : **aucun hypergraphe 5-uniforme non 2-coloriable à 50 arêtes n'est à distance 2 du 51**, et aucun à distance 3 ou 4 qui garde ses 17 sommets (3 arêtes enlevées, 2 ajoutées, sur ses 17 sommets ou avec un sommet de plus). Agarwal n'avait pas conclu au rayon 2. Une arête ajoutée qui contient seule un sommet nouveau ne sert à rien (on colore ce sommet contre elle), d'où la restriction sans perte.
 
 `search/prune.py` (élagage par noyau UNSAT) : le 23, le 51, le 147 et le 1163 sont arête-critiques (aucune arête superflue), et aucun n'a de paire de sommets jamais ensemble (pas de fusion à la Agarwal possible).
+
+Échanges exacts sur les meilleurs états à 50 arêtes de la recherche locale (v = 14 et 15, 2 arêtes enlevées puis 2 ajoutées, tous les choix) : aucun ne devient non 2-coloriable.
+
+**m(n, v) exact par ILP de couverture** (`search/exact_cover.py`) : retrouve m(4, 8) = 35, m(4, 9) = 26, m(5, 11) = 66. m(5, 12) = 66 (borne inférieure par comptage : une 5-partie n'est monochrome que dans 14 des 924 colorations 6-6 ; borne supérieure certifiée plus haut).
