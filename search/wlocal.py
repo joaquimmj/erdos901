@@ -20,6 +20,9 @@ ap.add_argument("--ilp", type=float, default=10, help="seconds per skeleton ILP"
 a = ap.parse_args(); rng = random.Random(a.seed)
 wprod.M.update({int(k): int(v) for k, v in (x.split(":") for x in a.known.split(",") if x)})
 t0 = time.time()
+for q in range(5, a.n):          # bounds below n not given: the published recurrences
+    recur.m.update(wprod.M if 'wprod' in globals() else M)
+    (wprod.M if 'wprod' in globals() else M).setdefault(q, min(recur.candidates(q))[0])
 for n in range(a.n, a.to + 1):
     recur.m.update(wprod.M); pub = wprod.M.get(n)
     best, how = min(recur.candidates(n)); best = min(best, pub or best)

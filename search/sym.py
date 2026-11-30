@@ -72,6 +72,9 @@ if __name__ == "__main__":
     if a.chain:      # n = a.n .. a.chain, heavy multisets of size <= --hmax, pairs <= n + 2, singles <= --smax
         import time, recur
         t0 = time.time()
+        for q in range(5, a.n):          # bounds below n not given: the published recurrences
+            recur.m.update(wprod.M if 'wprod' in globals() else M)
+            (wprod.M if 'wprod' in globals() else M).setdefault(q, min(recur.candidates(q))[0])
         for n in range(a.n, a.chain + 1):
             recur.m.update(M); best = min(min(recur.candidates(n))[0], M.get(n, 10 ** 30)); how = "known"
             for hn in range(0, a.hmax + 1):
