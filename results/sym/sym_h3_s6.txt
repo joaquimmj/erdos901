@@ -1,0 +1,3 @@
+[6s] n=5 best 51 (published 51) known
+[31s] n=6 best 147 (published 147) known
+[107s] n=7 best 421 (published 421) known
