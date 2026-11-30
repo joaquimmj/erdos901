@@ -1,0 +1,5 @@
+../../constructions/seymour_toft.txt: n=4, 23 edges, 11 vertices; radius 2: 55 orbits of 3 deleted edges
+[0s] orbit 1/55: 48 proper colourings, no repair
+[0s] orbit 21/55: 28 proper colourings, no repair
+[0s] orbit 41/55: 76 proper colourings, no repair
+done: 55 orbits, 0 repairs

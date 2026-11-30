@@ -1,0 +1,1 @@
+../../constructions/product147.txt: n=6, 147 edges, 21 vertices; radius 2: 20 orbits of 3 deleted edges
