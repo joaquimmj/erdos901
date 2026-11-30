@@ -5,3 +5,4 @@
 [447s] n=9 best 2401 (published 2401) known
 [1035s] n=10 best 7803 (published 7803) known
 [1937s] n=11 best 21568 (published 25449) known
+[3205s] n=12 best 55223 (published 55223) known
