@@ -405,3 +405,18 @@ Nombre minimal d'arêtes trouvé pour un hypergraphe 5-uniforme non 2-coloriable
 | m(5, v) ≤ | 126 | 66 | 66 | 65 | 65 | 61 | 57 | 51 | 51 |
 
 Calibrage : 126 (exact, toutes les 5-parties) et 66 (valeur connue) sont retrouvés par les 4 graines ; 51 à v = 17 par 2 graines sur 4. Ce sont des bornes supérieures heuristiques ; aucune borne inférieure n'est calculée ici, et Linzmayer–Grill (non publié) ont peut-être déjà ces valeurs.
+
+## Réparations exactes autour des records (30/11)
+
+`search/repair.py` : on supprime k + 1 arêtes d'un hypergraphe non 2-coloriable H (à automorphisme près) et on cherche k nouvelles n-parties qui rendent le tout de nouveau non 2-coloriable, donc avec |H| − 1 arêtes. Les colorations propres restantes sont énumérées par force brute, puis une recherche exacte de couverture (colorations comme bits) teste toutes les façons d'en ajouter k. Contrôles : retrouve l'arête redondante de « Fano + une droite » (rayon 0) et 21 réparations au rayon 2 sur le même exemple ; au rayon 1 sur le 51, retrouve le résultat d'Agarwal (aucune réparation ; 6 orbites de paires d'arêtes sous le groupe d'ordre 322 560).
+
+| Hypergraphe | Rayon | Orbites testées | Réparations |
+|---|---|---|---|
+| 51 (n = 5) | 1 | 6 | 0 (confirme Agarwal) |
+| 51 (n = 5) | **2** | 19 | **0** ; aussi avec un sommet nouveau commun aux deux arêtes ajoutées (les 20 825 triplets) |
+| 23 (n = 4) | 2 | 55 | 0 (attendu : m(4) = 23) |
+| 147 (n = 6) | 1 | 4 | 0 |
+
+Conséquence : **aucun hypergraphe 5-uniforme non 2-coloriable à 50 arêtes n'est à distance 2 du 51** (3 arêtes enlevées, 2 ajoutées, sur ses 17 sommets ou avec un sommet de plus). Agarwal n'avait pas conclu au rayon 2. Une arête ajoutée qui contient seule un sommet nouveau ne sert à rien (on colore ce sommet contre elle), d'où la restriction sans perte.
+
+`search/prune.py` (élagage par noyau UNSAT) : le 23, le 51, le 147 et le 1163 sont arête-critiques (aucune arête superflue), et aucun n'a de paire de sommets jamais ensemble (pas de fusion à la Agarwal possible).

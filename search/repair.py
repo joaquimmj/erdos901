@@ -16,15 +16,16 @@ import hg
 
 ap = argparse.ArgumentParser()
 ap.add_argument("edges"); ap.add_argument("--group", required=True)
-ap.add_argument("--radius", type=int, default=1)
+ap.add_argument("--radius", type=int, default=1, help="number of n-sets added")
+ap.add_argument("--delete", type=int, help="number of edges deleted (default radius + 1); also for 2-colourable states")
 a = ap.parse_args()
 E = sorted(tuple(sorted(e)) for e in hg.read_edges(a.edges)); n = len(E[0]); m = len(E)
 v = 1 + max(map(max, E)); idx = {e: i for i, e in enumerate(E)}
 gens = json.load(open(a.group))["generators"]
 eperm = [[idx[tuple(sorted(p[x] for x in e))] for e in E] for p in gens]
-k = a.radius
+k = a.radius; d = a.delete if a.delete is not None else k + 1
 seen, reps = set(), []                         # orbits of (k+1)-sets of edges, by closure
-for D in combinations(range(m), k + 1):
+for D in combinations(range(m), d):
     if D in seen: continue
     reps.append(D); stack = [D]; seen.add(D)
     while stack:
@@ -32,7 +33,7 @@ for D in combinations(range(m), k + 1):
         for q in eperm:
             Y = tuple(sorted(q[i] for i in X))
             if Y not in seen: seen.add(Y); stack.append(Y)
-print(f"{a.edges}: n={n}, {m} edges, {v} vertices; radius {k}: {len(reps)} orbits of {k+1} deleted edges", flush=True)
+print(f"{a.edges}: n={n}, {m} edges, {v} vertices; radius {k}: {len(reps)} orbits of {d} deleted edges", flush=True)
 
 col = np.arange(1 << (v - 1), dtype=np.int64) << 1        # vertex 0 red (bit 0 = 0 means red? no: 0 = red)
 mask = lambda s: sum(1 << x for x in s)
