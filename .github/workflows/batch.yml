@@ -14,36 +14,28 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-          - { name: join_n7_r2_w11, cmd: "python3 search/join.py --n 7 --r 2 --w 11 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r2_w12, cmd: "python3 search/join.py --n 7 --r 2 --w 12 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r2_w13, cmd: "python3 search/join.py --n 7 --r 2 --w 13 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r2_w14, cmd: "python3 search/join.py --n 7 --r 2 --w 14 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r2_w15, cmd: "python3 search/join.py --n 7 --r 2 --w 15 --target 420 --time 19000 --out out" }
-          - { name: join_n5_r2_w12, cmd: "python3 search/join.py --n 5 --r 2 --w 12 --target 50 --time 19000 --out out" }
-          - { name: join_n5_r2_w13, cmd: "python3 search/join.py --n 5 --r 2 --w 13 --target 50 --time 19000 --out out" }
-          - { name: join_n5_r3_w12, cmd: "python3 search/join.py --n 5 --r 3 --w 12 --target 50 --time 19000 --out out" }
-          - { name: join_n7_r4_w14, cmd: "python3 search/join.py --n 7 --r 4 --w 14 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r5_w11, cmd: "python3 search/join.py --n 7 --r 5 --w 11 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r5_w12, cmd: "python3 search/join.py --n 7 --r 5 --w 12 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r5_w13, cmd: "python3 search/join.py --n 7 --r 5 --w 13 --target 420 --time 19000 --out out" }
-          - { name: join_n6_r2_w11, cmd: "python3 search/join.py --n 6 --r 2 --w 11 --target 146 --time 19000 --out out" }
-          - { name: join_n6_r2_w12, cmd: "python3 search/join.py --n 6 --r 2 --w 12 --target 146 --time 19000 --out out" }
-          - { name: join_n6_r3_w13, cmd: "python3 search/join.py --n 6 --r 3 --w 13 --target 146 --time 19000 --out out" }
-          - { name: join_n6_r4_w13, cmd: "python3 search/join.py --n 6 --r 4 --w 13 --target 146 --time 19000 --out out" }
-          - { name: join_n8_r2_w12, cmd: "python3 search/join.py --n 8 --r 2 --w 12 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r2_w13, cmd: "python3 search/join.py --n 8 --r 2 --w 13 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r2_w14, cmd: "python3 search/join.py --n 8 --r 2 --w 14 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r2_w15, cmd: "python3 search/join.py --n 8 --r 2 --w 15 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r4_w12, cmd: "python3 search/join.py --n 8 --r 4 --w 12 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r4_w13, cmd: "python3 search/join.py --n 8 --r 4 --w 13 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r4_w14, cmd: "python3 search/join.py --n 8 --r 4 --w 14 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r5_w12, cmd: "python3 search/join.py --n 8 --r 5 --w 12 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r6_w12, cmd: "python3 search/join.py --n 8 --r 6 --w 12 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r5_w13, cmd: "python3 search/join.py --n 8 --r 5 --w 13 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r6_w13, cmd: "python3 search/join.py --n 8 --r 6 --w 13 --target 1211 --time 19000 --out out" }
-          - { name: cegar_fano_f11, cmd: "python3 groups/gen.py out/g && python3 search/cegar.py --n 5 --v 18 --group-file out/g/fano_f11.json --record 51 --time 19000 --iter-time 1800 --out out" }
-          - { name: cegar_fano_f12, cmd: "python3 groups/gen.py out/g && python3 search/cegar.py --n 5 --v 19 --group-file out/g/fano_f12.json --record 51 --time 19000 --iter-time 1800 --out out" }
-          - { name: cegar_fano_f13, cmd: "python3 groups/gen.py out/g && python3 search/cegar.py --n 5 --v 20 --group-file out/g/fano_f13.json --record 51 --time 19000 --iter-time 1800 --out out" }
+          - { name: sym_n13, cmd: "python3 search/sym.py --n 13 --chain 13 --hmax 3 --smax 8 --time 60 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563" }
+          - { name: sym_n14, cmd: "python3 search/sym.py --n 14 --chain 14 --hmax 3 --smax 8 --time 60 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563" }
+          - { name: sym_n15, cmd: "python3 search/sym.py --n 15 --chain 15 --hmax 3 --smax 8 --time 60 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563" }
+          - { name: sym_n16, cmd: "python3 search/sym.py --n 16 --chain 16 --hmax 3 --smax 8 --time 60 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563" }
+          - { name: sym_n17, cmd: "python3 search/sym.py --n 17 --chain 17 --hmax 3 --smax 8 --time 60 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563" }
+          - { name: sym_n18, cmd: "python3 search/sym.py --n 18 --chain 18 --hmax 3 --smax 8 --time 60 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563" }
+          - { name: sym_n19, cmd: "python3 search/sym.py --n 19 --chain 19 --hmax 3 --smax 8 --time 60 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563" }
+          - { name: sym_n20, cmd: "python3 search/sym.py --n 20 --chain 20 --hmax 3 --smax 8 --time 60 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563" }
+          - { name: sym_n21, cmd: "python3 search/sym.py --n 21 --chain 21 --hmax 3 --smax 8 --time 60 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563" }
+          - { name: sym_n22, cmd: "python3 search/sym.py --n 22 --chain 22 --hmax 3 --smax 8 --time 60 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563" }
+          - { name: sym_n23, cmd: "python3 search/sym.py --n 23 --chain 23 --hmax 3 --smax 8 --time 60 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563" }
+          - { name: sym_n24, cmd: "python3 search/sym.py --n 24 --chain 24 --hmax 3 --smax 8 --time 60 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563" }
+          - { name: wlocal_n15, cmd: "python3 search/wlocal.py --n 15 --to 15 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563 --seconds 19000 --seed 15" }
+          - { name: wlocal_n16, cmd: "python3 search/wlocal.py --n 16 --to 16 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563 --seconds 19000 --seed 16" }
+          - { name: wlocal_n17, cmd: "python3 search/wlocal.py --n 17 --to 17 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563 --seconds 19000 --seed 17" }
+          - { name: wlocal_n18, cmd: "python3 search/wlocal.py --n 18 --to 18 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563 --seconds 19000 --seed 18" }
+          - { name: wlocal_n19, cmd: "python3 search/wlocal.py --n 19 --to 19 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563 --seconds 19000 --seed 19" }
+          - { name: wlocal_n20, cmd: "python3 search/wlocal.py --n 20 --to 20 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563 --seconds 19000 --seed 20" }
+          - { name: wlocal_n21, cmd: "python3 search/wlocal.py --n 21 --to 21 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563 --seconds 19000 --seed 21" }
+          - { name: wlocal_n22, cmd: "python3 search/wlocal.py --n 22 --to 22 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563 --seconds 19000 --seed 22" }
+          - { name: wlocal_n23, cmd: "python3 search/wlocal.py --n 23 --to 23 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563 --seconds 19000 --seed 23" }
+          - { name: wlocal_n24, cmd: "python3 search/wlocal.py --n 24 --to 24 --known 8:1163,11:21568,13:182064,14:426775,17:10105016,19:61059814,22:1395535872,23:3396112693,24:6704463563 --seconds 19000 --seed 24" }
     steps:
       - uses: actions/checkout@v4
       - run: pip install numpy scipy python-sat && make
