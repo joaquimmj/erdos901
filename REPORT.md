@@ -385,9 +385,9 @@ Lancé avec cette version :
 | 13 | 200889 | **182064** | 8, 5, 5, 3 et six sommets |
 | 14 | 528218 | **426775** | 9, 5, 5, 3, 2 et sept sommets |
 | 17 | 10375782 | **9233502** | 7, 7, 5, 5, 5, 5, 4, 3, 3, 3 et trois sommets (recherche sur les poids, lot `batch/e`) |
-| 19 | aucune (69295337 par leurs récurrences) | **61059814** | 9, 9, 5, 5, 5, 5 et quatre sommets |
-| 22 | aucune (1605775675 par leurs récurrences) | **1395535872** | Abbott–Moser 3·m(11)² |
-| 23 | aucune (4128022710 par leurs récurrences) | **3396112693** | 14, 9, 9, 5, 4 et quatre sommets |
+| 19 | aucune (69295337 par leurs récurrences) | **58416558** | 9, 9, 7, 5, 5, 5, 5 et six sommets (lot `batch/h`) |
+| 22 | aucune (1605775675 par leurs récurrences) | **1364599064** | 13, 9, 9, 4, 3, 2 et sept sommets (lot `batch/h`) |
+| 23 | aucune (4128022710 par leurs récurrences) | **3246227867** | 14, 9, 9, 5, 3, 2, 2 et six sommets (lot `batch/h`) |
 | 24 | aucune (6986938812 par leurs récurrences) | **6704463563** | Abbott–Moser m(3)⁸·m(8) |
 
 Balayages : jusqu'à 6 composantes de poids ≥ 2 et jusqu'à 10 sommets isolés ; lignes retenues dans `results/wprod/merged.txt`. Second tour (`r2_*.txt`) : jusqu'à 8 composantes lourdes pour n ≤ 10 et 7 pour n ≤ 16, sans autre amélioration. n = 5, 6, 7, 9, 10, 12, 15, 16 : pas d'amélioration dans cette plage. Les bornes pour n = 13, 14, 17 utilisent m(8) ≤ 1163.
