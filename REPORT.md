@@ -446,7 +446,7 @@ Conséquence de m(5, 13) ≥ 50 : un hypergraphe 5-uniforme non 2-coloriable à 
 
 **Découpage par degré minimal (« cubes »)** : pour prouver m(n, v) > K, on traite séparément chaque valeur d du plus petit degré (le sommet v − 1 a degré d, tous les autres au moins d), avec la contrainte « toutes les paires couvertes » (valide quand m(n, v − 1) > K). Calibrage : m(4, 10) > 24 prouvé cube par cube, d = 2 à 9, chaque cube infaisable en 1 à 5 min (seconde preuve de m(4, 10) = 25 ; l'ILP non découpé n'avait pas conclu en 10 min). Lancé pour m(5, 13) > 50 (d = 3 à 19, lot `batch/g`).
 
-### m(5, 13) ≥ 51 (30/11, HiGHS seul, vérification indépendante en cours)
+### m(5, 13) ≥ 51 (30/11, deux preuves HiGHS ; vérification par un autre solveur en cours)
 
 **Énoncé.** Tout hypergraphe 5-uniforme non 2-coloriable à au plus 50 arêtes a au moins 14 sommets.
 
@@ -454,6 +454,6 @@ Conséquence de m(5, 13) ≥ 50 : un hypergraphe 5-uniforme non 2-coloriable à 
 
 Sans la contrainte des paires, HiGHS n'avait atteint que la borne 50 en 5 h 25. Variante avec degrés triés : pas de réponse en 5 h 25 ; SAT (CaDiCaL, totalisateur) : pas de réponse.
 
-**Seconde preuve, en cours (HiGHS, autre formulation)** : découpage par degré minimal d (run 46404865032) : les cubes d = 3 à 17 et d = 19 sont infaisables (la plupart en moins d'une minute, d = 17 en 12 min, d = 19 en 21 min) ; d = 18 n'a pas conclu en 5 h 25, il est relancé découpé par nombre exact d'arêtes (47 à 50, lot `batch/j`).
+**Seconde preuve, en cours (HiGHS, autre formulation)** : découpage par degré minimal d (run 46404865032) : les cubes d = 3 à 17 et d = 19 sont infaisables (la plupart en moins d'une minute, d = 17 en 12 min, d = 19 en 21 min) ; d = 18 n'a pas conclu en 5 h 25 ; découpé par nombre exact d'arêtes (47 à 50 ; avec degré minimal 18, 5|E| ≥ 13 × 18 impose |E| ≥ 47), les quatre cas sont infaisables (1 à 22 min, lot `batch/j`). **Seconde preuve complète** (même solveur, formulation différente).
 
 **À faire avant d'y croire** : seconde implémentation indépendante (`verify/exact_cpsat.py`, OR-Tools CP-SAT, lancé sur GitHub) et découpage par degré minimal (`batch/g`). Nouveauté non vérifiée.
