@@ -188,7 +188,7 @@ states/state_n5_v14_K50_s0.txt: n=5, 50 edges, 14 vertices; radius 3: 19600 orbi
 [322s] orbit 3721/19600: 543 proper colourings, no repair
 [323s] orbit 3741/19600: 532 proper colourings, no repair
 [325s] orbit 3761/19600: 543 proper colourings, no repair
-[325s] orbit 3781/19600: 552 proper colourings, no repair
+[327s] orbit 3781/19600: 552 proper colourings, no repair
 [326s] orbit 3801/19600: 542 proper colourings, no repair
 [328s] orbit 3821/19600: 516 proper colourings, no repair
 [330s] orbit 3841/19600: 526 proper colourings, no repair
@@ -236,3 +236,4 @@ states/state_n5_v14_K50_s0.txt: n=5, 50 edges, 14 vertices; radius 3: 19600 orbi
 [403s] orbit 4681/19600: 528 proper colourings, no repair
 [404s] orbit 4701/19600: 547 proper colourings, no repair
 [406s] orbit 4721/19600: 557 proper colourings, no repair
+[408s] orbit 4741/19600: 549 proper colourings, no repair
