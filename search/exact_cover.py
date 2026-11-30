@@ -14,6 +14,7 @@ ap.add_argument("--n", type=int, required=True); ap.add_argument("--v", type=int
 ap.add_argument("--time", type=float, default=600)
 ap.add_argument("--K", type=int, help="look only for hypergraphs with at most K edges (infeasible: m(n,v) > K)")
 ap.add_argument("--sym", action="store_true", help="vertex degrees non-increasing (valid symmetry breaking)")
+ap.add_argument("--exact", action="store_true", help="exactly K edges (to split a cube by edge count)")
 ap.add_argument("--mindeg", type=int, help="cube: vertex v-1 has degree exactly d, every vertex at least d")
 ap.add_argument("--pairs", action="store_true", help="every pair covered: valid only when m(n, v-1) > K")
 a = ap.parse_args(); n, v = a.n, a.v
@@ -23,7 +24,7 @@ A = ((c[:, None] & S) == S) | ((c[:, None] & S) == 0)
 A = np.unique(A, axis=0)
 cons = [LinearConstraint(csr_matrix(A).astype(float), lb=1, ub=np.inf)]
 inc = ((S[None, :] >> np.arange(v)[:, None]) & 1).astype(float)          # vertex x in set f
-if a.K: cons.append(LinearConstraint(np.ones((1, len(S))), lb=0, ub=a.K))
+if a.K: cons.append(LinearConstraint(np.ones((1, len(S))), lb=a.K if a.exact else 0, ub=a.K))
 if a.sym: cons.append(LinearConstraint(inc[:-1] - inc[1:], lb=0, ub=np.inf))
 if a.mindeg is not None:
     cons.append(LinearConstraint(inc, lb=a.mindeg, ub=np.inf))
