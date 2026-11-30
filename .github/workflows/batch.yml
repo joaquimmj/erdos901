@@ -14,36 +14,11 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-          - { name: join_n7_r2_w11, cmd: "python3 search/join.py --n 7 --r 2 --w 11 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r2_w12, cmd: "python3 search/join.py --n 7 --r 2 --w 12 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r2_w13, cmd: "python3 search/join.py --n 7 --r 2 --w 13 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r2_w14, cmd: "python3 search/join.py --n 7 --r 2 --w 14 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r2_w15, cmd: "python3 search/join.py --n 7 --r 2 --w 15 --target 420 --time 19000 --out out" }
-          - { name: join_n5_r2_w12, cmd: "python3 search/join.py --n 5 --r 2 --w 12 --target 50 --time 19000 --out out" }
-          - { name: join_n5_r2_w13, cmd: "python3 search/join.py --n 5 --r 2 --w 13 --target 50 --time 19000 --out out" }
-          - { name: join_n5_r3_w12, cmd: "python3 search/join.py --n 5 --r 3 --w 12 --target 50 --time 19000 --out out" }
-          - { name: join_n7_r4_w14, cmd: "python3 search/join.py --n 7 --r 4 --w 14 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r5_w11, cmd: "python3 search/join.py --n 7 --r 5 --w 11 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r5_w12, cmd: "python3 search/join.py --n 7 --r 5 --w 12 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r5_w13, cmd: "python3 search/join.py --n 7 --r 5 --w 13 --target 420 --time 19000 --out out" }
-          - { name: join_n6_r2_w11, cmd: "python3 search/join.py --n 6 --r 2 --w 11 --target 146 --time 19000 --out out" }
-          - { name: join_n6_r2_w12, cmd: "python3 search/join.py --n 6 --r 2 --w 12 --target 146 --time 19000 --out out" }
-          - { name: join_n6_r3_w13, cmd: "python3 search/join.py --n 6 --r 3 --w 13 --target 146 --time 19000 --out out" }
-          - { name: join_n6_r4_w13, cmd: "python3 search/join.py --n 6 --r 4 --w 13 --target 146 --time 19000 --out out" }
-          - { name: join_n8_r2_w12, cmd: "python3 search/join.py --n 8 --r 2 --w 12 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r2_w13, cmd: "python3 search/join.py --n 8 --r 2 --w 13 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r2_w14, cmd: "python3 search/join.py --n 8 --r 2 --w 14 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r2_w15, cmd: "python3 search/join.py --n 8 --r 2 --w 15 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r4_w12, cmd: "python3 search/join.py --n 8 --r 4 --w 12 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r4_w13, cmd: "python3 search/join.py --n 8 --r 4 --w 13 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r4_w14, cmd: "python3 search/join.py --n 8 --r 4 --w 14 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r5_w12, cmd: "python3 search/join.py --n 8 --r 5 --w 12 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r6_w12, cmd: "python3 search/join.py --n 8 --r 6 --w 12 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r5_w13, cmd: "python3 search/join.py --n 8 --r 5 --w 13 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r6_w13, cmd: "python3 search/join.py --n 8 --r 6 --w 13 --target 1211 --time 19000 --out out" }
-          - { name: cegar_fano_f11, cmd: "python3 groups/gen.py out/g && python3 search/cegar.py --n 5 --v 18 --group-file out/g/fano_f11.json --record 51 --time 19000 --iter-time 1800 --out out" }
-          - { name: cegar_fano_f12, cmd: "python3 groups/gen.py out/g && python3 search/cegar.py --n 5 --v 19 --group-file out/g/fano_f12.json --record 51 --time 19000 --iter-time 1800 --out out" }
-          - { name: cegar_fano_f13, cmd: "python3 groups/gen.py out/g && python3 search/cegar.py --n 5 --v 20 --group-file out/g/fano_f13.json --record 51 --time 19000 --iter-time 1800 --out out" }
+          - { name: cpsat_n5_v13_K50, cmd: "pip install ortools && python3 verify/exact_cpsat.py 5 13 50 19000" }
+          - { name: cpsat_n4_v10_K24, cmd: "pip install ortools && python3 verify/exact_cpsat.py 4 10 24 19000" }
+          - { name: highs_n5_v13_K50_rerun, cmd: "python3 search/exact_cover.py --n 5 --v 13 --K 50 --pairs --time 19500" }
+          - { name: highs_n5_v14_K50_p, cmd: "python3 search/exact_cover.py --n 5 --v 14 --K 50 --pairs --time 19500" }
+          - { name: highs_n5_v13_K51_p, cmd: "python3 search/exact_cover.py --n 5 --v 13 --K 51 --pairs --time 19500" }
     steps:
       - uses: actions/checkout@v4
       - run: pip install numpy scipy python-sat && make
