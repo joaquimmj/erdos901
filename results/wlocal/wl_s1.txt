@@ -13,3 +13,4 @@ HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
 HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
 [2012s] n=12 best 55223 (published 55223) known
 [2417s] n=13 best 182064 (published 200889) known
+[2821s] n=14 best 426775 (published 528218) known
