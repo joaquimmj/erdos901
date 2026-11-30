@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/runner/work/erdos901/erdos901/search/wlocal.py", line 25, in <module>
+    best, how = min(recur.candidates(n)); best = min(best, pub or best)
+                ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/erdos901/erdos901/search/recur.py", line 26, in candidates
+    yield aht(n, m[n - 2]), "Abbott-Hanson-Toft"
+                 ~^^^^^^^
+KeyError: 20

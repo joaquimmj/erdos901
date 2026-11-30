@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/runner/work/erdos901/erdos901/search/sym.py", line 76, in <module>
+    recur.m.update(M); best = min(min(recur.candidates(n))[0], M.get(n, 10 ** 30)); how = "known"
+                                  ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/erdos901/erdos901/search/recur.py", line 26, in candidates
+    yield aht(n, m[n - 2]), "Abbott-Hanson-Toft"
+                 ~^^^^^^^
+KeyError: 20
