@@ -30,8 +30,9 @@ def solve(n, u, target=None, tl=20):
     S = S[(tot >= n) & (tot - np.where(bits == 1, u, 99).min(axis=1) < n)]   # minimal sets only
     cost = np.array([np.prod([M[x] for x in u[(s >> np.arange(p)) & 1 == 1]], dtype=float) for s in S])
     if target: S, cost = S[cost <= target], cost[cost <= target]
-    sig = np.arange(1 << (p - 1))                       # colourings, last component red
     full = (1 << p) - 1
+    if p > 13: return solve_lazy(p, S, cost, target, tl)
+    sig = np.arange(1 << (p - 1))                       # colourings, last component red
     A = ((sig[:, None] & S) == S) | (((sig[:, None] ^ full) & S) == S)
     if not A.any(axis=1).all(): return None, True, []
     cons = [LinearConstraint(csr_matrix(A).astype(float), lb=1, ub=np.inf)]
@@ -41,6 +42,35 @@ def solve(n, u, target=None, tl=20):
     if r.x is None: return None, r.status == 2, []
     x = r.x > .5
     return int(round(cost[x].sum())), r.status == 0, [[i for i in range(p) if s >> i & 1] for s in S[x]]
+
+def uncovered(p, chosen):
+    """colourings (last component red) with no monochromatic chosen set"""
+    full, out = (1 << p) - 1, []
+    for lo in range(0, 1 << (p - 1), 1 << 16):
+        sig = np.arange(lo, min(lo + (1 << 16), 1 << (p - 1)))
+        hit = np.zeros(len(sig), bool)
+        for m in chosen: hit |= ((sig & m) == m) | (((sig ^ full) & m) == m)
+        out.append(sig[~hit])
+    return np.concatenate(out)
+
+def solve_lazy(p, S, cost, target, tl):
+    """same optimum as the full ILP, colourings added only when violated (many components)"""
+    full, t0, rng = (1 << p) - 1, time.time(), np.random.default_rng(0)
+    rows = rng.integers(0, 1 << (p - 1), 500)
+    while True:
+        A = ((rows[:, None] & S) == S) | (((rows[:, None] ^ full) & S) == S)
+        if not A.any(axis=1).all(): return None, True, []
+        cons = [LinearConstraint(csr_matrix(A).astype(float), lb=1, ub=np.inf)]
+        if target: cons.append(LinearConstraint(cost.reshape(1, -1), lb=0, ub=target))
+        left = tl - (time.time() - t0)
+        if left <= 0: return None, False, []
+        r = milp(cost, constraints=cons, integrality=np.ones(len(S)), bounds=Bounds(0, 1),
+                 options={"time_limit": left, "disp": False})
+        if r.x is None: return None, r.status == 2, []        # infeasible on a subset of rows: proved
+        x = r.x > .5; bad = uncovered(p, S[x])
+        if len(bad) == 0:
+            return int(round(cost[x].sum())), r.status == 0, [[i for i in range(p) if t >> i & 1] for t in S[x]]
+        rows = np.concatenate([rows, rng.choice(bad, min(3000, len(bad)), replace=False)])
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
