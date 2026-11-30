@@ -18,7 +18,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("edges"); ap.add_argument("--group", required=True)
 ap.add_argument("--radius", type=int, default=1, help="number of n-sets added")
 ap.add_argument("--delete", type=int, help="number of edges deleted (default radius + 1); also for 2-colourable states")
-a = ap.parse_args()
+ap.add_argument("--part", default="0/1", help="i/N: only orbits j with j mod N = i (to split over machines)")
+a = ap.parse_args(); part, parts = map(int, a.part.split("/"))
 E = sorted(tuple(sorted(e)) for e in hg.read_edges(a.edges)); n = len(E[0]); m = len(E)
 v = 1 + max(map(max, E)); idx = {e: i for i, e in enumerate(E)}
 gens = json.load(open(a.group))["generators"]
@@ -71,6 +72,7 @@ def iter_bits(x, limit):
 
 t0 = time.time(); found = 0
 for j, D in enumerate(reps):
+    if j % parts != part: continue
     keep = [E[i] for i in range(m) if i not in D]
     bad = np.zeros(len(col), bool)
     for e in keep:

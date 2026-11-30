@@ -1,0 +1,11 @@
+states/state_n5_v14_K50_s1.txt: n=5, 50 edges, 14 vertices; radius 2: 1225 orbits of 2 deleted edges
+[0s] orbit 1/1225: 466 proper colourings, no repair
+[0s] orbit 21/1225: 487 proper colourings, no repair
+[1s] orbit 41/1225: 488 proper colourings, no repair
+[1s] orbit 61/1225: 471 proper colourings, no repair
+[1s] orbit 81/1225: 466 proper colourings, no repair
+[1s] orbit 101/1225: 486 proper colourings, no repair
+[2s] orbit 121/1225: 493 proper colourings, no repair
+[2s] orbit 141/1225: 451 proper colourings, no repair
+[2s] orbit 161/1225: 465 proper colourings, no repair
+[2s] orbit 181/1225: 470 proper colourings, no repair
