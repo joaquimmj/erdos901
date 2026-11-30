@@ -25,3 +25,5 @@
 | n = 5, recherche locale compilée à 50 arêtes, v = 14 à 22 (run 44547585180, 14 h) | meilleur 353 colorations propres (v = 15) ; v = 17 : toujours 325 (le 51 moins une arête). Critère d'arrêt du plan (< 200) non atteint : **piste arrêtée** | branche `results`, `anneal_44547585180/` |
 | Réparations du 51 aux rayons 1 et 2 | aucune | `REPORT.md`, `results/repair/` |
 | Élagage SAT des records 23, 51, 147, 1163 | tous arête-critiques | `REPORT.md` |
+| Produits pondérés à 12 à 15 composantes (lot `batch/b`, run 46329703426) : n = 5 (≤ 50), n = 6 (≤ 146), n = 7 (≤ 420), 21 formes | 16 prouvées infaisables sous le record, 5 sans réponse en 5 h 15 (n5 3+13 sommets ; n6 3,2+12 et 3,3+12 ; n7 4,3+12) | branche `results`, `batch_46329703426/` |
+| Réparations du 51 aux rayons 3 et 4 (sur ses 17 sommets) ; du 147 aux rayons 1 à 3 | aucune | `REPORT.md`, `batch_46333993182/` |
