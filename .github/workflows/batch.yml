@@ -14,36 +14,40 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-          - { name: join_n7_r2_w11, cmd: "python3 search/join.py --n 7 --r 2 --w 11 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r2_w12, cmd: "python3 search/join.py --n 7 --r 2 --w 12 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r2_w13, cmd: "python3 search/join.py --n 7 --r 2 --w 13 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r2_w14, cmd: "python3 search/join.py --n 7 --r 2 --w 14 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r2_w15, cmd: "python3 search/join.py --n 7 --r 2 --w 15 --target 420 --time 19000 --out out" }
-          - { name: join_n5_r2_w12, cmd: "python3 search/join.py --n 5 --r 2 --w 12 --target 50 --time 19000 --out out" }
-          - { name: join_n5_r2_w13, cmd: "python3 search/join.py --n 5 --r 2 --w 13 --target 50 --time 19000 --out out" }
-          - { name: join_n5_r3_w12, cmd: "python3 search/join.py --n 5 --r 3 --w 12 --target 50 --time 19000 --out out" }
-          - { name: join_n7_r4_w14, cmd: "python3 search/join.py --n 7 --r 4 --w 14 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r5_w11, cmd: "python3 search/join.py --n 7 --r 5 --w 11 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r5_w12, cmd: "python3 search/join.py --n 7 --r 5 --w 12 --target 420 --time 19000 --out out" }
-          - { name: join_n7_r5_w13, cmd: "python3 search/join.py --n 7 --r 5 --w 13 --target 420 --time 19000 --out out" }
-          - { name: join_n6_r2_w11, cmd: "python3 search/join.py --n 6 --r 2 --w 11 --target 146 --time 19000 --out out" }
-          - { name: join_n6_r2_w12, cmd: "python3 search/join.py --n 6 --r 2 --w 12 --target 146 --time 19000 --out out" }
-          - { name: join_n6_r3_w13, cmd: "python3 search/join.py --n 6 --r 3 --w 13 --target 146 --time 19000 --out out" }
-          - { name: join_n6_r4_w13, cmd: "python3 search/join.py --n 6 --r 4 --w 13 --target 146 --time 19000 --out out" }
-          - { name: join_n8_r2_w12, cmd: "python3 search/join.py --n 8 --r 2 --w 12 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r2_w13, cmd: "python3 search/join.py --n 8 --r 2 --w 13 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r2_w14, cmd: "python3 search/join.py --n 8 --r 2 --w 14 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r2_w15, cmd: "python3 search/join.py --n 8 --r 2 --w 15 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r4_w12, cmd: "python3 search/join.py --n 8 --r 4 --w 12 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r4_w13, cmd: "python3 search/join.py --n 8 --r 4 --w 13 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r4_w14, cmd: "python3 search/join.py --n 8 --r 4 --w 14 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r5_w12, cmd: "python3 search/join.py --n 8 --r 5 --w 12 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r6_w12, cmd: "python3 search/join.py --n 8 --r 6 --w 12 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r5_w13, cmd: "python3 search/join.py --n 8 --r 5 --w 13 --target 1211 --time 19000 --out out" }
-          - { name: join_n8_r6_w13, cmd: "python3 search/join.py --n 8 --r 6 --w 13 --target 1211 --time 19000 --out out" }
-          - { name: cegar_fano_f11, cmd: "python3 groups/gen.py out/g && python3 search/cegar.py --n 5 --v 18 --group-file out/g/fano_f11.json --record 51 --time 19000 --iter-time 1800 --out out" }
-          - { name: cegar_fano_f12, cmd: "python3 groups/gen.py out/g && python3 search/cegar.py --n 5 --v 19 --group-file out/g/fano_f12.json --record 51 --time 19000 --iter-time 1800 --out out" }
-          - { name: cegar_fano_f13, cmd: "python3 groups/gen.py out/g && python3 search/cegar.py --n 5 --v 20 --group-file out/g/fano_f13.json --record 51 --time 19000 --iter-time 1800 --out out" }
+          - { name: scip_n5_v13_K50_d0, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 0 19000" }
+          - { name: scip_n5_v13_K50_d1, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 1 19000" }
+          - { name: scip_n5_v13_K50_d2, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 2 19000" }
+          - { name: scip_n5_v13_K50_d3, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 3 19000" }
+          - { name: scip_n5_v13_K50_d4, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 4 19000" }
+          - { name: scip_n5_v13_K50_d5, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 5 19000" }
+          - { name: scip_n5_v13_K50_d6, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 6 19000" }
+          - { name: scip_n5_v13_K50_d7, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 7 19000" }
+          - { name: scip_n5_v13_K50_d8, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 8 19000" }
+          - { name: scip_n5_v13_K50_d9, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 9 19000" }
+          - { name: scip_n5_v13_K50_d10, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 10 19000" }
+          - { name: scip_n5_v13_K50_d11, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 11 19000" }
+          - { name: scip_n5_v13_K50_d12, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 12 19000" }
+          - { name: scip_n5_v13_K50_d13, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 13 19000" }
+          - { name: scip_n5_v13_K50_d14, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 14 19000" }
+          - { name: scip_n5_v13_K50_d15, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 15 19000" }
+          - { name: scip_n5_v13_K50_d16, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 16 19000" }
+          - { name: scip_n5_v13_K50_d17, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 17 19000" }
+          - { name: scip_n5_v13_K50_d18, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 18 19000" }
+          - { name: scip_n5_v13_K50_d19, cmd: "pip install pyscipopt && python3 verify/exact_scip.py 5 13 50 19 19000" }
+          - { name: cube_n5_v14_K50_d4, cmd: "python3 search/exact_cover.py --n 5 --v 14 --K 50 --pairs --mindeg 4 --time 19500" }
+          - { name: cube_n5_v14_K50_d5, cmd: "python3 search/exact_cover.py --n 5 --v 14 --K 50 --pairs --mindeg 5 --time 19500" }
+          - { name: cube_n5_v14_K50_d6, cmd: "python3 search/exact_cover.py --n 5 --v 14 --K 50 --pairs --mindeg 6 --time 19500" }
+          - { name: cube_n5_v14_K50_d7, cmd: "python3 search/exact_cover.py --n 5 --v 14 --K 50 --pairs --mindeg 7 --time 19500" }
+          - { name: cube_n5_v14_K50_d8, cmd: "python3 search/exact_cover.py --n 5 --v 14 --K 50 --pairs --mindeg 8 --time 19500" }
+          - { name: cube_n5_v14_K50_d9, cmd: "python3 search/exact_cover.py --n 5 --v 14 --K 50 --pairs --mindeg 9 --time 19500" }
+          - { name: cube_n5_v14_K50_d10, cmd: "python3 search/exact_cover.py --n 5 --v 14 --K 50 --pairs --mindeg 10 --time 19500" }
+          - { name: cube_n5_v14_K50_d11, cmd: "python3 search/exact_cover.py --n 5 --v 14 --K 50 --pairs --mindeg 11 --time 19500" }
+          - { name: cube_n5_v14_K50_d12, cmd: "python3 search/exact_cover.py --n 5 --v 14 --K 50 --pairs --mindeg 12 --time 19500" }
+          - { name: cube_n5_v14_K50_d13, cmd: "python3 search/exact_cover.py --n 5 --v 14 --K 50 --pairs --mindeg 13 --time 19500" }
+          - { name: cube_n5_v14_K50_d14, cmd: "python3 search/exact_cover.py --n 5 --v 14 --K 50 --pairs --mindeg 14 --time 19500" }
+          - { name: cube_n5_v14_K50_d15, cmd: "python3 search/exact_cover.py --n 5 --v 14 --K 50 --pairs --mindeg 15 --time 19500" }
+          - { name: cube_n5_v14_K50_d16, cmd: "python3 search/exact_cover.py --n 5 --v 14 --K 50 --pairs --mindeg 16 --time 19500" }
+          - { name: cube_n5_v14_K50_d17, cmd: "python3 search/exact_cover.py --n 5 --v 14 --K 50 --pairs --mindeg 17 --time 19500" }
     steps:
       - uses: actions/checkout@v4
       - run: pip install numpy scipy python-sat && make
