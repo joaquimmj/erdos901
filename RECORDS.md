@@ -26,3 +26,5 @@ Colonne « ici » : **non relu, non annoncé**. Voir `REPORT.md` pour le détail
 | 24 | aucune (6986938812 par les récurrences publiées) | | | **6704463563** : Abbott–Moser m(3)⁸·m(8) avec le nouveau m(8) |
 
 Source : `results/wprod/merged.txt` (toutes les lignes passent `verify/check_wprod.py`). Les bornes pour n = 13, 14, 17 utilisent m(8) ≤ 1163. Balayages plus larges en cours.
+
+**Structure d'un éventuel contre-exemple pour n = 5** : m(5, 12) = 66 (comptage) et **m(5, 13) ≥ 51** (ILP, HiGHS et SCIP indépendamment ; non annoncé) : un hypergraphe 5-uniforme non 2-coloriable à 50 arêtes a au moins 14 sommets, et aucun n'est à distance 2 du 51 (à distance 3 et 4 sur ses 17 sommets).
