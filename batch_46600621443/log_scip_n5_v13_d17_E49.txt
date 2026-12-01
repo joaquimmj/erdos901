@@ -1,0 +1,1 @@
+m(5,13) <= 49 with minimum degree 17? infeasible 857s

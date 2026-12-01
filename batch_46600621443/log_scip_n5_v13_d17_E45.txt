@@ -1,0 +1,1 @@
+m(5,13) <= 45 with minimum degree 17? infeasible 45s
