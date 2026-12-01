@@ -1,0 +1,1 @@
+m(5,13) <= 50 with minimum degree 8? infeasible 175s
