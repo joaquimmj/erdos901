@@ -1,0 +1,1 @@
+m(5,13) <= 50 with minimum degree 17, second 17, argv ['exact', 'd2=17']? infeasible 5746s
