@@ -382,7 +382,7 @@ Lancé avec cette version :
 |---|---|---|---|
 | 8 | 1212 | **1163** | 5, 3, 3 et six sommets |
 | 11 | 25449 | **21568** | 5, 5, 3, 3, 3, 3 et deux sommets |
-| 13 | 200889 | **182064** | 8, 5, 5, 3 et six sommets |
+| 13 | 200889 | **158061** | 5, 5, 5, 5, 5, 3, 3, 3, 3, 2 et trois sommets (recherche sur les poids, lot `batch/n`) |
 | 14 | 528218 | **426775** | 9, 5, 5, 3, 2 et sept sommets |
 | 17 | 10375782 | **9233502** | 7, 7, 5, 5, 5, 5, 4, 3, 3, 3 et trois sommets (recherche sur les poids, lot `batch/e`) |
 | 19 | aucune (69295337 par leurs récurrences) | **58416558** | 9, 9, 7, 5, 5, 5, 5 et six sommets (lot `batch/h`) |

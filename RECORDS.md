@@ -15,7 +15,7 @@ Colonne « ici » : **non relu, non annoncé**. Voir `REPORT.md` pour le détail
 | 10 | 7803 | Abbott–Moser : m(2)·m(5)² | | |
 | 11 | 25449 | Mathews et al. : 15·2⁸ + 9·m(9) | | **21568** : produit pondéré, vérifié par `verify/check_wprod.py` |
 | 12 | 55223 | Abbott–Moser : m(3)⁴·m(4) | | |
-| 13 | 200889 | Aglave et al., bloc modifié k = 4 | | **182064** : produit pondéré, vérifié par `verify/check_wprod.py` |
+| 13 | 200889 | Aglave et al., bloc modifié k = 4 | | **158061** : produit pondéré, vérifié par `verify/check_wprod.py` |
 | 14 | 528218 | Aglave et al., multi-cœur k = 5 | | **426775** : produit pondéré, vérifié par `verify/check_wprod.py` |
 | 15 | 857157 | Abbott–Moser : m(3)⁵·m(5) | | |
 | 16 | 3308499 | Aglave et al., bloc modifié k = 5 | | |
