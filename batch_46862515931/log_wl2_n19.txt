@@ -1,0 +1,2 @@
+[19000s] n=19 best 58416558 (published None) known
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
