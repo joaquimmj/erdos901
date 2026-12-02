@@ -1,0 +1,9 @@
+   [714s] n=22 -> 1337177757  weights (15, 7, 7, 5, 3, 3, 2, 2, 1, 1, 1, 1, 1)
+[19000s] n=22 best 1337177757 (published None) weights (15, 7, 7, 5, 3, 3, 2, 2, 1, 1, 1, 1, 1) sets [(0, 1), (0, 2), (0, 3, 6), (0, 3, 7), (0, 3, 9, 11), (0, 4, 5, 8), (0, 4, 5, 10), (0, 4, 5, 12), (1, 2, 3, 4), (1, 2, 3, 5), (1, 2, 3, 8, 10, 12), (1, 2, 4, 6, 7, 9), (1, 2, 4, 6, 7, 11), (1, 2, 5, 6, 7, 9), (1, 2, 5, 6, 7, 11), (1, 2, 6, 7, 8, 9, 10, 12), (1, 2, 6, 7, 8, 10, 11, 12)] proved=?
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
