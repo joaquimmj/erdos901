@@ -19,7 +19,7 @@ Colonne « ici » : **non relu, non annoncé**. Voir `REPORT.md` pour le détail
 | 14 | 528218 | Aglave et al., multi-cœur k = 5 | | **426775** : produit pondéré, vérifié par `verify/check_wprod.py` |
 | 15 | 857157 | Abbott–Moser : m(3)⁵·m(5) | | |
 | 16 | 3308499 | Aglave et al., bloc modifié k = 5 | | |
-| 17 | 10375782 | Aglave et al., multi-cœur k = 7 | | **9233502** : produit pondéré, vérifié par `verify/check_wprod.py` |
+| 17 | 10375782 | Aglave et al., multi-cœur k = 7 | | **8614403** : produit pondéré, vérifié par `verify/check_wprod.py` |
 | 19 | aucune (69295337 par les récurrences publiées) | | | **58416558** : produit pondéré, vérifié |
 | 22 | aucune (1605775675 par les récurrences publiées) | | | **1364599064** : produit pondéré, vérifié |
 | 23 | aucune (4128022710 par les récurrences publiées) | | | **3246227867** : produit pondéré, vérifié |

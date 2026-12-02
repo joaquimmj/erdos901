@@ -384,7 +384,7 @@ Lancé avec cette version :
 | 11 | 25449 | **21568** | 5, 5, 3, 3, 3, 3 et deux sommets |
 | 13 | 200889 | **158061** | 5, 5, 5, 5, 5, 3, 3, 3, 3, 2 et trois sommets (recherche sur les poids, lot `batch/n`) |
 | 14 | 528218 | **426775** | 9, 5, 5, 3, 2 et sept sommets |
-| 17 | 10375782 | **9233502** | 7, 7, 5, 5, 5, 5, 4, 3, 3, 3 et trois sommets (recherche sur les poids, lot `batch/e`) |
+| 17 | 10375782 | **8614403** | 9, 6, 5, 5, 3, 3, 3, 3, 2 et quatre sommets (recherche sur les poids, lot `batch/o`) |
 | 19 | aucune (69295337 par leurs récurrences) | **58416558** | 9, 9, 7, 5, 5, 5, 5 et six sommets (lot `batch/h`) |
 | 22 | aucune (1605775675 par leurs récurrences) | **1364599064** | 13, 9, 9, 4, 3, 2 et sept sommets (lot `batch/h`) |
 | 23 | aucune (4128022710 par leurs récurrences) | **3246227867** | 14, 9, 9, 5, 3, 2, 2 et six sommets (lot `batch/h`) |
