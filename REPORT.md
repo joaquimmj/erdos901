@@ -462,3 +462,7 @@ Sans la contrainte des paires, HiGHS n'avait atteint que la borne 50 en 5 h 25. 
 Arbre des cas SCIP : d = 0 à 16, 18, 19 en un bloc ; d = 17 par nombre exact d'arêtes 45 à 49, et pour 50 arêtes par deuxième plus petit degré 17, 18, 19. Chaque découpage est exhaustif (le sommet de plus petit degré, puis celui de deuxième plus petit degré, sont renumérotés v − 1 et v − 2 ; avec degré minimal 17 il faut au moins 45 arêtes ; le deuxième degré est au plus ⌊(250 − 17)/12⌋ = 19). Contrôles positifs sur m(4, 10) = 25 pour chaque option. m(5, 14) > 50 et m(5, 13) > 51 en un bloc : pas de réponse en 5 h 25. m(5, 14) > 50 découpé par degré minimal (d = 4 à 17, HiGHS, lot `batch/k`) : au moins 12 des 14 cubes sans réponse en 5 h 25 ; **piste abandonnée** à 14 sommets avec ces outils.
 
 **À faire avant d'y croire** : seconde implémentation indépendante (`verify/exact_cpsat.py`, OR-Tools CP-SAT, lancé sur GitHub) et découpage par degré minimal (`batch/g`). Nouveauté non vérifiée.
+
+## Article (brouillon)
+
+`paper/main.tex` : article scientifique (en anglais) qui reprend tout le travail, mis à jour au fil des résultats. Le PDF est compilé par le workflow `paper` et déposé sur la branche `results` (`paper/main.pdf`). Brouillon : non relu, non soumis.

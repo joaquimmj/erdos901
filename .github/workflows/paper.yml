@@ -1,0 +1,25 @@
+name: paper
+# Compiles paper/main.tex on every change and stores the PDF on the `results` branch (paper/main.pdf).
+on:
+  push:
+    branches: ["calibrage-groupes", "main"]
+    paths: ["paper/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with: { root_file: main.tex, working_directory: paper }
+      - uses: actions/upload-artifact@v4
+        with: { name: paper, path: paper/main.pdf }
+      - name: store the PDF on the results branch
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin results:results && git worktree add /tmp/rb results
+          mkdir -p /tmp/rb/paper && cp paper/main.pdf /tmp/rb/paper/main.pdf
+          cd /tmp/rb && git add -A && git commit -q -m "paper: PDF for ${{ github.sha }}" && git push origin results || echo "PDF unchanged"

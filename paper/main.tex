@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Weighted products and exact searches for hypergraphs without Property~B\\[4pt]
+\large Working draft --- not peer reviewed, not for circulation}
+\author{Joaquim Manji-Jung}
+\date{Version of 3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $m(n)$ be the minimum number of edges of an $n$-uniform hypergraph that is not
+2-colourable (has no Property~B). We describe \emph{weighted products}, a single family of
+constructions that contains the Abbott--Moser product, the Abbott--Hanson--Toft recurrences and
+the multi-core and block constructions of Aglave, Amarnath, Shannigrahi and Singh, and whose best
+member for given component sizes is the optimum of a small set-cover integer program. A search
+over component sizes gives
+$m(8)\le 1163$, $m(11)\le 21568$, $m(13)\le 158061$, $m(14)\le 426775$, $m(16)\le 3076791$ and
+$m(17)\le 8614403$, below the published bounds $1212$, $25449$, $200889$, $528218$, $3308499$
+and $10375782$, and new bounds for several $n$ between 18 and 29. For $n=5$, where $51$ has stood
+since 1969, we prove with two independent integer-programming solvers that every 5-uniform
+non-2-colourable hypergraph with at most 50 edges has at least 14 vertices, and we show by exact
+search that no such hypergraph lies within distance 2 of the 51-edge Abbott--Hanson hypergraph.
+Code, data and logs are public.
+\end{abstract}
+
+\section{Introduction}
+A hypergraph has \emph{Property~B} if its vertices can be coloured red and blue with no
+monochromatic edge. Erd\H{o}s asked for the order of magnitude of $m(n)$, the least number of
+edges of an $n$-uniform hypergraph without Property~B (Erd\H{o}s problem \#901). The best general
+bounds are $c\,2^n\sqrt{n/\log n}\le m(n)\le C\,n^2 2^n$ (Radhakrishnan--Srinivasan; Erd\H{o}s),
+and nothing in this note changes them: our constructions are recursive and grow faster than $2^n$.
+Our subject is the exact values for small $n$. Known: $m(1)=1$, $m(2)=3$, $m(3)=7$ (Fano plane),
+$m(4)=23$ (Seymour, Toft; optimality by \"Osterg{\aa}rd), and $32\le m(5)\le 51$
+(Grill--Linzmayer; Abbott--Hanson). Table~2 of Aglave et al.\ lists the best upper bounds for
+$n\le 17$.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item The weighted-product family (Section~\ref{sec:wprod}) and an exact optimiser over it; a
+search over component sizes improves the published upper bounds for $n=8,11,13,14,16,17$
+(Table~\ref{tab:main}). The $n=8$ hypergraph is given explicitly and certified by a SAT solver
+with a DRAT proof.
+\item For $n=5$: $m(5,13)\ge 51$, where $m(n,v)$ is the minimum on at most $v$ vertices
+(Section~\ref{sec:m5}); no 50-edge repair of the 51-edge hypergraph at distance 2, nor at
+distances 3 and 4 on its own vertices (Section~\ref{sec:repair}).
+\item Negative results: several natural families provably contain nothing below the records
+(Section~\ref{sec:negative}).
+\end{enumerate}
+
+\section{Weighted products}\label{sec:wprod}
+\begin{lemma}\label{lem:wprod}
+Let $C_1,\dots,C_p$ be hypergraphs on pairwise disjoint vertex sets, $C_i$ being $u_i$-uniform
+and not 2-colourable ($u_i=1$: a single vertex). Let $G$ be a family of subsets of $\{1,\dots,p\}$
+with $\sum_{i\in S}u_i\ge n$ for every $S\in G$, and suppose $G$ is not 2-colourable as a
+hypergraph on $\{1,\dots,p\}$. For every $S\in G$ and every choice of one edge $e_i$ of $C_i$ for
+each $i\in S$, take an $n$-subset of $\bigcup_{i\in S}e_i$. The resulting $n$-uniform hypergraph $H$
+is not 2-colourable and has at most $\sum_{S\in G}\prod_{i\in S}|E(C_i)|$ edges.
+\end{lemma}
+\begin{proof}
+Given a 2-colouring of $H$, each $C_i$ has a monochromatic edge $e_i$; give $i$ its colour. Some
+$S\in G$ is monochromatic in this colouring of $\{1,\dots,p\}$, so $\bigcup_{i\in S}e_i$ and every
+subset of it are monochromatic.
+\end{proof}
+With $|E(C_i)|=m(u_i)$, the cost is $\sum_{S\in G}\prod_{i\in S}m(u_i)$. Abbott--Moser
+($m(ab)\le m(a)m(b)^a$), Abbott--Hanson--Toft (core of size $n-2$ and $2n$ single vertices), the
+multi-core and block constructions of Aglave et al.\ are all instances. For fixed weights
+$(u_1,\dots,u_p)$ the best $G$ is a set-cover problem: one 0/1 variable per inclusion-minimal set
+$S$ of weight at least $n$, with cost $\prod_{i\in S}m(u_i)$, and one covering constraint per
+2-colouring of $\{1,\dots,p\}$ (fixing one colour by symmetry). We solve it exactly with HiGHS;
+for more than 13 components colourings are added lazily. The weights themselves are chosen by a
+local search (change, add, remove or split a component), and every improved $m(k)$ is fed back
+into the search for larger $n$.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{rrrl}
+\toprule
+$n$ & published & this note & component weights $u_i$ \\
+\midrule
+8  & 1212     & 1163     & 5, 3, 3, $1^{6}$ \\
+11 & 25449    & 21568    & 5, 5, 3, 3, 3, 3, $1^{2}$ \\
+13 & 200889   & 158061   & $5^{5}$, $3^{4}$, 2, $1^{3}$ \\
+14 & 528218   & 426775   & 9, 5, 5, 3, 2, $1^{7}$ \\
+16 & 3308499  & 3076791  & 12, 6, $5^{4}$, $3^{5}$, $1^{2}$ \\
+17 & 10375782 & 8614403  & 9, 6, 5, 5, $3^{4}$, 2, $1^{4}$ \\
+\midrule
+19 & (69295337)      & 57378724      & 9, 9, $5^{4}$, $3^{3}$, $1^{4}$ \\
+22 & (1605775675)    & 1227253898    & 13, 9, 9, 4, 3, 2, $1^{7}$ \\
+23 & (4128022710)    & 3246227867    & 14, 9, 9, 5, 3, 2, 2, $1^{6}$ \\
+24 & (6986938812)    & 6704463563    & Abbott--Moser $m(3)^8m(8)$ \\
+26 & (76325965240)   & 68165636028   & 15, 11, 6, 6, 5, 5, 4, 3, 3, 2, $1^{3}$ \\
+29 & (1325927957008) & 1152782738670 & 11, 11, $9^{4}$, 7, 4, 4, 3, $1^{3}$ \\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds on $m(n)$. ``Published'': Table~2 of Aglave et al.; in parentheses (no
+published value), the best value the published recurrences give from the published table. A
+component of weight $u$ stands for a non-2-colourable $u$-uniform hypergraph with the best known
+number of edges, including the improved values of this table. Each line is checked by an
+independent program (Section~\ref{sec:verif}).}
+\label{tab:main}
+\end{table}
+
+\subsection{The case $n=8$ explicitly}
+Take the 51-edge 5-uniform hypergraph $A$ of Abbott--Hanson (17 vertices), two disjoint Fano
+planes $F_1,F_2$ and six vertices $a_1,\dots,a_6$, all disjoint (37 vertices). The edges are
+$e\cup f$ for $e\in A$, $f\in F_1\cup F_2$ ($2\cdot 51\cdot 7=714$ edges); $e\cup T$ for $e\in A$ and
+$T\in\{a_1a_2a_5,\ a_1a_2a_6,\ a_3a_4a_5,\ a_3a_4a_6\}$ ($204$ edges); and $f_1\cup f_2\cup P$ for
+$f_1\in F_1$, $f_2\in F_2$, $P\in\{a_1a_3,\ a_1a_4,\ a_2a_3,\ a_2a_4,\ a_5a_6\}$ ($245$ edges).
+\begin{proposition}
+This 8-uniform hypergraph with $1163$ edges is not 2-colourable. Hence $m(8)\le 1163$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:wprod} it suffices that the skeleton is not 2-colourable. Say $A$ is red. Then
+$F_1$ and $F_2$ are blue, no triple $T$ is red and no pair $P$ is blue. One of $a_5,a_6$ is red,
+so $a_1,a_2$ are not both red; say $a_1$ is blue. Then $a_3$ and $a_4$ are red, and
+$a_3a_4a_5$ or $a_3a_4a_6$ is red: a contradiction.
+\end{proof}
+The hypergraph is in the repository; CaDiCaL proves its CNF encoding unsatisfiable with a DRAT
+proof checked by \texttt{drat-trim}, and Glucose confirms with another encoding. It is
+edge-critical: removing any edge makes it 2-colourable (checked with UNSAT cores).
+
+\section{Five-uniform hypergraphs with at most 50 edges}\label{sec:m5}
+Let $m(n,v)$ be the minimum number of edges of an $n$-uniform non-2-colourable hypergraph on at
+most $v$ vertices.
+\begin{proposition}
+$m(5,12)=66$.
+\end{proposition}
+\begin{proof}
+A 5-set is monochromatic in exactly $14$ of the $\binom{12}{6}=924$ colourings with six red and six
+blue vertices, so at least $924/14=66$ edges are needed. A 66-edge example on 11 vertices is the
+Steiner system $S(4,5,11)$; our search also finds 66-edge examples on 12 vertices.
+\end{proof}
+\begin{theorem}\label{thm:m513}
+$m(5,13)\ge 51$: a 5-uniform non-2-colourable hypergraph with at most 50 edges has at least 14
+vertices.
+\end{theorem}
+\begin{proof}[Proof (computer-assisted)]
+Let $H$ have at most 50 edges and at most 13 vertices. By $m(5,12)=66$ it has exactly 13. If two
+vertices lie in no common edge, identify them: edges keep five vertices, their number does not
+grow, and a 2-colouring of the new hypergraph is one of $H$; this gives at most 50 edges on 12
+vertices, impossible. So every pair of vertices is covered. The integer program with one 0/1
+variable per 5-subset of 13 vertices, at most 50 chosen, every pair covered, and one covering
+constraint per 2-colouring ($2^{12}$ constraints) is infeasible.
+\end{proof}
+The infeasibility was established three ways: (i) HiGHS on the whole program (89 minutes, repeated
+on a second machine); (ii) HiGHS on the cases ``the minimum degree is $d$'' for $d=3,\dots,19$, the
+case $d=18$ further split by the exact number of edges ($47$ to $50$); (iii) SCIP, through a
+separately written model, on the cases $d=0,\dots,19$, with $d=17$ split by the number of edges
+($45$ to $50$) and, for 50 edges, by the second smallest degree ($17$, $18$, $19$). Each case
+split was tested on $m(4,10)=25$, where it must and does find the known 25-edge solutions. No
+DRAT-style certificate is available: a SAT encoding did not finish.
+
+The same integer program gives $m(4,10)=25$ and $m(4,11)=23$ (HiGHS); we have not checked whether
+these values are already in the literature.
+
+\section{Exact repairs of the record hypergraphs}\label{sec:repair}
+Agarwal showed that no 50-edge non-2-colourable hypergraph is obtained from the 51-edge
+Abbott--Hanson hypergraph $A$ by deleting two edges and adding one. We call \emph{distance $k$}
+the deletion of $k+1$ edges and addition of $k$ new 5-sets. Deleted sets are enumerated up to the
+automorphism group of $A$ (order $322560$); for each, the proper colourings of what is left are
+listed, and an exact cover search decides whether $k$ new 5-sets can kill all of them.
+\begin{proposition}
+No 5-uniform non-2-colourable hypergraph with 50 edges is at distance at most 2 from $A$. None is
+at distance 3 or 4 if the new edges use only the 17 vertices of $A$.
+\end{proposition}
+For distance 2, a new vertex is useless unless it lies in both new edges, and then both 4-sets
+it completes must be monochromatic in every remaining proper colouring; this never happens. The
+same search finds no repair of the 147-edge hypergraph for $n=6$ up to distance 3 on its own
+vertices, and the records $23,51,147,1163$ are all edge-critical.
+
+\section{Negative results}\label{sec:negative}
+The following contain no 5-uniform non-2-colourable hypergraph with at most 50 edges (proved by
+integer programming): all hypergraphs invariant under the automorphism group of $A$ or any of its
+24 subgroups tested; 220 groups preserving a block partition of 11 to 14 vertices; 47 of 48
+classical groups (Frobenius, $\mathrm{AGL}(1,p)$, $\mathrm{PSL}(2,p)$, with fixed points) on 11 to
+21 vertices; Fano symmetry on 7 vertices with 8 to 11 further vertices (minimum exactly 51 with 10);
+generalised Abbott--Hanson joins with up to 11 free vertices; weighted products with up to 15
+components. A compiled local search on proper colourings (88 runs of 5.5 hours, 13 to 22
+vertices) never went below 325 proper colourings at 50 edges, and at 17 vertices it converges to
+$A$ minus one edge. Every 51-edge hypergraph we found is isomorphic to $A$.
+
+\section{Verification}\label{sec:verif}
+Each weighted-product bound is checked by a separate program that re-reads the skeleton, checks
+the weight condition, checks by enumeration that the skeleton is not 2-colourable, and recomputes
+the cost. Explicit hypergraphs up to 28 vertices are checked by brute force, and with CaDiCaL plus
+DRAT and Glucose. The solvers' infeasibility claims (HiGHS, SCIP) are not independently
+certified. All code, logs and data are in the repository \url{https://github.com/joaquimmj/erdos901}.
+
+\section{Status and caveats}
+This is a working draft. A manuscript by Linzmayer and Grill, ``Some upper bounds for property B
+for small values of $n$ by heuristic search'' (2024), is cited elsewhere but we could not read it;
+some of the bounds above may already be known.
+
+\begin{thebibliography}{99}
+\bibitem{AH} H.~L. Abbott, D.~Hanson, On a combinatorial problem of Erd\H{o}s, Canad. Math. Bull. 12 (1969).
+\bibitem{AM} H.~L. Abbott, L.~Moser, On a combinatorial problem of Erd\H{o}s and Hajnal, Canad. Math. Bull. 7 (1964).
+\bibitem{Agarwal} A.~Agarwal, claimed proof of $m(5)\ge 33$, repository \texttt{AyushAg1002/property-b-m5-lower33} (Zenodo 10.5281/zenodo.22070117), 2026, not peer reviewed.
+\bibitem{AASS} J.~Aglave, V.~A. Amarnath, S.~Shannigrahi, S.~Singh, Improved bounds for uniform hypergraphs without property B, Australas. J. Combin. 76 (2020); arXiv:1602.00218.
+\bibitem{CK} D.~Cherkashin, J.~Kozik, A note on random greedy coloring of uniform hypergraphs, Random Structures Algorithms 47 (2015).
+\bibitem{E} P.~Erd\H{o}s, On a combinatorial problem II, Acta Math. Acad. Sci. Hungar. 15 (1964).
+\bibitem{GL} H.~Grill, F.~Linzmayer, arXiv:2403.05674, version 3 (2024).
+\bibitem{MPS} J.~Mathews, M.~K. Panda, S.~Shannigrahi, On the construction of non-2-colorable uniform hypergraphs, Discrete Appl. Math. 180 (2015).
+\bibitem{O} P.~R.~J. \"Osterg{\aa}rd, On the minimum size of 4-uniform hypergraphs without property B, Discrete Appl. Math. 163 (2014).
+\bibitem{RS} J.~Radhakrishnan, A.~Srinivasan, Improved bounds and algorithms for hypergraph 2-coloring, Random Structures Algorithms 16 (2000).
+\bibitem{S} P.~D. Seymour, A note on a combinatorial problem of Erd\H{o}s and Hajnal, J. London Math. Soc. 8 (1974).
+\bibitem{T} B.~Toft, On colour-critical hypergraphs, in: Infinite and Finite Sets, 1975.
+\end{thebibliography}
+\end{document}
