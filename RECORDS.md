@@ -22,10 +22,12 @@ Colonne « ici » : **non relu, non annoncé**. Voir `REPORT.md` pour le détail
 | 17 | 10375782 | Aglave et al., multi-cœur k = 7 | | **8614403** : produit pondéré, vérifié par `verify/check_wprod.py` |
 | 19 | aucune (69295337 par les récurrences publiées) | | | **57378724** : produit pondéré, vérifié |
 | 22 | aucune (1605775675 par les récurrences publiées) | | | **1227253898** : produit pondéré, vérifié |
-| 23 | aucune (4128022710 par les récurrences publiées) | | | **3246227867** : produit pondéré, vérifié |
+| 23 | aucune (4128022710 par les récurrences publiées) | | | **2762815277** : produit pondéré, vérifié |
 | 24 | aucune (6986938812 par les récurrences publiées) | | | **6704463563** : Abbott–Moser m(3)⁸·m(8) avec le nouveau m(8) |
 | 26 | aucune (74418941476 par les récurrences publiées avec les bornes d'ici) | | | **68165636028** : produit pondéré, vérifié |
 | 29 | aucune (1325927957008 par les récurrences publiées) | | | **1152782738670** : produit pondéré, vérifié |
+| 31 | aucune (11008689486571 par les récurrences publiées) | | | **9024192916272** : produit pondéré, vérifié |
+| 32 | aucune (30493315563999 par les récurrences publiées) | | | **22883271841992** : produit pondéré, vérifié |
 
 Source : `results/wprod/merged.txt` (toutes les lignes passent `verify/check_wprod.py`). Les bornes pour n = 13, 14, 17 utilisent m(8) ≤ 1163. Balayages plus larges en cours.
 

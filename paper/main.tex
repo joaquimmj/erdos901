@@ -26,7 +26,7 @@ member for given component sizes is the optimum of a small set-cover integer pro
 over component sizes gives
 $m(8)\le 1163$, $m(11)\le 21568$, $m(13)\le 158061$, $m(14)\le 426775$, $m(16)\le 3076791$ and
 $m(17)\le 8614403$, below the published bounds $1212$, $25449$, $200889$, $528218$, $3308499$
-and $10375782$, and new bounds for several $n$ between 18 and 29. For $n=5$, where $51$ has stood
+and $10375782$, and new bounds for several $n$ between 18 and 32. For $n=5$, where $51$ has stood
 since 1969, we prove with two independent integer-programming solvers that every 5-uniform
 non-2-colourable hypergraph with at most 50 edges has at least 14 vertices, and we show by exact
 search that no such hypergraph lies within distance 2 of the 51-edge Abbott--Hanson hypergraph.
@@ -96,10 +96,12 @@ $n$ & published & this note & component weights $u_i$ \\
 \midrule
 19 & (69295337)      & 57378724      & 9, 9, $5^{4}$, $3^{3}$, $1^{4}$ \\
 22 & (1605775675)    & 1227253898    & 13, 9, 9, 4, 3, 2, $1^{7}$ \\
-23 & (4128022710)    & 3246227867    & 14, 9, 9, 5, 3, 2, 2, $1^{6}$ \\
+23 & (4128022710)    & 2762815277    & $9^{4}$, $5^{4}$, 3, 2, 2, $1^{2}$ \\
 24 & (6986938812)    & 6704463563    & Abbott--Moser $m(3)^8m(8)$ \\
 26 & (76325965240)   & 68165636028   & 15, 11, 6, 6, 5, 5, 4, 3, 3, 2, $1^{3}$ \\
 29 & (1325927957008) & 1152782738670 & 11, 11, $9^{4}$, 7, 4, 4, 3, $1^{3}$ \\
+31 & (11008689486571) & 9024192916272 & 16, 15, 6, 6, $5^{6}$, 3, 3 \\
+32 & (30493315563999) & 22883271841992 & 18, 14, 14, $9^{4}$, 3, 2, 2, $1^{3}$ \\
 \bottomrule
 \end{tabular}
 \caption{Upper bounds on $m(n)$. ``Published'': Table~2 of Aglave et al.; in parentheses (no
