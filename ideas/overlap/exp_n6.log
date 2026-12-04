@@ -1,0 +1,37 @@
+[disjoint] vertices 21, candidates 147, short tuples dropped 0, non-2-colourable True
+[disjoint] pruned to 147 edges
+[disjoint+triple] vertices 21, candidates 147, short tuples dropped 0, non-2-colourable True
+[disjoint+triple] pruned to 147 edges
+[all share vertex 0] vertices 19, candidates 325, short tuples dropped 27, non-2-colourable True
+[all share vertex 0] pruned to 199 edges
+[F1,F2 share vertex 0] vertices 20, candidates 174, short tuples dropped 9, non-2-colourable False
+[random v=20 #0] vertices 14, candidates 637, short tuples dropped 59, non-2-colourable False
+[random v=14 #1] vertices 13, candidates 561, short tuples dropped 96, non-2-colourable False
+[random v=19 #2] vertices 15, candidates 614, short tuples dropped 48, non-2-colourable False
+[random v=14 #3] vertices 10, candidates 205, short tuples dropped 128, non-2-colourable False
+[random v=15 #4] vertices 14, candidates 662, short tuples dropped 59, non-2-colourable False
+[random v=18 #5] vertices 13, candidates 605, short tuples dropped 76, non-2-colourable False
+[random v=19 #6] vertices 14, candidates 673, short tuples dropped 67, non-2-colourable False
+[random v=20 #7] vertices 15, candidates 643, short tuples dropped 70, non-2-colourable False
+[random v=14 #8] vertices 12, candidates 533, short tuples dropped 73, non-2-colourable False
+[random v=20 #9] vertices 15, candidates 663, short tuples dropped 62, non-2-colourable False
+[random v=19 #10] vertices 15, candidates 667, short tuples dropped 51, non-2-colourable False
+[random v=14 #11] vertices 11, candidates 326, short tuples dropped 119, non-2-colourable False
+[random v=14 #12] vertices 13, candidates 571, short tuples dropped 75, non-2-colourable False
+[random v=19 #13] vertices 14, candidates 620, short tuples dropped 64, non-2-colourable False
+[random v=19 #14] vertices 13, candidates 598, short tuples dropped 88, non-2-colourable False
+[random v=18 #15] vertices 16, candidates 674, short tuples dropped 51, non-2-colourable False
+[random v=16 #16] vertices 13, candidates 628, short tuples dropped 76, non-2-colourable False
+[random v=19 #17] vertices 16, candidates 519, short tuples dropped 43, non-2-colourable False
+[random v=20 #18] vertices 15, candidates 636, short tuples dropped 59, non-2-colourable False
+[random v=14 #19] vertices 12, candidates 540, short tuples dropped 86, non-2-colourable False
+[random v=16 #20] vertices 12, candidates 426, short tuples dropped 103, non-2-colourable False
+[random v=16 #21] vertices 14, candidates 618, short tuples dropped 59, non-2-colourable False
+[random v=14 #22] vertices 14, candidates 690, short tuples dropped 77, non-2-colourable False
+[random v=15 #23] vertices 13, candidates 622, short tuples dropped 75, non-2-colourable False
+[random v=19 #24] vertices 14, candidates 713, short tuples dropped 71, non-2-colourable False
+[random v=20 #25] vertices 13, candidates 626, short tuples dropped 67, non-2-colourable False
+[random v=17 #26] vertices 16, candidates 694, short tuples dropped 43, non-2-colourable False
+[random v=17 #27] vertices 14, candidates 657, short tuples dropped 77, non-2-colourable False
+[random v=20 #28] vertices 13, candidates 644, short tuples dropped 66, non-2-colourable False
+[random v=19 #29] vertices 14, candidates 648, short tuples dropped 73, non-2-colourable False

@@ -1,0 +1,16 @@
+== n=6 a=3 k=4 f=0
+gadget X6.3.4.0: |P|=4 |Q|=351 Q-optimal=True profile=[(0, 2), (1, 1), (2, 0)]
+n=6 heavy [3] + X6.3.4.0: cost 379 proved=True (bound 147) skeleton [(-1, 1), (0, 0)]
+== n=6 a=4 k=3 f=0
+gadget X6.4.3.0: |P|=3 |Q|=444 Q-optimal=True profile=[(0, 2), (1, 1), (2, 0)]
+n=6 heavy [2] + X6.4.3.0: cost 453 proved=True (bound 147) skeleton [(-1, 1), (0, 0)]
+== n=6 a=5 k=2 f=1
+gadget X6.5.2.1: |P|=2 |Q|=460 Q-optimal=True profile=[(0, 2), (1, 1), (2, 0)]
+n=6 heavy [1] + X6.5.2.1: cost 462 proved=True (bound 147) skeleton [(-1, 1), (0, 0)]
+== n=6 a=3 k=3 f=2
+gadget X6.3.3.2: |P|=3 |Q|=405 Q-optimal=True profile=[(0, 2), (1, 1), (2, 0)]
+n=6 heavy [3] + X6.3.3.2: cost 426 proved=True (bound 147) skeleton [(-1, 1), (0, 0)]
+== n=6 a=2 k=5 f=1
+gadget X6.2.5.1: |P|=5 |Q|=112 Q-optimal=True profile=[(0, 2), (1, 1), (2, 0)]
+n=6 heavy [4] + X6.2.5.1: cost 227 proved=True (bound 147) skeleton [(-1, 1), (0, 0)]
+== n=6 a=3 k=4 f=1
