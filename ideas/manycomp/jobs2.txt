@@ -1,0 +1,4 @@
+../../results/wprod/merged.txt 21 1 2 0
+../../results/wprod/merged.txt 21 1 2 1
+../../results/wprod/merged.txt 20 1 2 0
+../../results/wprod/merged.txt 19 9 2 0

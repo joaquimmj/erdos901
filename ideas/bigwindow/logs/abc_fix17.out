@@ -1,0 +1,4 @@
+  w=31 |D|=714 classes per block [220, 22, 10] (0.8s)
+  cand orbits 993 (7888725 cands) pattern orbits 24200 extendable 18150 (3.1s)
+  LP (18150, 993) nnz 6502385 (4.4s)
+  {"w": 31, "D": 714, "cand_orbits": 993, "pattern_orbits": 24200, "ext_orbits": 18150, "status": "lp_below_D", "seconds": 52.7, "sym_ilp": 714, "sym_ilp_optimal": true, "sym_ilp_orbits": [[[64, 0, 4], 245], [[64, 7, 0], 105], [[64, 10, 0], 140], [[100, 0, 4], 112], [[100, 7, 0], 48], [[100, 10, 0], 64]]}

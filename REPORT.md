@@ -482,3 +482,13 @@ Code et journaux dans `ideas/`. Aucune amélioration ; vérification adverse san
 - **Relecture de l'article** : 23 remarques ; corrections appliquées (poids inutilisés retirés du tableau, baseline des récurrences expliquée, argument de distance 2 complété, justification des découpages, références et citations, chiffres de la recherche locale : 80 runs, minimum 261 à v = 13).
 
 **m(5, 13) ≥ 52 (en cours, HiGHS, lot `batch/s`)** : cubes de degré minimal d = 3 à 12, 14, 15 infaisables à 51 arêtes ; d = 19 expiré, relancé découpé par nombre exact d'arêtes (50, 51), ainsi que d = 17 (45..51) et d = 18 (47..51) par précaution (lot `batch/v`) ; d = 13, 16, 17, 18 en cours.
+
+## Arrêt demandé (04/12/2026, ~13 h UTC)
+
+Tout a été arrêté à la demande : workflow multi-agents `breakthrough-hunt-2` interrompu, lots GitHub `batch/r`, `s`, `u`, `v` annulés, aucun processus local.
+
+- **m(5,13) ≥ 52 (lot `batch/s`, HiGHS, K = 51, paires, cubes par degré minimal d)** : d = 3..17 tous infaisables (d = 13, 16, 17 conclus avant l'arrêt). **Restent ouverts : d = 18 (non conclu) et d = 19 (temps dépassé).** Résultat non établi ; aucun DRAT, pas de deuxième vérificateur. Logs partiels : `results/batch_s_partial/`.
+- `batch/v` (découpage de d = 17..19 par nombre d'arêtes), `batch/r`, `batch/u` : annulés avant résultat.
+- Workflow round 2 : travaux partiels des agents copiés tels quels dans `ideas/{manycomp,bigwindow,neighbourhood,cheapfaces,cegar_maxsat}/` (non relus, non vérifiés, aucune amélioration revendiquée).
+
+Pour reprendre m(5,13) ≥ 52 : relancer d = 18 et d = 19 découpés par nombre d'arêtes (configuration de `batch/v`).

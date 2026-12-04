@@ -1,0 +1,8 @@
+|Aut| = 322560 [0s]
+orbits of 1-sets of edges: 2 [0s]
+orbits of 2-sets of edges: 6 [3s]
+orbits of 3-sets of edges: 19 [13s]
+orbits of 4-sets of edges: 65 [52s]
+orbits of 5-sets of edges: 214 [222s]
+[225s] orbit 1/214: LP=5.000 proper=2850
+[330s] orbit 51/214: LP=5.000 proper=1980

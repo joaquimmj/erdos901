@@ -1,0 +1,70 @@
+window A+S6 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 31, 32, 33, 34, 35, 36]
+  w=23 |D|=204 gens=15 cand orbits 278/490314 pattern orbits 1980/4194304 (8.0s)
+  extendable pattern orbits 660 (8.3s)
+  {"w": 23, "D": 204, "gens": 15, "cand_orbits": 278, "pattern_orbits": 1980, "ext_orbits": 660, "lp": 204.00000000000028, "status": "lp_proves_no_gain", "seconds": 9.1, "support_orbits": [[121, 140, 1.0], [125, 64, 1.0]]}
+window A+s31-35 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 31, 32, 33, 34, 35]
+  w=22 |D|=102 gens=14 cand orbits 315/319770 pattern orbits 1980/2097152 (4.4s)
+  extendable pattern orbits 440 (4.6s)
+  {"w": 22, "D": 102, "gens": 14, "cand_orbits": 315, "pattern_orbits": 1980, "ext_orbits": 440, "lp": 102.0, "status": "lp_proves_no_gain", "seconds": 4.9, "support_orbits": [[121, 70, 1.0], [125, 32, 1.0]]}
+window A+s32-36 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 32, 33, 34, 35, 36]
+  w=22 |D|=102 gens=14 cand orbits 315/319770 pattern orbits 1980/2097152 (4.3s)
+  extendable pattern orbits 440 (4.5s)
+  {"w": 22, "D": 102, "gens": 14, "cand_orbits": 315, "pattern_orbits": 1980, "ext_orbits": 440, "lp": 102.00000000000014, "status": "lp_proves_no_gain", "seconds": 4.9, "support_orbits": [[279, 70, 1.0], [283, 32, 1.0]]}
+window A+s31,32,33,35,36 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 31, 32, 33, 35, 36]
+  w=22 |D|=102 gens=14 cand orbits 209/319770 pattern orbits 1320/2097152 (4.1s)
+  extendable pattern orbits 330 (4.3s)
+  {"w": 22, "D": 102, "gens": 14, "cand_orbits": 209, "pattern_orbits": 1320, "ext_orbits": 330, "lp": 102.0, "status": "lp_proves_no_gain", "seconds": 4.5, "support_orbits": [[121, 70, 1.0], [125, 32, 1.0]]}
+window A+B [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+  w=24 |D|=357 gens=17 cand orbits 136/735471 pattern orbits 1100/8388608 (17.4s)
+  extendable pattern orbits 550 (17.9s)
+  {"w": 24, "D": 357, "gens": 17, "cand_orbits": 136, "pattern_orbits": 1100, "ext_orbits": 550, "lp": 357.0, "status": "lp_proves_no_gain", "seconds": 18.8, "support_orbits": [[94, 245, 1.0], [98, 112, 1.0]]}
+window A+s31-33+B3 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 31, 32, 33]
+  w=23 |D|=51 gens=15 cand orbits 371/490314 pattern orbits 2640/4194304 (8.0s)
+  extendable pattern orbits 440 (8.2s)
+  {"w": 23, "D": 51, "gens": 15, "cand_orbits": 371, "pattern_orbits": 2640, "ext_orbits": 440, "lp": 51.0, "status": "lp_proves_no_gain", "seconds": 8.7, "support_orbits": [[342, 35, 1.0], [346, 16, 1.0]]}
+window A+s31,32,35+B3 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 31, 32, 35]
+  w=23 |D|=0 gens=15 cand orbits 371/490314 pattern orbits 2640/4194304 (7.7s)
+  extendable pattern orbits 0 (7.9s)
+window BCS+a0 [0, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+  w=21 |D|=245 gens=15 cand orbits 175/203490 pattern orbits 990/1048576 (1.9s)
+  extendable pattern orbits 360 (2.0s)
+  {"w": 21, "D": 245, "gens": 15, "cand_orbits": 175, "pattern_orbits": 990, "ext_orbits": 360, "lp": 245.0, "status": "lp_proves_no_gain", "seconds": 2.2, "support_orbits": [[87, 49, 1.0], [117, 196, 1.0]]}
+window BCS+a01 [0, 1, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+  w=22 |D|=245 gens=16 cand orbits 235/319770 pattern orbits 1490/2097152 (4.5s)
+  extendable pattern orbits 540 (4.7s)
+  {"w": 22, "D": 245, "gens": 16, "cand_orbits": 235, "pattern_orbits": 1490, "ext_orbits": 540, "lp": 244.99999999999997, "status": "lp_proves_no_gain", "seconds": 5.2, "support_orbits": [[122, 49, 1.0], [162, 196, 1.0]]}
+window BCS+a012 [0, 1, 2, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+  w=23 |D|=245 gens=17 cand orbits 276/490314 pattern orbits 1980/4194304 (9.0s)
+  extendable pattern orbits 720 (9.3s)
+  {"w": 23, "D": 245, "gens": 17, "cand_orbits": 276, "pattern_orbits": 1980, "ext_orbits": 720, "lp": 245.0, "status": "lp_proves_no_gain", "seconds": 10.2, "support_orbits": [[148, 49, 1.0], [194, 196, 1.0]]}
+window Apart+rand22 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 20, 24, 25, 27, 28, 29, 30, 33, 36]
+  w=22 |D|=0 gens=13 cand orbits 640/319770 pattern orbits 3960/2097152 (3.8s)
+  extendable pattern orbits 0 (4.0s)
+window Apart+rand22 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 18, 20, 22, 23, 25, 28, 30, 32, 34]
+  w=22 |D|=8 gens=12 cand orbits 2093/319770 pattern orbits 12800/2097152 (3.4s)
+  extendable pattern orbits 1280 (3.8s)
+  {"w": 22, "D": 8, "gens": 12, "cand_orbits": 2093, "pattern_orbits": 12800, "ext_orbits": 1280, "lp": 8.0, "status": "lp_proves_no_gain", "seconds": 5.2, "support_orbits": [[181, 7, 1.0], [189, 1, 1.0]]}
+window Apart+rand22 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 19, 20, 21, 23, 24, 32, 35]
+  w=22 |D|=32 gens=12 cand orbits 1651/319770 pattern orbits 10080/2097152 (3.3s)
+  extendable pattern orbits 1440 (3.6s)
+  {"w": 22, "D": 32, "gens": 12, "cand_orbits": 1651, "pattern_orbits": 10080, "ext_orbits": 1440, "lp": 32.0, "status": "lp_proves_no_gain", "seconds": 4.9, "support_orbits": [[305, 28, 1.0], [316, 4, 1.0]]}
+window Apart+rand22 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 19, 21, 22, 29, 31, 32, 34]
+  w=22 |D|=25 gens=13 cand orbits 1293/319770 pattern orbits 7920/2097152 (3.6s)
+  extendable pattern orbits 920 (3.9s)
+  {"w": 22, "D": 25, "gens": 13, "cand_orbits": 1293, "pattern_orbits": 7920, "ext_orbits": 920, "lp": 25.0, "status": "lp_proves_no_gain", "seconds": 4.9, "support_orbits": [[1188, 21, 1.0], [1198, 4, 1.0]]}
+window BCS+randA [0, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+  w=22 |D|=245 gens=15 cand orbits 313/319770 pattern orbits 1980/2097152 (4.2s)
+  extendable pattern orbits 720 (4.5s)
+  {"w": 22, "D": 245, "gens": 15, "cand_orbits": 313, "pattern_orbits": 1980, "ext_orbits": 720, "lp": 244.99999999999997, "status": "lp_proves_no_gain", "seconds": 5.1, "support_orbits": [[163, 49, 1.0], [216, 196, 1.0]]}
+window BCS+randA [2, 6, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+  w=23 |D|=245 gens=16 cand orbits 414/490314 pattern orbits 2970/4194304 (8.4s)
+  extendable pattern orbits 1080 (8.8s)
+  {"w": 23, "D": 245, "gens": 16, "cand_orbits": 414, "pattern_orbits": 2970, "ext_orbits": 1080, "lp": 244.9999999999999, "status": "lp_proves_no_gain", "seconds": 10.1, "support_orbits": [[224, 49, 1.0], [293, 196, 1.0]]}
+window BCS+randA [5, 9, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+  w=22 |D|=245 gens=15 cand orbits 313/319770 pattern orbits 1980/2097152 (4.3s)
+  extendable pattern orbits 720 (4.5s)
+  {"w": 22, "D": 245, "gens": 15, "cand_orbits": 313, "pattern_orbits": 1980, "ext_orbits": 720, "lp": 244.99999999999997, "status": "lp_proves_no_gain", "seconds": 5.1, "support_orbits": [[163, 49, 1.0], [216, 196, 1.0]]}
+window BCS+randA [6, 8, 10, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+  w=23 |D|=245 gens=16 cand orbits 414/490314 pattern orbits 2970/4194304 (8.4s)
+  extendable pattern orbits 1080 (8.6s)
+  {"w": 23, "D": 245, "gens": 16, "cand_orbits": 414, "pattern_orbits": 2970, "ext_orbits": 1080, "lp": 244.99999999999997, "status": "lp_proves_no_gain", "seconds": 10.0, "support_orbits": [[224, 49, 1.0], [293, 196, 1.0]]}

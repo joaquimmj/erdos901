@@ -1,0 +1,176 @@
+﻿2026-12-03T20:47:41.9169985Z Current runner version: '2.338.2'
+2026-12-03T20:47:41.9195993Z ##[group]Runner Image Provisioner
+2026-12-03T20:47:41.9196959Z Hosted Compute Agent
+2026-12-03T20:47:41.9197565Z Version: 20261111.635
+2026-12-03T20:47:41.9198198Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T20:47:41.9199040Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T20:47:41.9199773Z Worker ID: {8fd1e296-c1e8-45d6-bda6-0170a6126a7f}
+2026-12-03T20:47:41.9200521Z Region: westus
+2026-12-03T20:47:41.9201079Z Cloud: Azure
+2026-12-03T20:47:41.9201857Z ##[endgroup]
+2026-12-03T20:47:41.9203660Z ##[group]Operating System
+2026-12-03T20:47:41.9204346Z Ubuntu
+2026-12-03T20:47:41.9204923Z 26.04.1
+2026-12-03T20:47:41.9205457Z LTS
+2026-12-03T20:47:41.9205972Z ##[endgroup]
+2026-12-03T20:47:41.9206604Z ##[group]Runner Image
+2026-12-03T20:47:41.9207244Z Image: ubuntu-26.04
+2026-12-03T20:47:41.9207805Z Version: 20261129.15.1
+2026-12-03T20:47:41.9209119Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T20:47:41.9210739Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-03T20:47:41.9211904Z ##[endgroup]
+2026-12-03T20:47:41.9213507Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T20:47:41.9215459Z Contents: write
+2026-12-03T20:47:41.9216178Z Metadata: read
+2026-12-03T20:47:41.9216776Z ##[endgroup]
+2026-12-03T20:47:41.9219335Z Secret source: Actions
+2026-12-03T20:47:41.9220326Z Cache mode: write
+2026-12-03T20:47:41.9221258Z Prepare workflow directory
+2026-12-03T20:47:41.9596504Z Prepare all required actions
+2026-12-03T20:47:41.9671568Z Getting action download info
+2026-12-03T20:47:42.4205157Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T20:47:42.5175465Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T20:47:42.7144302Z Complete job name: run (cube_n5_v13_K51_d8, python3 search/exact_cover.py --n 5 --v 13 --K 51 --pairs --mindeg 8 --t...
+2026-12-03T20:47:42.8054766Z ##[group]Run actions/checkout@v4
+2026-12-03T20:47:42.8055839Z with:
+2026-12-03T20:47:42.8056327Z   repository: joaquimmj/erdos901
+2026-12-03T20:47:42.8060432Z   token: ***
+2026-12-03T20:47:42.8060905Z   ssh-strict: true
+2026-12-03T20:47:42.8061372Z   ssh-user: git
+2026-12-03T20:47:42.8062013Z   persist-credentials: true
+2026-12-03T20:47:42.8062536Z   clean: true
+2026-12-03T20:47:42.8063022Z   sparse-checkout-cone-mode: true
+2026-12-03T20:47:42.8063573Z   fetch-depth: 1
+2026-12-03T20:47:42.8064032Z   fetch-tags: false
+2026-12-03T20:47:42.8064502Z   show-progress: true
+2026-12-03T20:47:42.8064971Z   lfs: false
+2026-12-03T20:47:42.8065407Z   submodules: false
+2026-12-03T20:47:42.8065877Z   set-safe-directory: true
+2026-12-03T20:47:42.8066406Z   allow-unsafe-pr-checkout: false
+2026-12-03T20:47:42.8067203Z ##[endgroup]
+2026-12-03T20:47:43.1150156Z Syncing repository: joaquimmj/erdos901
+2026-12-03T20:47:43.1153124Z ##[group]Getting Git version info
+2026-12-03T20:47:43.1154032Z Working directory is '/home/runner/work/erdos901/erdos901'
+2026-12-03T20:47:43.1155697Z [command]/usr/bin/git version
+2026-12-03T20:47:43.1167942Z git version 2.56.1
+2026-12-03T20:47:43.1190685Z ##[endgroup]
+2026-12-03T20:47:43.1208409Z Temporarily overriding HOME='/home/runner/work/_temp/c8e9a32f-9cdc-42d7-b617-0a834412dacc' before making global git config changes
+2026-12-03T20:47:43.1210939Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T20:47:43.1214197Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/erdos901/erdos901
+2026-12-03T20:47:43.1286597Z Deleting the contents of '/home/runner/work/erdos901/erdos901'
+2026-12-03T20:47:43.1290557Z ##[group]Initializing the repository
+2026-12-03T20:47:43.1295698Z [command]/usr/bin/git init /home/runner/work/erdos901/erdos901
+2026-12-03T20:47:43.1405519Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T20:47:43.1407381Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T20:47:43.1409393Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T20:47:43.1410735Z hint: call:
+2026-12-03T20:47:43.1411447Z hint:
+2026-12-03T20:47:43.1412584Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T20:47:43.1413673Z hint:
+2026-12-03T20:47:43.1414698Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T20:47:43.1416348Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T20:47:43.1417817Z hint:
+2026-12-03T20:47:43.1418564Z hint: 	git branch -m <name>
+2026-12-03T20:47:43.1419409Z hint:
+2026-12-03T20:47:43.1420512Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T20:47:43.1430767Z Initialized empty Git repository in /home/runner/work/erdos901/erdos901/.git/
+2026-12-03T20:47:43.1453821Z [command]/usr/bin/git remote add origin https://github.com/joaquimmj/erdos901
+2026-12-03T20:47:43.1506657Z ##[endgroup]
+2026-12-03T20:47:43.1508119Z ##[group]Disabling automatic garbage collection
+2026-12-03T20:47:43.1510639Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T20:47:43.1560836Z ##[endgroup]
+2026-12-03T20:47:43.1562925Z ##[group]Setting up auth
+2026-12-03T20:47:43.1570294Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T20:47:43.1633824Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T20:47:43.2144920Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T20:47:43.2191291Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T20:47:43.2491322Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T20:47:43.2533216Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T20:47:43.2820906Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T20:47:43.2865796Z ##[endgroup]
+2026-12-03T20:47:43.2868029Z ##[group]Fetching the repository
+2026-12-03T20:47:43.2876865Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a5dd2fe50a91d7bb4dfc5025be58a3a4d8692372:refs/remotes/origin/batch/s
+2026-12-03T20:47:43.8940328Z From https://github.com/joaquimmj/erdos901
+2026-12-03T20:47:43.8944287Z  * [new ref]         a5dd2fe50a91d7bb4dfc5025be58a3a4d8692372 -> origin/batch/s
+2026-12-03T20:47:43.8948413Z ##[endgroup]
+2026-12-03T20:47:43.8949942Z ##[group]Determining the checkout info
+2026-12-03T20:47:43.8952010Z ##[endgroup]
+2026-12-03T20:47:43.8958421Z [command]/usr/bin/git sparse-checkout disable
+2026-12-03T20:47:43.9031315Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T20:47:43.9067146Z ##[group]Checking out the ref
+2026-12-03T20:47:43.9072344Z [command]/usr/bin/git checkout --progress --force -B batch/s refs/remotes/origin/batch/s
+2026-12-03T20:47:43.9615320Z Switched to a new branch 'batch/s'
+2026-12-03T20:47:43.9620903Z branch 'batch/s' set up to track 'origin/batch/s'.
+2026-12-03T20:47:43.9631813Z ##[endgroup]
+2026-12-03T20:47:43.9685799Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T20:47:43.9712847Z a5dd2fe50a91d7bb4dfc5025be58a3a4d8692372
+2026-12-03T20:47:43.9973008Z ##[group]Run pip install numpy scipy python-sat && make
+2026-12-03T20:47:43.9974133Z [36;1mpip install numpy scipy python-sat && make[0m
+2026-12-03T20:47:44.0014823Z shell: /usr/bin/bash -e {0}
+2026-12-03T20:47:44.0015545Z ##[endgroup]
+2026-12-03T20:47:44.3799821Z Defaulting to user installation because normal site-packages is not writeable
+2026-12-03T20:47:44.9438168Z Collecting numpy
+2026-12-03T20:47:44.9619023Z   Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-03T20:47:45.0733820Z Collecting scipy
+2026-12-03T20:47:45.0770607Z   Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-03T20:47:45.3103966Z Collecting python-sat
+2026-12-03T20:47:45.3973201Z   Downloading python_sat-1.9.dev25-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (1.8 kB)
+2026-12-03T20:47:45.4082231Z Requirement already satisfied: six in /usr/lib/python3/dist-packages (from python-sat) (1.17.0)
+2026-12-03T20:47:45.4128529Z Downloading numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+2026-12-03T20:47:45.4868911Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 217.4 MB/s eta 0:00:00
+2026-12-03T20:47:45.4904755Z Downloading scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+2026-12-03T20:47:45.6235664Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 268.6 MB/s eta 0:00:00
+2026-12-03T20:47:45.7174261Z Downloading python_sat-1.9.dev25-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (4.2 MB)
+2026-12-03T20:47:45.9749635Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 15.4 MB/s eta 0:00:00
+2026-12-03T20:47:46.2037814Z Installing collected packages: python-sat, numpy, scipy
+2026-12-03T20:47:51.7012875Z 
+2026-12-03T20:47:51.7029976Z Successfully installed numpy-2.5.5 python-sat-1.9.dev25 scipy-1.18.1
+2026-12-03T20:47:51.8961428Z cc -O3 -march=native -fopenmp verify/check2col.c -o verify/check2col
+2026-12-03T20:47:52.4813819Z cc -O3 -march=native search/oracle.c -o search/oracle
+2026-12-03T20:47:52.5660288Z ##[group]Run mkdir -p out
+2026-12-03T20:47:52.5660629Z [36;1mmkdir -p out[0m
+2026-12-03T20:47:52.5661208Z [36;1mpython3 search/exact_cover.py --n 5 --v 13 --K 51 --pairs --mindeg 8 --time 19500 > out/log_cube_n5_v13_K51_d8.txt 2>&1 || true[0m
+2026-12-03T20:47:52.5662267Z [36;1mrm -rf out/g; tail -n 3 out/log_cube_n5_v13_K51_d8.txt[0m
+2026-12-03T20:47:52.5694712Z shell: /usr/bin/bash -e {0}
+2026-12-03T20:47:52.5695014Z ##[endgroup]
+2026-12-03T20:48:03.4148364Z m(5,13): status 2 (The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)); best None, lower bound nan
+2026-12-03T20:48:03.4290961Z ##[group]Run actions/upload-artifact@v4
+2026-12-03T20:48:03.4291290Z with:
+2026-12-03T20:48:03.4291501Z   name: batch-cube_n5_v13_K51_d8
+2026-12-03T20:48:03.4291898Z   path: out/
+2026-12-03T20:48:03.4292114Z   retention-days: 30
+2026-12-03T20:48:03.4292348Z   if-no-files-found: warn
+2026-12-03T20:48:03.4292592Z   compression-level: 6
+2026-12-03T20:48:03.4292815Z   overwrite: false
+2026-12-03T20:48:03.4293042Z   include-hidden-files: false
+2026-12-03T20:48:03.4293296Z ##[endgroup]
+2026-12-03T20:48:03.6024651Z (node:2433) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T20:48:03.6025459Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T20:48:03.6101005Z With the provided path, there will be 1 file uploaded
+2026-12-03T20:48:03.6102695Z Artifact name is valid!
+2026-12-03T20:48:03.6103150Z Root directory input is valid!
+2026-12-03T20:48:04.0214472Z Beginning upload of artifact content to blob storage
+2026-12-03T20:48:04.0407675Z (node:2433) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T20:48:04.3286625Z Uploaded bytes 278
+2026-12-03T20:48:04.4110298Z Finished uploading artifact content to blob storage!
+2026-12-03T20:48:04.4111434Z SHA256 digest of uploaded artifact zip is 27a5da70d796fbbe02ba93b2a9a84ce8edc97b0c59d75e024ea4b45f1edd28aa
+2026-12-03T20:48:04.4113054Z Finalizing artifact upload
+2026-12-03T20:48:04.8310558Z Artifact batch-cube_n5_v13_K51_d8.zip successfully finalized. Artifact ID 15773105254
+2026-12-03T20:48:04.8312380Z Artifact batch-cube_n5_v13_K51_d8 has been successfully uploaded! Final size is 278 bytes. Artifact ID is 15773105254
+2026-12-03T20:48:04.8319241Z Artifact download URL: https://github.com/joaquimmj/erdos901/actions/runs/47191452933/artifacts/15773105254
+2026-12-03T20:48:04.8555491Z Post job cleanup.
+2026-12-03T20:48:04.9474376Z [command]/usr/bin/git version
+2026-12-03T20:48:04.9519831Z git version 2.56.1
+2026-12-03T20:48:04.9569495Z Temporarily overriding HOME='/home/runner/work/_temp/ac0297a0-1023-40e3-89e2-86e740cdd7a9' before making global git config changes
+2026-12-03T20:48:04.9570938Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T20:48:04.9575589Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/erdos901/erdos901
+2026-12-03T20:48:04.9624789Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T20:48:04.9667486Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T20:48:05.0010854Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T20:48:05.0048130Z http.https://github.com/.extraheader
+2026-12-03T20:48:05.0063869Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T20:48:05.0125347Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T20:48:05.0461033Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T20:48:05.0512396Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T20:48:05.1121028Z Cleaning up orphan processes
+2026-12-03T20:48:05.1536037Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

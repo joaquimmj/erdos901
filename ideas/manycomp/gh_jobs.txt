@@ -1,0 +1,13 @@
+# Long runs for .github/workflows/batch.yml (each: one matrix entry; add "pip install numba python-igraph" to the install step).
+# 1. exact (no symmetry) ILP on the weights of the new n = 16 bound; 500 s here gave 3059984 unproved
+python3 search/wprod.py --n 16 --weights 5,5,5,5,3,3,3,3,3,3,3,3,1 --target 3059983 --time 19000 --known 8:1163,11:21568,13:158061,14:426775
+python3 search/wprod.py --n 16 --weights 5,5,5,5,3,3,3,3,3,3,3,3,1,1 --target 3059983 --time 19000 --known 8:1163,11:21568,13:158061,14:426775
+python3 search/wprod.py --n 16 --weights 5,5,5,5,3,3,3,3,3,3,3,3,3 --target 3059983 --time 19000 --known 8:1163,11:21568,13:158061,14:426775
+# 2. symmetric re-optimisation of flattened records under random subgroups (cases that timed out at 90 s here)
+python3 ideas/manycomp/symflat.py --line 21 --flat 1 --sub 1 --seed 0 --time 19000
+python3 ideas/manycomp/symflat.py --line 21 --flat 6 --sub 2 --seed 0 --time 19000
+python3 ideas/manycomp/symflat.py --line 20 --flat 1 --sub 3 --seed 0 --time 19000
+python3 ideas/manycomp/symflat.py --line 20 --flat 4 --sub 0 --seed 0 --time 19000
+python3 ideas/manycomp/symflat.py --line 19 --flat 9 --sub 3 --seed 0 --time 19000
+# 3. the remaining 63 short jobs of jobs.txt (sub = 3 seed 1, sub = 2 seeds 0 and 1), 20 min each
+cd ideas/manycomp && tail -n 63 jobs.txt > rest.txt && TO=1300 TL=1200 ./run.sh rest.txt out_rest.log
