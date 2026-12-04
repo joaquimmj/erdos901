@@ -1,0 +1,1 @@
+m(5,14) <= 50 with minimum degree 1, second None, argv []? infeasible 38s

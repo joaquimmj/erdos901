@@ -1,0 +1,1 @@
+m(5,14) <= 50 with minimum degree 11, second None, argv []? timelimit 19000s
