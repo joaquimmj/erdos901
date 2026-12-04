@@ -29,3 +29,5 @@
 | Réparations du 51 aux rayons 3 et 4 (sur ses 17 sommets) ; du 147 aux rayons 1 à 3 | aucune | `REPORT.md`, `batch_46333993182/` |
 | m(5, 14) > 50 par ILP (en un bloc, et par cubes de degré minimal) ; CP-SAT et SAT (CaDiCaL) sur m(5, 13) > 50 | sans réponse en 5 h 25 | `REPORT.md` |
 | Chevauchement de composantes, fusions de sommets, faces liées ; grand voisinage exact sur 1163 et 147 ; squelettes généralisés ; 249 groupes (n = 5) et 193 (n = 6) ; designs et codes (n = 6, 7) | aucun gain | `ideas/`, `REPORT.md` (workflow breakthrough-hunt) |
+| Produits symétriques plus grands (lot `batch/t`) : n = 6, 7, 9, 10, 12, 15 (jusqu'à 4 composantes lourdes et 8 sommets isolés, ou 2 lourdes et 12 isolés) | aucune amélioration ; n = 15 avec 4 lourdes sans réponse | branche `results`, `batch_47191879539/` |
+| m(5, 14) > 50 par SCIP, cube par cube (lot `batch/u`) | seul d = 1 conclut ; d = 3, 5, 6, 7, 9, 11 expirent en 5 h 17 : hors de portée | `batch/u` |
