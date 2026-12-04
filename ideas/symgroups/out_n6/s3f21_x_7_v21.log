@@ -1,0 +1,2 @@
+[    0.2s] n=6 v=21 group=s3f21_x_7 orbits=457 n-sets=54264
+[   17.9s] {"n": 6, "v": 21, "group": "s3f21_x_7", "seed": 0, "status": "master_no_incumbent", "iterations": 1, "constraints": 36078, "seconds": 17.9, "record": 147}

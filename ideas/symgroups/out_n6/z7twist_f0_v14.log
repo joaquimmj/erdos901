@@ -1,0 +1,2 @@
+[    0.0s] n=6 v=14 group=z7twist_f0 orbits=232 n-sets=3003
+[    0.1s] {"n": 6, "v": 14, "group": "z7twist_f0", "seed": 0, "status": "infeasible_at_target", "iterations": 1, "constraints": 2611, "seconds": 0.1, "record": 147}

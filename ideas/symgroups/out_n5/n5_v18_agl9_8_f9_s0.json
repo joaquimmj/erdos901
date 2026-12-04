@@ -1,0 +1,11 @@
+{
+ "n": 5,
+ "v": 18,
+ "group": "agl9_8_f9",
+ "seed": 0,
+ "status": "infeasible_at_target",
+ "iterations": 1,
+ "constraints": 14715,
+ "seconds": 1.4,
+ "record": 51
+}

@@ -1,0 +1,11 @@
+{
+ "n": 5,
+ "v": 17,
+ "group": "frob7_3x2_f3",
+ "seed": 0,
+ "status": "infeasible_at_target",
+ "iterations": 1,
+ "constraints": 5600,
+ "seconds": 4.0,
+ "record": 51
+}

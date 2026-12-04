@@ -1,0 +1,11 @@
+{
+ "n": 6,
+ "v": 16,
+ "group": "cyclic",
+ "seed": 0,
+ "status": "master_no_incumbent",
+ "iterations": 1,
+ "constraints": 4168,
+ "seconds": 15.0,
+ "record": 147
+}

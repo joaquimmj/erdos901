@@ -1,0 +1,14 @@
+{
+ "n": 5,
+ "v": 17,
+ "group": "agl9_2_f8",
+ "seed": 0,
+ "status": "timeout",
+ "iterations": 1,
+ "constraints": 4551,
+ "seconds": 60.1,
+ "record": 51,
+ "last_master_cost": 47,
+ "last_master_optimal": false,
+ "lower_bound_this_v": null
+}

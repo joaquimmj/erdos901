@@ -1,0 +1,444 @@
+## n=5, target 50: 249 runs, {'infeasible_at_target': 219, 'master_no_incumbent': 22, 'timeout': 8}
+a5_12_f2         v=14 infeasible_at_target      0.1s
+agl9_1_f5        v=14 infeasible_at_target      1.8s
+agl9_2_f5        v=14 infeasible_at_target      0.1s
+agl9_4_f5        v=14 infeasible_at_target      0.1s
+agl9_8_f5        v=14 infeasible_at_target      0.1s
+cyclic           v=14 infeasible_at_target      0.1s
+d6x2_f2          v=14 infeasible_at_target      0.1s
+d7x2_f0          v=14 infeasible_at_target      0.1s
+dih_14           v=14 infeasible_at_target      0.1s
+frob7_2x2_f0     v=14 infeasible_at_target      0.1s
+frob7_3x2_f0     v=14 infeasible_at_target      0.2s
+frob7_6x2_f0     v=14 infeasible_at_target      0.2s
+psl27_pl_f0      v=14 infeasible_at_target      0.1s
+psl27_pp_f0      v=14 infeasible_at_target      0.1s
+psl27pol_pl_f0   v=14 infeasible_at_target      0.1s
+z6x2_f2          v=14 infeasible_at_target     70.3s
+z7swap_f0        v=14 infeasible_at_target      0.2s
+z7twist_f0       v=14 infeasible_at_target      0.1s
+z7x2_f0          v=14 infeasible_at_target      6.0s
+a5_12_f3         v=15 infeasible_at_target      0.2s
+a5_15_f0         v=15 infeasible_at_target      0.3s
+a5_5_10_f0       v=15 infeasible_at_target      0.3s
+a5_5_5_5_f0      v=15 infeasible_at_target      0.2s
+agl9_1_f6        v=15 infeasible_at_target     10.8s
+agl9_2_f6        v=15 infeasible_at_target      2.3s
+agl9_4_f6        v=15 infeasible_at_target      0.2s
+agl9_8_f6        v=15 infeasible_at_target      0.2s
+cyclic           v=15 infeasible_at_target      0.2s
+d5x3_f0          v=15 infeasible_at_target     11.3s
+d6x2_f3          v=15 infeasible_at_target      8.9s
+d7x2_f1          v=15 infeasible_at_target      2.6s
+dih_15           v=15 infeasible_at_target      0.3s
+frob5_2x3_f0     v=15 infeasible_at_target     10.2s
+frob5_4x3_f0     v=15 infeasible_at_target      1.5s
+frob7_2x2_f1     v=15 infeasible_at_target      2.5s
+frob7_3x2_f1     v=15 infeasible_at_target      0.3s
+frob7_6x2_f1     v=15 infeasible_at_target      0.3s
+psl27_p8_f0      v=15 infeasible_at_target      0.2s
+psl27_pl_f1      v=15 infeasible_at_target      0.3s
+psl27_pp_f1      v=15 infeasible_at_target      0.2s
+psl27pol_pl_f1   v=15 infeasible_at_target      0.3s
+s5_5_10_f0       v=15 infeasible_at_target      0.2s
+s5_5_5_5_f0      v=15 infeasible_at_target      0.3s
+z5x3_f0          v=15 master_no_incumbent     180.0s last_master=None
+z6x2_f3          v=15 master_no_incumbent      25.0s last_master=None
+z7swap_f1        v=15 infeasible_at_target      2.2s
+z7twist_f1       v=15 infeasible_at_target      0.3s
+z7x2_f1          v=15 master_no_incumbent     300.0s last_master=None
+a5_15_f1         v=16 infeasible_at_target      0.7s
+a5_5_10_f1       v=16 infeasible_at_target      0.7s
+a5_5_5_5_f1      v=16 infeasible_at_target      0.6s
+a5_5_5_6_f0      v=16 infeasible_at_target      0.7s
+a5_6_10_f0       v=16 infeasible_at_target      0.7s
+agl16_15_f0      v=16 infeasible_at_target      0.5s
+agl16_1_f0       v=16 infeasible_at_target      0.6s
+agl16_3_f0       v=16 infeasible_at_target      0.6s
+agl16_5_f0       v=16 infeasible_at_target      0.7s
+agl8_1x2_f0      v=16 infeasible_at_target      0.5s
+agl8_7x2_f0      v=16 infeasible_at_target      0.6s
+agl9_1_f7        v=16 master_no_incumbent      25.0s last_master=None
+agl9_2_f7        v=16 infeasible_at_target     13.2s
+agl9_4_f7        v=16 infeasible_at_target      0.6s
+agl9_8_f7        v=16 infeasible_at_target      0.5s
+cyclic           v=16 infeasible_at_target      4.7s
+d4x4_f0          v=16 infeasible_at_target     16.1s
+d5x3_f1          v=16 master_no_incumbent      60.0s last_master=None
+d7x2_f2          v=16 infeasible_at_target      6.1s
+d8x2_f0          v=16 infeasible_at_target      0.5s
+dih_16           v=16 infeasible_at_target      0.7s
+frob5_2x3_f1     v=16 master_no_incumbent      25.1s last_master=None
+frob5_4x3_f1     v=16 infeasible_at_target      7.8s
+frob7_2x2_f2     v=16 infeasible_at_target      5.2s
+frob7_3x2_f2     v=16 infeasible_at_target      0.7s
+frob7_6x2_f2     v=16 infeasible_at_target      0.7s
+psl27_p8_f1      v=16 infeasible_at_target      0.7s
+psl27_pl_f2      v=16 infeasible_at_target      0.7s
+psl27_pp_f2      v=16 infeasible_at_target      1.1s
+psl27pol_pl_f2   v=16 infeasible_at_target      0.7s
+s5_5_10_f1       v=16 infeasible_at_target      0.8s
+s5_5_5_5_f1      v=16 infeasible_at_target      0.8s
+s5_5_5_6_f0      v=16 infeasible_at_target      0.7s
+s5_6_10_f0       v=16 infeasible_at_target      0.6s
+z7swap_f2        v=16 infeasible_at_target      5.4s
+z7twist_f2       v=16 infeasible_at_target      5.9s
+z7x2_f2          v=16 master_no_incumbent      25.0s last_master=None
+z8swap_f0        v=16 infeasible_at_target      0.7s
+z8twist_f0       v=16 infeasible_at_target      0.4s
+z8x2_f0          v=16 master_no_incumbent      25.0s last_master=None
+a5_15_f2         v=17 infeasible_at_target      1.0s
+a5_5_10_f2       v=17 infeasible_at_target      1.1s
+a5_5_12_f0       v=17 infeasible_at_target      1.0s
+a5_5_5_5_f2      v=17 infeasible_at_target      1.2s
+a5_5_5_6_f1      v=17 infeasible_at_target      1.6s
+a5_5_6_6_f0      v=17 infeasible_at_target      1.5s
+a5_6_10_f1       v=17 infeasible_at_target      1.3s
+agl16_15_f1      v=17 infeasible_at_target      1.0s
+agl16_1_f1       v=17 infeasible_at_target     11.0s
+agl16_3_f1       v=17 infeasible_at_target      1.0s
+agl16_5_f1       v=17 infeasible_at_target      1.0s
+agl8_1x2_f1      v=17 master_no_incumbent      25.1s last_master=None
+agl8_7x2_f1      v=17 infeasible_at_target      1.1s
+agl9_1_f8        v=17 timeout                  25.1s last_master=48
+agl9_2_f8        v=17 timeout                  60.1s last_master=47
+agl9_4_f8        v=17 infeasible_at_target      5.9s
+agl9_8_f8        v=17 infeasible_at_target      0.8s
+cyclic           v=17 infeasible_at_target      1.0s
+d4x4_f1          v=17 master_no_incumbent      25.1s last_master=None
+d5x3_f2          v=17 master_no_incumbent      25.1s last_master=None
+d7x2_f3          v=17 master_no_incumbent      25.1s last_master=None
+d8x2_f1          v=17 infeasible_at_target     15.1s
+dih_17           v=17 infeasible_at_target      1.1s
+frob5_2x3_f2     v=17 master_no_incumbent      25.1s last_master=None
+frob5_4x3_f2     v=17 infeasible_at_target     10.6s
+frob7_2x2_f3     v=17 master_no_incumbent      25.1s last_master=None
+frob7_3x2_f3     v=17 infeasible_at_target      4.0s
+frob7_6x2_f3     v=17 infeasible_at_target      1.3s
+psl27_p8_f2      v=17 infeasible_at_target      1.0s
+psl27_pl_f3      v=17 infeasible_at_target      1.2s
+psl27_pp_f3      v=17 infeasible_at_target      1.2s
+psl27pol_pl_f3   v=17 infeasible_at_target      1.4s
+s5_5_10_f2       v=17 infeasible_at_target      1.2s
+s5_5_5_5_f2      v=17 infeasible_at_target      1.2s
+s5_5_5_6_f1      v=17 infeasible_at_target      1.2s
+s5_5_6_6_f0      v=17 infeasible_at_target      1.1s
+s5_6_10_f1       v=17 infeasible_at_target      1.5s
+z7swap_f3        v=17 infeasible_at_target     12.4s
+z7twist_f3       v=17 infeasible_at_target     19.6s
+z8swap_f1        v=17 infeasible_at_target     10.5s
+z8twist_f1       v=17 infeasible_at_target      5.7s
+a5_12_6_f0       v=18 infeasible_at_target      1.9s
+a5_15_f3         v=18 infeasible_at_target      2.0s
+a5_5_10_f3       v=18 infeasible_at_target      1.9s
+a5_5_12_f1       v=18 infeasible_at_target      1.9s
+a5_5_5_5_f3      v=18 infeasible_at_target      2.7s
+a5_5_5_6_f2      v=18 infeasible_at_target      2.7s
+a5_5_6_6_f1      v=18 infeasible_at_target      2.2s
+a5_6_10_f2       v=18 infeasible_at_target      1.9s
+a5_6_12_f0       v=18 infeasible_at_target      2.2s
+a5_6_6_6_f0      v=18 infeasible_at_target      2.0s
+agl16_15_f2      v=18 infeasible_at_target      2.1s
+agl16_1_f2       v=18 master_no_incumbent      25.2s last_master=None
+agl16_3_f2       v=18 infeasible_at_target      1.8s
+agl16_5_f2       v=18 infeasible_at_target      1.9s
+agl8_7x2_f2      v=18 infeasible_at_target      2.4s
+agl9_2_f9        v=18 timeout                  25.1s last_master=45
+agl9_2x2_f0      v=18 infeasible_at_target      7.0s
+agl9_4_f9        v=18 infeasible_at_target     35.0s
+agl9_4x2_f0      v=18 infeasible_at_target      1.8s
+agl9_8_f9        v=18 infeasible_at_target      1.4s
+agl9_8x2_f0      v=18 infeasible_at_target      2.0s
+cyclic           v=18 infeasible_at_target      2.0s
+d6x3_f0          v=18 master_no_incumbent      25.2s last_master=None
+d8x2_f2          v=18 master_no_incumbent      25.2s last_master=None
+d9x2_f0          v=18 infeasible_at_target      6.8s
+dih_18           v=18 infeasible_at_target      1.8s
+frob5_4x3_f3     v=18 infeasible_at_target     18.0s
+psl27_p8_f3      v=18 infeasible_at_target      2.2s
+psl27_pl_f4      v=18 infeasible_at_target      2.3s
+psl27_pp_f4      v=18 infeasible_at_target      2.3s
+psl27pol_pl_f4   v=18 infeasible_at_target      2.6s
+s5_5_10_f3       v=18 infeasible_at_target      2.3s
+s5_5_5_5_f3      v=18 infeasible_at_target      2.4s
+s5_5_5_6_f2      v=18 infeasible_at_target      2.2s
+s5_5_6_6_f1      v=18 infeasible_at_target      2.0s
+s5_6_10_f2       v=18 infeasible_at_target      2.0s
+s5_6_6_6_f0      v=18 infeasible_at_target      1.9s
+z8swap_f2        v=18 infeasible_at_target     22.4s
+z8twist_f2       v=18 master_no_incumbent      25.2s last_master=None
+z9swap_f0        v=18 infeasible_at_target      2.1s
+z9twist_f0       v=18 infeasible_at_target      1.7s
+a5_12_6_f1       v=19 infeasible_at_target      2.7s
+a5_5_12_f2       v=19 infeasible_at_target      2.6s
+a5_5_5_6_f3      v=19 infeasible_at_target      2.8s
+a5_5_6_6_f2      v=19 infeasible_at_target      3.0s
+a5_6_10_f3       v=19 infeasible_at_target      2.9s
+a5_6_12_f1       v=19 infeasible_at_target      2.7s
+a5_6_6_6_f1      v=19 infeasible_at_target      2.9s
+agl8_7x2_f3      v=19 infeasible_at_target      2.1s
+agl9_2_f10       v=19 timeout                  25.2s last_master=44
+agl9_2x2_f1      v=19 infeasible_at_target     18.8s
+agl9_4_f10       v=19 timeout                  60.2s last_master=49
+agl9_4x2_f1      v=19 infeasible_at_target      3.0s
+agl9_8_f10       v=19 infeasible_at_target      3.1s
+agl9_8x2_f1      v=19 infeasible_at_target      2.8s
+cyclic           v=19 infeasible_at_target      3.7s
+d8x2_f3          v=19 master_no_incumbent      25.2s last_master=None
+d9x2_f1          v=19 infeasible_at_target     23.1s
+dih_19           v=19 infeasible_at_target      2.9s
+psl27_p8_f4      v=19 infeasible_at_target      3.2s
+psl27_pl_f5      v=19 infeasible_at_target      3.4s
+psl27_pp_f5      v=19 infeasible_at_target      3.6s
+psl27pol_pl_f5   v=19 infeasible_at_target      3.8s
+s5_5_5_6_f3      v=19 infeasible_at_target      2.9s
+s5_5_6_6_f2      v=19 infeasible_at_target      3.3s
+s5_6_10_f3       v=19 infeasible_at_target      2.8s
+s5_6_6_6_f1      v=19 infeasible_at_target      2.8s
+z8swap_f3        v=19 master_no_incumbent      25.2s last_master=None
+z8twist_f3       v=19 master_no_incumbent      25.2s last_master=None
+z9swap_f1        v=19 infeasible_at_target     20.3s
+z9twist_f1       v=19 infeasible_at_target     14.0s
+a5_10_10_f0      v=20 infeasible_at_target      3.9s
+a5_12_6_f2       v=20 infeasible_at_target      3.9s
+a5_20_f0         v=20 infeasible_at_target      3.1s
+a5_5_12_f3       v=20 infeasible_at_target      3.5s
+a5_5_15_f0       v=20 infeasible_at_target      4.1s
+a5_5_6_6_f3      v=20 infeasible_at_target      8.2s
+a5_6_12_f2       v=20 infeasible_at_target      3.4s
+a5_6_6_6_f2      v=20 infeasible_at_target      4.9s
+agl8_7x2_f4      v=20 infeasible_at_target      3.2s
+agl9_4_f11       v=20 timeout                  60.3s last_master=41
+agl9_4x2_f2      v=20 infeasible_at_target      4.3s
+agl9_8_f11       v=20 master_no_incumbent      60.4s last_master=49
+agl9_8x2_f2      v=20 infeasible_at_target      4.2s
+cyclic           v=20 infeasible_at_target     29.6s
+dih_20           v=20 infeasible_at_target      4.7s
+psl27_p8_f5      v=20 infeasible_at_target      5.0s
+psl27_pl_f6      v=20 infeasible_at_target      9.7s
+psl27_pp_f6      v=20 infeasible_at_target      5.7s
+psl27pol_pl_f6   v=20 infeasible_at_target      6.2s
+s5_10_10_f0      v=20 infeasible_at_target      5.3s
+s5_5_6_6_f3      v=20 infeasible_at_target      5.1s
+s5_6_6_6_f2      v=20 infeasible_at_target      5.8s
+a5_10_10_f1      v=21 infeasible_at_target      5.2s
+a5_12_6_f3       v=21 infeasible_at_target      4.9s
+a5_20_f1         v=21 infeasible_at_target      4.7s
+a5_5_15_f1       v=21 infeasible_at_target      6.8s
+a5_6_12_f3       v=21 infeasible_at_target      4.9s
+a5_6_15_f0       v=21 infeasible_at_target      5.2s
+a5_6_6_6_f3      v=21 infeasible_at_target     11.8s
+agl8_7x2_f5      v=21 infeasible_at_target      3.9s
+agl9_4_f12       v=21 timeout                  25.4s last_master=41
+agl9_4x2_f3      v=21 infeasible_at_target     12.1s
+agl9_8_f12       v=21 timeout                  60.7s last_master=38
+agl9_8x2_f3      v=21 infeasible_at_target      5.1s
+dih_21           v=21 infeasible_at_target      6.9s
+psl27_flags      v=21 infeasible_at_target      7.1s
+psl27_p8_f6      v=21 infeasible_at_target      7.4s
+psl27_pl_f7      v=21 infeasible_at_target     16.3s
+psl27_plp        v=21 infeasible_at_target      8.4s
+psl27_pp_f7      v=21 infeasible_at_target      7.9s
+psl27_ppp        v=21 infeasible_at_target      8.0s
+psl27pol_pl_f7   v=21 infeasible_at_target      8.8s
+s3_x_7           v=21 infeasible_at_target      8.7s
+s3f21_x_7        v=21 infeasible_at_target      6.9s
+s3z7_x_7         v=21 infeasible_at_target      7.6s
+s5_10_10_f1      v=21 infeasible_at_target      6.7s
+s5_6_6_6_f3      v=21 infeasible_at_target      7.6s
+z3_x_7           v=21 infeasible_at_target     10.2s
+z3f21_x_7        v=21 infeasible_at_target      5.6s
+## n=6, target 146: 193 runs, {'infeasible_at_target': 149, 'master_no_incumbent': 42, 'timeout': 2}
+a5_12_f1         v=13 infeasible_at_target      0.0s
+cyclic           v=13 infeasible_at_target      0.0s
+d6x2_f1          v=13 infeasible_at_target      0.0s
+dih_13           v=13 infeasible_at_target      0.0s
+z6x2_f1          v=13 infeasible_at_target      0.0s
+a5_12_f2         v=14 infeasible_at_target      0.2s
+agl9_1_f5        v=14 infeasible_at_target      0.1s
+agl9_2_f5        v=14 infeasible_at_target      0.1s
+agl9_4_f5        v=14 infeasible_at_target      0.1s
+agl9_8_f5        v=14 infeasible_at_target      0.1s
+cyclic           v=14 infeasible_at_target      0.1s
+d6x2_f2          v=14 infeasible_at_target      0.1s
+d7x2_f0          v=14 infeasible_at_target      0.1s
+dih_14           v=14 infeasible_at_target      0.1s
+frob7_2x2_f0     v=14 infeasible_at_target      0.1s
+frob7_3x2_f0     v=14 infeasible_at_target      0.1s
+frob7_6x2_f0     v=14 infeasible_at_target      0.2s
+psl27_pl_f0      v=14 infeasible_at_target      0.1s
+psl27_pp_f0      v=14 infeasible_at_target      0.1s
+psl27pol_pl_f0   v=14 infeasible_at_target      0.1s
+z6x2_f2          v=14 infeasible_at_target      0.2s
+z7swap_f0        v=14 infeasible_at_target      0.2s
+z7twist_f0       v=14 infeasible_at_target      0.1s
+z7x2_f0          v=14 infeasible_at_target      0.1s
+a5_12_f3         v=15 infeasible_at_target      0.2s
+a5_15_f0         v=15 infeasible_at_target      0.2s
+a5_5_10_f0       v=15 infeasible_at_target      0.3s
+a5_5_5_5_f0      v=15 infeasible_at_target      0.2s
+agl9_1_f6        v=15 master_no_incumbent      15.0s last_master=None
+agl9_2_f6        v=15 infeasible_at_target      2.8s
+agl9_4_f6        v=15 infeasible_at_target      0.2s
+agl9_8_f6        v=15 infeasible_at_target      0.2s
+cyclic           v=15 infeasible_at_target      4.3s
+d5x3_f0          v=15 infeasible_at_target     13.8s
+d6x2_f3          v=15 infeasible_at_target     12.8s
+d7x2_f1          v=15 infeasible_at_target      0.2s
+dih_15           v=15 infeasible_at_target      0.3s
+frob5_2x3_f0     v=15 infeasible_at_target     13.5s
+frob5_4x3_f0     v=15 infeasible_at_target      0.2s
+frob7_2x2_f1     v=15 infeasible_at_target      0.2s
+frob7_3x2_f1     v=15 infeasible_at_target      0.2s
+frob7_6x2_f1     v=15 infeasible_at_target      0.2s
+psl27_p8_f0      v=15 infeasible_at_target      0.2s
+psl27_pl_f1      v=15 infeasible_at_target      0.3s
+psl27_pp_f1      v=15 infeasible_at_target      0.3s
+psl27pol_pl_f1   v=15 infeasible_at_target      0.2s
+s5_5_10_f0       v=15 infeasible_at_target      0.2s
+s5_5_5_5_f0      v=15 infeasible_at_target      0.2s
+z7swap_f1        v=15 infeasible_at_target      1.3s
+z7twist_f1       v=15 infeasible_at_target      0.1s
+a5_15_f1         v=16 infeasible_at_target      0.7s
+a5_5_10_f1       v=16 infeasible_at_target      0.6s
+a5_5_5_5_f1      v=16 infeasible_at_target      0.6s
+a5_5_5_6_f0      v=16 infeasible_at_target      0.7s
+a5_6_10_f0       v=16 infeasible_at_target      0.6s
+agl16_15_f0      v=16 infeasible_at_target      0.7s
+agl16_1_f0       v=16 infeasible_at_target      0.3s
+agl16_3_f0       v=16 infeasible_at_target      0.8s
+agl16_5_f0       v=16 infeasible_at_target      0.8s
+agl8_7x2_f0      v=16 infeasible_at_target      0.7s
+agl9_2_f7        v=16 master_no_incumbent      15.0s last_master=None
+agl9_4_f7        v=16 infeasible_at_target      0.3s
+agl9_8_f7        v=16 infeasible_at_target      0.4s
+cyclic           v=16 infeasible_at_target     34.1s
+d7x2_f2          v=16 master_no_incumbent      15.0s last_master=None
+d8x2_f0          v=16 infeasible_at_target      6.8s
+dih_16           v=16 infeasible_at_target      0.4s
+frob5_4x3_f1     v=16 infeasible_at_target     10.5s
+frob7_2x2_f2     v=16 master_no_incumbent      15.0s last_master=None
+frob7_3x2_f2     v=16 infeasible_at_target      4.0s
+frob7_6x2_f2     v=16 infeasible_at_target      0.6s
+psl27_p8_f1      v=16 infeasible_at_target      0.7s
+psl27_pl_f2      v=16 infeasible_at_target      0.7s
+psl27_pp_f2      v=16 infeasible_at_target      0.7s
+psl27pol_pl_f2   v=16 infeasible_at_target      0.8s
+s5_5_10_f1       v=16 infeasible_at_target      0.7s
+s5_5_5_5_f1      v=16 infeasible_at_target      0.5s
+s5_5_5_6_f0      v=16 infeasible_at_target      0.6s
+s5_6_10_f0       v=16 infeasible_at_target      0.9s
+z7swap_f2        v=16 master_no_incumbent      15.1s last_master=None
+z7twist_f2       v=16 master_no_incumbent      15.0s last_master=None
+z8swap_f0        v=16 infeasible_at_target      9.6s
+z8twist_f0       v=16 infeasible_at_target      0.3s
+a5_15_f2         v=17 infeasible_at_target      4.4s
+a5_5_10_f2       v=17 infeasible_at_target      4.2s
+a5_5_12_f0       v=17 infeasible_at_target      1.3s
+a5_5_5_5_f2      v=17 infeasible_at_target      1.1s
+a5_5_5_6_f1      v=17 infeasible_at_target      4.0s
+a5_5_6_6_f0      v=17 infeasible_at_target      6.5s
+a5_6_10_f1       v=17 infeasible_at_target      5.9s
+agl16_15_f1      v=17 infeasible_at_target      1.3s
+agl16_3_f1       v=17 infeasible_at_target      1.0s
+agl16_5_f1       v=17 infeasible_at_target      1.4s
+agl8_7x2_f1      v=17 infeasible_at_target      1.5s
+agl9_4_f8        v=17 master_no_incumbent      15.1s last_master=None
+agl9_8_f8        v=17 infeasible_at_target      0.8s
+cyclic           v=17 master_no_incumbent      60.1s last_master=None
+dih_17           v=17 infeasible_at_target      0.9s
+frob5_4x3_f2     v=17 master_no_incumbent      15.1s last_master=None
+frob7_3x2_f3     v=17 master_no_incumbent      15.1s last_master=None
+frob7_6x2_f3     v=17 infeasible_at_target      1.0s
+psl27_p8_f2      v=17 infeasible_at_target      1.3s
+psl27_pl_f3      v=17 infeasible_at_target      1.5s
+psl27_pp_f3      v=17 infeasible_at_target      1.8s
+psl27pol_pl_f3   v=17 infeasible_at_target      1.1s
+s5_5_10_f2       v=17 infeasible_at_target      1.3s
+s5_5_5_5_f2      v=17 infeasible_at_target      1.0s
+s5_5_5_6_f1      v=17 infeasible_at_target      1.5s
+s5_5_6_6_f0      v=17 infeasible_at_target      1.8s
+s5_6_10_f1       v=17 infeasible_at_target      1.9s
+a5_12_6_f0       v=18 infeasible_at_target     11.1s
+a5_15_f3         v=18 infeasible_at_target     14.5s
+a5_5_10_f3       v=18 infeasible_at_target     11.4s
+a5_5_12_f1       v=18 infeasible_at_target     11.4s
+a5_5_5_5_f3      v=18 infeasible_at_target     13.7s
+a5_5_5_6_f2      v=18 infeasible_at_target     11.3s
+a5_5_6_6_f1      v=18 infeasible_at_target     11.7s
+a5_6_10_f2       v=18 infeasible_at_target     11.8s
+a5_6_12_f0       v=18 infeasible_at_target      9.2s
+a5_6_6_6_f0      v=18 infeasible_at_target     13.9s
+agl16_15_f2      v=18 infeasible_at_target      3.9s
+agl16_3_f2       v=18 infeasible_at_target      7.2s
+agl16_5_f2       v=18 infeasible_at_target      3.1s
+agl8_7x2_f2      v=18 infeasible_at_target      2.3s
+agl9_4_f9        v=18 timeout                  15.2s last_master=142
+agl9_4x2_f0      v=18 master_no_incumbent      15.3s last_master=None
+agl9_8_f9        v=18 infeasible_at_target      1.6s
+agl9_8x2_f0      v=18 infeasible_at_target      3.0s
+cyclic           v=18 master_no_incumbent      60.2s last_master=None
+dih_18           v=18 infeasible_at_target      9.6s
+psl27_p8_f3      v=18 infeasible_at_target      2.9s
+psl27_pl_f4      v=18 infeasible_at_target      2.8s
+psl27_pp_f4      v=18 infeasible_at_target      2.6s
+psl27pol_pl_f4   v=18 infeasible_at_target      3.0s
+s5_5_10_f3       v=18 infeasible_at_target      4.8s
+s5_5_5_5_f3      v=18 infeasible_at_target      9.3s
+s5_5_5_6_f2      v=18 infeasible_at_target      4.0s
+s5_5_6_6_f1      v=18 infeasible_at_target      2.7s
+s5_6_10_f2       v=18 infeasible_at_target      2.9s
+s5_6_6_6_f0      v=18 infeasible_at_target      2.7s
+a5_12_6_f1       v=19 master_no_incumbent      15.5s last_master=None
+a5_5_12_f2       v=19 master_no_incumbent      15.4s last_master=None
+a5_5_5_6_f3      v=19 master_no_incumbent      15.4s last_master=None
+a5_5_6_6_f2      v=19 master_no_incumbent      15.4s last_master=None
+a5_6_10_f3       v=19 master_no_incumbent      15.4s last_master=None
+a5_6_12_f1       v=19 master_no_incumbent      15.5s last_master=None
+a5_6_6_6_f1      v=19 master_no_incumbent      15.5s last_master=None
+agl8_7x2_f3      v=19 infeasible_at_target      6.0s
+agl9_8_f10       v=19 master_no_incumbent      15.2s last_master=None
+agl9_8x2_f1      v=19 infeasible_at_target     15.1s
+cyclic           v=19 master_no_incumbent      60.2s last_master=None
+dih_19           v=19 infeasible_at_target     49.4s
+psl27_p8_f4      v=19 infeasible_at_target      5.1s
+psl27_pl_f5      v=19 infeasible_at_target      7.1s
+psl27_pp_f5      v=19 infeasible_at_target      4.7s
+psl27pol_pl_f5   v=19 infeasible_at_target      5.2s
+s5_5_5_6_f3      v=19 infeasible_at_target     11.4s
+s5_5_6_6_f2      v=19 infeasible_at_target      7.3s
+s5_6_10_f3       v=19 infeasible_at_target      8.1s
+s5_6_6_6_f1      v=19 infeasible_at_target      5.0s
+a5_10_10_f0      v=20 master_no_incumbent      15.9s last_master=None
+a5_12_6_f2       v=20 master_no_incumbent      15.8s last_master=None
+a5_20_f0         v=20 master_no_incumbent      15.9s last_master=None
+a5_5_12_f3       v=20 master_no_incumbent      15.8s last_master=None
+a5_5_15_f0       v=20 master_no_incumbent      15.9s last_master=None
+a5_5_6_6_f3      v=20 master_no_incumbent      16.0s last_master=None
+agl9_8_f11       v=20 timeout                  15.5s last_master=119
+agl9_8x2_f2      v=20 master_no_incumbent      16.0s last_master=None
+cyclic           v=20 master_no_incumbent      60.4s last_master=None
+dih_20           v=20 master_no_incumbent      60.7s last_master=None
+psl27_p8_f5      v=20 infeasible_at_target     11.3s
+psl27_pl_f6      v=20 master_no_incumbent      15.8s last_master=None
+psl27_pp_f6      v=20 master_no_incumbent      15.8s last_master=None
+psl27pol_pl_f6   v=20 infeasible_at_target      8.6s
+s5_10_10_f0      v=20 infeasible_at_target     10.8s
+s5_5_6_6_f3      v=20 infeasible_at_target     15.0s
+s5_6_6_6_f2      v=20 infeasible_at_target     13.0s
+cyclic           v=21 master_no_incumbent      60.7s last_master=None
+dih_21           v=21 master_no_incumbent      61.1s last_master=None
+psl27_flags      v=21 infeasible_at_target     16.9s
+psl27_p8_f6      v=21 master_no_incumbent      16.4s last_master=None
+psl27_pl_f7      v=21 master_no_incumbent      16.1s last_master=None
+psl27_plp        v=21 master_no_incumbent      17.0s last_master=None
+psl27_pp_f7      v=21 master_no_incumbent      16.1s last_master=None
+psl27_ppp        v=21 master_no_incumbent      17.1s last_master=None
+psl27pol_pl_f7   v=21 infeasible_at_target     20.6s
+s3_x_7           v=21 infeasible_at_target     17.7s
+s3f21_x_7        v=21 infeasible_at_target     17.1s
+s3z7_x_7         v=21 master_no_incumbent     181.0s last_master=None
+s5_10_10_f1      v=21 master_no_incumbent      16.6s last_master=None
+s5_6_6_6_f3      v=21 master_no_incumbent      16.4s last_master=None
+z3_x_7           v=21 infeasible_at_target     22.8s
+z3f21_x_7        v=21 infeasible_at_target     56.4s

@@ -1,0 +1,2 @@
+[    0.1s] n=6 v=21 group=psl27_ppp orbits=512 n-sets=54264
+[   17.1s] {"n": 6, "v": 21, "group": "psl27_ppp", "seed": 0, "status": "master_no_incumbent", "iterations": 1, "constraints": 41622, "seconds": 17.1, "record": 147}

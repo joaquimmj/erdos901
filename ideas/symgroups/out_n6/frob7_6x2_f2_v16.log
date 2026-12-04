@@ -1,0 +1,2 @@
+[    0.0s] n=6 v=16 group=frob7_6x2_f2 orbits=218 n-sets=8008
+[    0.6s] {"n": 6, "v": 16, "group": "frob7_6x2_f2", "seed": 0, "status": "infeasible_at_target", "iterations": 1, "constraints": 8358, "seconds": 0.6, "record": 147}

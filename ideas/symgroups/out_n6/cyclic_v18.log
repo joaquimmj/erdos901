@@ -1,0 +1,2 @@
+[    0.0s] n=6 v=18 group=cyclic orbits=1038 n-sets=18564
+[   60.2s] {"n": 6, "v": 18, "group": "cyclic", "seed": 0, "status": "master_no_incumbent", "iterations": 1, "constraints": 5175, "seconds": 60.2, "record": 147}

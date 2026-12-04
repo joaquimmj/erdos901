@@ -1,0 +1,2 @@
+[    0.1s] n=6 v=20 group=dih_20 orbits=1032 n-sets=38760
+[   60.7s] {"n": 6, "v": 20, "group": "dih_20", "seed": 0, "status": "master_no_incumbent", "iterations": 1, "constraints": 11490, "seconds": 60.7, "record": 147}

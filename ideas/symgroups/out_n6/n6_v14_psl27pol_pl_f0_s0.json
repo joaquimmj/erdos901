@@ -1,0 +1,11 @@
+{
+ "n": 6,
+ "v": 14,
+ "group": "psl27pol_pl_f0",
+ "seed": 0,
+ "status": "infeasible_at_target",
+ "iterations": 1,
+ "constraints": 4613,
+ "seconds": 0.1,
+ "record": 147
+}

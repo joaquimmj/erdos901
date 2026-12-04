@@ -1,0 +1,2 @@
+[    0.0s] n=5 v=19 group=d9x2_f1 orbits=692 n-sets=11628
+[   23.1s] {"n": 5, "v": 19, "group": "d9x2_f1", "seed": 0, "status": "infeasible_at_target", "iterations": 1, "constraints": 5211, "seconds": 23.1, "record": 51}

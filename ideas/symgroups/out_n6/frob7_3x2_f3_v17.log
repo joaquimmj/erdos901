@@ -1,0 +1,2 @@
+[    0.0s] n=6 v=17 group=frob7_3x2_f3 orbits=620 n-sets=12376
+[   15.1s] {"n": 6, "v": 17, "group": "frob7_3x2_f3", "seed": 0, "status": "master_no_incumbent", "iterations": 1, "constraints": 5600, "seconds": 15.1, "record": 147}

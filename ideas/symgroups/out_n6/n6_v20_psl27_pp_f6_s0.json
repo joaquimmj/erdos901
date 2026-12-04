@@ -1,0 +1,11 @@
+{
+ "n": 6,
+ "v": 20,
+ "group": "psl27_pp_f6",
+ "seed": 0,
+ "status": "master_no_incumbent",
+ "iterations": 1,
+ "constraints": 27944,
+ "seconds": 15.8,
+ "record": 147
+}

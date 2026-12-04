@@ -382,17 +382,17 @@ Lancé avec cette version :
 |---|---|---|---|
 | 8 | 1212 | **1163** | 5, 3, 3 et six sommets |
 | 11 | 25449 | **21568** | 5, 5, 3, 3, 3, 3 et deux sommets |
-| 13 | 200889 | **158061** | 5, 5, 5, 5, 5, 3, 3, 3, 3, 2 et trois sommets (recherche sur les poids, lot `batch/n`) |
+| 13 | 200889 | **158061** | 5, 5, 5, 5, 3, 3, 3, 3 et trois sommets (recherche sur les poids, lot `batch/n`) |
 | 14 | 528218 | **426775** | 9, 5, 5, 3, 2 et sept sommets |
-| 16 | 3308499 | **3076791** | 12, 6, 5, 5, 5, 5, 3, 3, 3, 3, 3 et deux sommets (recherche sur les poids, lot `batch/o`) |
+| 16 | 3308499 | **3076791** | 6, 5, 5, 5, 5, 3, 3, 3, 3, 3 et un sommet (recherche sur les poids, lot `batch/o`) |
 | 17 | 10375782 | **8614403** | 9, 6, 5, 5, 3, 3, 3, 3, 2 et quatre sommets (recherche sur les poids, lot `batch/o`) |
 | 19 | aucune (69295337 par leurs récurrences) | **57378724** | 9, 9, 5, 5, 5, 5, 3, 3, 3 et quatre sommets (lot `batch/p`) |
 | 22 | aucune (1605775675 par leurs récurrences) | **1227253898** | 13, 9, 9, 4, 3, 2 et sept sommets (lot `batch/p`) |
-| 23 | aucune (4128022710 par leurs récurrences) | **2762815277** | 9, 9, 9, 9, 5, 5, 5, 5, 3, 2, 2 et deux sommets (lot `batch/q`) |
+| 23 | aucune (4128022710 par leurs récurrences) | **2762815277** | 9, 9, 9, 9, 5, 5, 5, 5, 3, 2 et deux sommets (lot `batch/q`) |
 | 24 | aucune (6986938812 par leurs récurrences) | **6704463563** | Abbott–Moser m(3)⁸·m(8) |
 | 26 | aucune | **68165636028** | 15, 11, 6, 6, 5, 5, 4, 3, 3, 2 et trois sommets (lot `batch/p`) |
 | 31 | aucune (11008689486571 par leurs récurrences) | **9024192916272** | 16, 15, 6, 6, 5⁶, 3, 3 (lot `batch/q`) |
-| 32 | aucune (30493315563999 par leurs récurrences) | **22883271841992** | 18, 14, 14, 9⁴, 3, 2, 2 et trois sommets (lot `batch/q`) |
+| 32 | aucune (30493315563999 par leurs récurrences) | **22883271841992** | 14, 14, 9⁴, 3, 2, 2 et trois sommets (lot `batch/q`) |
 | 29 | aucune (1325927957008 par leurs récurrences) | **1152782738670** | 11, 11, 9, 9, 9, 9, 7, 4, 4, 3 et trois sommets (lot `batch/p`) |
 
 Balayages : jusqu'à 6 composantes de poids ≥ 2 et jusqu'à 10 sommets isolés ; lignes retenues dans `results/wprod/merged.txt`. Second tour (`r2_*.txt`) : jusqu'à 8 composantes lourdes pour n ≤ 10 et 7 pour n ≤ 16, sans autre amélioration. n = 5, 6, 7, 9, 10, 12, 15, 16 : pas d'amélioration dans cette plage. Les bornes pour n = 13, 14, 17 utilisent m(8) ≤ 1163.
@@ -468,3 +468,15 @@ Arbre des cas SCIP : d = 0 à 16, 18, 19 en un bloc ; d = 17 par nombre exact d'
 ## Article (brouillon)
 
 `paper/main.tex` : article scientifique (en anglais) qui reprend tout le travail, mis à jour au fil des résultats. Le PDF est compilé par le workflow `paper` et déposé sur la branche `results` (`paper/main.pdf`). Brouillon : non relu, non soumis.
+
+## Workflow multi-agents « breakthrough-hunt » (03-04/12) : six angles, aucun gain
+
+Code et journaux dans `ideas/`. Aucune amélioration ; vérification adverse sans objet.
+
+- **Composantes qui se chevauchent** (`ideas/overlap`) : fusionner deux sommets d'un record (23, 51, 147, 1163) avec n'importe quel rembourrage reste 2-coloriable (toutes les paires testées) ; Fano partagés pour n = 6 : au mieux 199 ; identifier des composantes entières : gain nul sur les 27 squelettes ; variante « face liée » prouvée correcte mais jamais meilleure.
+- **Grand voisinage exact** (`ideas/lns_window`) : sur 1163 et 147, la borne LP du remplacement d'un bloc d'arêtes dans une fenêtre de ≤ 19 sommets égale toujours le nombre d'arêtes retirées (23 et 14 fenêtres) : optimalité locale prouvée.
+- **Squelettes généralisés** (`ideas/genskel`) : les composantes 2-coloriables à une classe sont inutiles (preuve), et le produit généralisé n'est jamais moins cher que le produit pondéré aplati ; gadgets testés n = 6..12 : rien.
+- **Symétries nouvelles** (`ideas/symgroups`) : n = 5 ≤ 50 : 219 (groupe, v) infaisables sur 249 (dont Z_v v = 14..20, D_v v = 14..21) ; n = 6 ≤ 146 : 149 infaisables sur 193. HiGHS seul.
+- **Designs et codes** (`ideas/designs`) : seuls les 168 hyperovales de PG(2,4) sont non 2-coloriables (n = 6) ; codes QR/BCH/RM de poids 7, S(4,7,23), Hamming : 2-coloriables. n = 7 ≤ 420 : infaisable sous PSL(3,2) sur les 21 drapeaux et sous Z23⋊Z11.
+- **Littérature** : aucune borne publiée sous la table 2 d'Aglave et al. (arXiv jusqu'à oct. 2026, OEIS A392185, Wikipedia) ; le manuscrit de Linzmayer–Grill reste introuvable (seul un résumé de conférence Sum(m)it280) ; m(4,10) = 25 et m(5,13) ≥ 51 non trouvés dans la littérature (meilleure borne publique pour m(5,13) : 48 par comptage, thèse de Linzmayer 2018).
+- **Relecture de l'article** : 23 remarques ; corrections appliquées (poids inutilisés retirés du tableau, baseline des récurrences expliquée, argument de distance 2 complété, justification des découpages, références et citations, chiffres de la recherche locale : 80 runs, minimum 261 à v = 13).

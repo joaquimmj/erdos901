@@ -1,0 +1,2 @@
+[    0.0s] n=5 v=19 group=z8twist_f3 orbits=780 n-sets=11628
+[   25.2s] {"n": 5, "v": 19, "group": "z8twist_f3", "seed": 0, "status": "master_no_incumbent", "iterations": 1, "constraints": 4644, "seconds": 25.2, "record": 51}

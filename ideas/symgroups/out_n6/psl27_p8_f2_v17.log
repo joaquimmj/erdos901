@@ -1,0 +1,2 @@
+[    0.0s] n=6 v=17 group=psl27_p8_f2 orbits=117 n-sets=12376
+[    1.3s] {"n": 6, "v": 17, "group": "psl27_p8_f2", "seed": 0, "status": "infeasible_at_target", "iterations": 1, "constraints": 18298, "seconds": 1.3, "record": 147}

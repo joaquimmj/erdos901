@@ -1,0 +1,8 @@
+n=6 dih_19 v=19: [   49.4s] {"n": 6, "v": 19, "group": "dih_19", "seed": 0, "status": "infeasible_at_target", "iterations": 1, "constraints": 10754, "seconds": 49.4, "record": 147}
+n=6 dih_20 v=20: [   60.7s] {"n": 6, "v": 20, "group": "dih_20", "seed": 0, "status": "master_no_incumbent", "iterations": 1, "constraints": 11490, "seconds": 60.7, "record": 147}
+n=6 dih_21 v=21: [   61.1s] {"n": 6, "v": 21, "group": "dih_21", "seed": 0, "status": "master_no_incumbent", "iterations": 1, "constraints": 12264, "seconds": 61.1, "record": 147}
+n=6 cyclic v=17: [   60.1s] {"n": 6, "v": 17, "group": "cyclic", "seed": 0, "status": "master_no_incumbent", "iterations": 1, "constraints": 4539, "seconds": 60.1, "record": 147}
+n=6 cyclic v=18: [   60.2s] {"n": 6, "v": 18, "group": "cyclic", "seed": 0, "status": "master_no_incumbent", "iterations": 1, "constraints": 5175, "seconds": 60.2, "record": 147}
+n=6 cyclic v=19: [   60.2s] {"n": 6, "v": 19, "group": "cyclic", "seed": 0, "status": "master_no_incumbent", "iterations": 1, "constraints": 5529, "seconds": 60.2, "record": 147}
+n=6 cyclic v=20: [   60.4s] {"n": 6, "v": 20, "group": "cyclic", "seed": 0, "status": "master_no_incumbent", "iterations": 1, "constraints": 5970, "seconds": 60.4, "record": 147}
+n=6 cyclic v=21: [   60.7s] {"n": 6, "v": 21, "group": "cyclic", "seed": 0, "status": "master_no_incumbent", "iterations": 1, "constraints": 6195, "seconds": 60.7, "record": 147}

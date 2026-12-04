@@ -1,0 +1,2 @@
+[    0.2s] n=6 v=21 group=z3_x_7 orbits=176 n-sets=54264
+[   22.8s] {"n": 6, "v": 21, "group": "z3_x_7", "seed": 0, "status": "infeasible_at_target", "iterations": 1, "constraints": 108750, "seconds": 22.8, "record": 147}

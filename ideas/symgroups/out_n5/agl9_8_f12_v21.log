@@ -1,0 +1,2 @@
+[    0.1s] n=5 v=21 group=agl9_8_f12 orbits=1678 n-sets=20349
+[   60.7s] {"n": 5, "v": 21, "group": "agl9_8_f12", "seed": 0, "status": "timeout", "iterations": 1, "constraints": 19290, "seconds": 60.7, "record": 51, "last_master_cost": 38, "last_master_optimal": false, "lower_bound_this_v": null}

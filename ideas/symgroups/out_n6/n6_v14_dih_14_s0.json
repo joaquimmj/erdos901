@@ -1,0 +1,11 @@
+{
+ "n": 6,
+ "v": 14,
+ "group": "dih_14",
+ "seed": 0,
+ "status": "infeasible_at_target",
+ "iterations": 1,
+ "constraints": 3529,
+ "seconds": 0.1,
+ "record": 147
+}

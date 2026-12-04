@@ -1,0 +1,2 @@
+[    0.1s] n=6 v=18 group=agl9_8_f9 orbits=641 n-sets=18564
+[    1.6s] {"n": 6, "v": 18, "group": "agl9_8_f9", "seed": 0, "status": "infeasible_at_target", "iterations": 1, "constraints": 14715, "seconds": 1.6, "record": 147}

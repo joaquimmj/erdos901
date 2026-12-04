@@ -1,0 +1,11 @@
+{
+ "n": 5,
+ "v": 16,
+ "group": "agl16_1_f0",
+ "seed": 0,
+ "status": "infeasible_at_target",
+ "iterations": 1,
+ "constraints": 3948,
+ "seconds": 0.6,
+ "record": 51
+}

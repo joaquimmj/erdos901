@@ -1,0 +1,11 @@
+{
+ "n": 6,
+ "v": 15,
+ "group": "z7swap_f1",
+ "seed": 0,
+ "status": "infeasible_at_target",
+ "iterations": 1,
+ "constraints": 3052,
+ "seconds": 1.3,
+ "record": 147
+}

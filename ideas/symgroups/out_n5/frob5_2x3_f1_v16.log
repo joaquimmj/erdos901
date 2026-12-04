@@ -1,0 +1,2 @@
+[    0.1s] n=5 v=16 group=frob5_2x3_f1 orbits=480 n-sets=4368
+[   25.1s] {"n": 5, "v": 16, "group": "frob5_2x3_f1", "seed": 0, "status": "master_no_incumbent", "iterations": 1, "constraints": 2770, "seconds": 25.1, "record": 51}

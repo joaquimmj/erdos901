@@ -1,0 +1,2 @@
+[    0.1s] n=6 v=20 group=s5_6_6_6_f2 orbits=478 n-sets=38760
+[   13.0s] {"n": 6, "v": 20, "group": "s5_6_6_6_f2", "seed": 0, "status": "infeasible_at_target", "iterations": 1, "constraints": 31290, "seconds": 13.0, "record": 147}

@@ -1,0 +1,2 @@
+[    0.0s] n=5 v=17 group=d5x3_f2 orbits=688 n-sets=6188
+[   25.1s] {"n": 5, "v": 17, "group": "d5x3_f2", "seed": 0, "status": "master_no_incumbent", "iterations": 1, "constraints": 2815, "seconds": 25.1, "record": 51}

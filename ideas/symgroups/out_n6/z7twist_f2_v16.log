@@ -1,0 +1,2 @@
+[    0.0s] n=6 v=16 group=z7twist_f2 orbits=600 n-sets=8008
+[   15.0s] {"n": 6, "v": 16, "group": "z7twist_f2", "seed": 0, "status": "master_no_incumbent", "iterations": 1, "constraints": 3724, "seconds": 15.0, "record": 147}

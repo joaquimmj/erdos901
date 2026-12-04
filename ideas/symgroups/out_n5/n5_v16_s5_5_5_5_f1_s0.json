@@ -1,0 +1,11 @@
+{
+ "n": 5,
+ "v": 16,
+ "group": "s5_5_5_5_f1",
+ "seed": 0,
+ "status": "infeasible_at_target",
+ "iterations": 1,
+ "constraints": 10815,
+ "seconds": 0.8,
+ "record": 51
+}

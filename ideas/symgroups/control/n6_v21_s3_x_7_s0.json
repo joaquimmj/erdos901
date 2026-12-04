@@ -1,0 +1,17 @@
+{
+ "n": 6,
+ "v": 21,
+ "group": "s3_x_7",
+ "seed": 0,
+ "status": "optimal",
+ "iterations": 1,
+ "constraints": 112862,
+ "seconds": 17.5,
+ "record": 148,
+ "last_master_cost": 147,
+ "last_master_optimal": true,
+ "lower_bound_this_v": 147,
+ "edges": 147,
+ "beats_record": true,
+ "claim": "min edges of a s3_x_7-invariant non-2-colourable 6-uniform hypergraph on 21 vertices = 147"
+}

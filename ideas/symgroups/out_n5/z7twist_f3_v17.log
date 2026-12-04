@@ -1,0 +1,2 @@
+[    0.0s] n=5 v=17 group=z7twist_f3 orbits=477 n-sets=6188
+[   19.6s] {"n": 5, "v": 17, "group": "z7twist_f3", "seed": 0, "status": "infeasible_at_target", "iterations": 1, "constraints": 3829, "seconds": 19.6, "record": 51}

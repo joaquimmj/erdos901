@@ -1,0 +1,2 @@
+[    0.0s] n=5 v=19 group=z9swap_f1 orbits=648 n-sets=11628
+[   20.3s] {"n": 5, "v": 19, "group": "z9swap_f1", "seed": 0, "status": "infeasible_at_target", "iterations": 1, "constraints": 5193, "seconds": 20.3, "record": 51}
