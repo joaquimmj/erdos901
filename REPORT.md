@@ -528,3 +528,12 @@ Vers m(5) ≥ 38 : il reste à exclure 37 arêtes pour v = 19 à 26. État déta
 fractions exactes). Le premier vérificateur acceptait en revanche des certificats falsifiés (lignes mal formées, `python -O`) ; aucun des
 23 certificats n'utilisait ces failles, qui sont corrigées. Ce n'est pas une relecture par des pairs.
 **37 arêtes exclues à v = 19, 20 et 26** (certificats exacts, `ideas/root_exact/`, relecture en cours) : m(5) >= 38 se ramène à v = 21 à 25.
+
+## 21/12, tard : m(5) >= 41 est public depuis le 14/12 (J. Aziz)
+
+<https://github.com/johnaziz23/property-b-41> : LP sur les quadruplets d'arêtes, 8 ordres (v = 21 à 28), preuve écrite et version Lean. Manqué par notre
+première veille. Arithmétique des 8 certificats recalculée ici avec notre propre programme (`ideas/veille/check41.py`) ; Lean non rejoué ; non relu
+par des pairs. Conséquences :
+- l'objectif m(5) >= 38 est abandonné ; nos exclusions de 37 arêtes (v = 19, 20, 26) et m(5,17), m(5,18) >= 40 sont dépassées ;
+- **restent les meilleures valeurs trouvées : m(5,13) >= 54, m(5,14) >= 53, m(5,15) >= 46, m(5,16) >= 45** ;
+- nouvelle cible : m(5) >= 42 (41 arêtes, v = 21 à 29). Détails de la veille : `ideas/veille/veille_2.md`.

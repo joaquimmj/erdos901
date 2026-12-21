@@ -1,3 +1,5 @@
+> **Dépassé (21/12)** : m(5) >= 41 est public depuis le 14/12 (J. Aziz). La cible est maintenant 41 arêtes, voir `REPORT.md`.
+
 # État de l'attaque de m(5) >= 38 (21/12)
 
 But : exclure tout hypergraphe 5-uniforme non 2-coloriable à K = 37 arêtes. Publié : m(5) >= 37.

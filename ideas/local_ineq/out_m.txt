@@ -1,0 +1,1 @@
+21 9 {'c': 'one', 'g': 'm'} theta* 1.12785 Optimal rows (7434, 13339) zero 30 small 0 setup 10s solve 70s

@@ -1,0 +1,10 @@
+*.npz
+*.pkl
+__pycache__
+adv
+cache
+game
+phi
+piece
+pmax
+zeta.so

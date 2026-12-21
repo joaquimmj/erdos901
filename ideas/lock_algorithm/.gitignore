@@ -1,0 +1,11 @@
+*.npz
+*.pkl
+__pycache__
+cache
+price
+sim
+sim2
+sim3
+sim4
+sim5
+sim6

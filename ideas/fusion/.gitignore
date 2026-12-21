@@ -1,0 +1,6 @@
+*.npz
+*.pkl
+__pycache__
+cache
+place2
+xgen

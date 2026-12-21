@@ -29,7 +29,7 @@ $m(17)\le 8614403$, below the published bounds $1212$, $25449$, $200889$, $52821
 and $10375782$, and new bounds for several $n$ between 18 and 32. For $n=5$, where $51$ has stood
 since 1969, a linear program on the counts of ordered edge triples, with certificates checked in
 exact rational arithmetic, gives lower bounds on the number of edges for a given number $v$ of
-vertices: $54$, $53$, $46$, $45$, $40$, $40$ for $v=13,\dots,18$. We also show by exact search that no
+vertices: $54$, $53$, $46$, $45$ for $v=13,14,15,16$. We also show by exact search that no
 50-edge example lies within distance 2 of the 51-edge Abbott--Hanson hypergraph. Code and data are public.
 \end{abstract}
 
@@ -41,8 +41,8 @@ bounds are $c\,2^n\sqrt{n/\log n}\le m(n)\le C\,n^2 2^n$ \cite{RS,CK,E},
 and nothing in this note changes them: like the Abbott--Moser bound $m(n)\le(\sqrt7+o(1))^n$, our
 recursive constructions are exponentially larger than $n^2 2^n$ for large $n$.
 Our subject is the exact values for small $n$. Known: $m(1)=1$, $m(2)=3$, $m(3)=7$ (Fano plane),
-$m(4)=23$ \cite{S,T,O}, and $m(5)\le 51$ \cite{AH}. For $n=5$ the best published lower bound was $32$ \cite{GL}; the
-unrefereed manuscript \cite{LM} of December 2026 gives $37$. Table~2 of Aglave et
+$m(4)=23$ \cite{S,T,O}, and $m(5)\le 51$ \cite{AH}. For $n=5$ the best published lower bound was $32$ \cite{GL}; two
+unrefereed works of December 2026 give $37$ \cite{LM} and $41$ \cite{Az}. Table~2 of Aglave et
 al.\ \cite{AASS} lists the best published upper bounds for $n\le 17$; some rest on Mathews, Panda
 and Shannigrahi \cite{MPS}.
 
@@ -53,7 +53,7 @@ skeleton; a heuristic search over component sizes improves the published upper b
 (Table~\ref{tab:main}). The $n=8$ hypergraph is given explicitly and certified by a SAT solver
 with a DRAT proof.
 \item For $n=5$: exactly certified lower bounds on $m(5,v)$, the minimum on at most $v$ vertices,
-for $13\le v\le 18$, by a linear program on edge triples (Theorem~\ref{thm:lp}); no 50-edge repair of the 51-edge hypergraph at distance 2, nor at
+for $13\le v\le 16$, by a linear program on edge triples (Theorem~\ref{thm:lp}); no 50-edge repair of the 51-edge hypergraph at distance 2, nor at
 distances 3 and 4 on its own vertices (Section~\ref{sec:repair}).
 \item Negative results: several natural families provably contain nothing below the records
 (Section~\ref{sec:negative}).
@@ -177,7 +177,9 @@ integers and fractions and recomputes every row from its definition. A second ch
 formulas (\texttt{ideas/referee/check2.py}), accepts the same certificates and finds the same rows as exact fractions. The row
 formulas were also compared with brute-force averages on random small hypergraphs ($n\le4$, $v\le7$). The same system gives $m(3,7)\ge7$ and $m(4,8)\ge35$, which are sharp, and
 $m(4,9)\ge24$, $m(4,10)\ge24$, $m(4,11)\ge20$, where the true values are $26$, $25$, $23$. The manuscript \cite{LM} has
-$52,52,42,42$ for $v=13,\dots,16$ and $37$ for every $v$. The best known upper bounds for $v=13,\dots,17$ are $65,65,61,57,51$.
+$52,52,42,42$ for $v=13,\dots,16$ and $37$ for every $v$; the public computer-assisted proof \cite{Az} gives $41$ for every $v$, which is stronger than our
+bounds for $v=17,18$ but not for $v\le16$. We recomputed the finite arithmetic of \cite{Az} with our own program; we did not replay its
+formal (Lean) version. The best known upper bounds for $v=13,\dots,17$ are $65,65,61,57,51$.
 
 Before this we had obtained a weaker bound by a different method, which we keep as an independent check.
 \begin{theorem}\label{thm:m513}
@@ -272,6 +274,7 @@ bounds above may already be known there.
 \bibitem{AM} H.~L. Abbott, L.~Moser, On a combinatorial problem of Erd\H{o}s and Hajnal, Canad. Math. Bull. 7 (1964).
 \bibitem{Agarwal} A.~Agarwal, An exact locked-permutation certificate for Property B: $m(5)\ge 33$, release v1.0.0, Zenodo, doi:10.5281/zenodo.22070117, 2026 (not peer reviewed).
 \bibitem{AASS} J.~Aglave, V.~A. Amarnath, S.~Shannigrahi, S.~Singh, Improved bounds for uniform hypergraphs without property B, Australas. J. Combin. 76 (2020); arXiv:1602.00218.
+\bibitem{Az} J.~Aziz, A lower bound of 41 for Property B at uniformity five, \url{https://github.com/johnaziz23/property-b-41}, 14 December 2026 (not peer reviewed).
 \bibitem{CK} D.~Cherkashin, J.~Kozik, A note on random greedy coloring of uniform hypergraphs, Random Structures Algorithms 47 (2015).
 \bibitem{E} P.~Erd\H{o}s, On a combinatorial problem II, Acta Math. Acad. Sci. Hungar. 15 (1964).
 \bibitem{GL} K.~Grill, D.~Linzmayer, Improved lower bounds for Property B, arXiv:2403.05674v3 (2024).
