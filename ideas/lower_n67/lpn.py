@@ -11,6 +11,7 @@ H=os.path.dirname(os.path.abspath(__file__)); can=lambda t:(t[0],)+tuple(sorted(
 def counting(n,v): s=v//2; return -(-comb(v,n)//(comb(s,n)+comb(v-s,n)))
 class LP:
     def __init__(s,n,v,w1=2,w3=1,ub=1000,pairs=False):
+        assert v<=63, "gen.cpp tables stop at 63"
         s.n,s.v=n,v; smin=max(n if v>=2*n else v-n, v//2-w1) if v>=2*n else v//2
         out=subprocess.run([H+"/gen",str(n),str(v),str(smin)],capture_output=True,text=True).stdout.split("\n")
         N=s.N=int(out[0]); s.ty=[tuple(map(int,l.split())) for l in out[1:N+1]]; s.id={t:i for i,t in enumerate(s.ty)}

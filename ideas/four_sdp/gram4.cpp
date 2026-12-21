@@ -72,7 +72,7 @@ int main(int ac,char**av){ n=atoi(av[1]);v=atoi(av[2]);m=atof(av[3]);Lm=atoi(av[
         double cu[4]={2*l2,2*l2,l3,l3}; V4 b; for(b[3]=0;b[3]<=D[3];b[3]++)for(b[2]=0;b[2]<=D[2];b[2]++)for(b[1]=0;b[1]<=D[1];b[1]++)for(b[0]=0;b[0]<=D[0];b[0]++){ double*Q=&PT[((long)t*nn+node(i,b))*5]; for(int a=0;a<4;a++){double p=cu[a]; for(int z=0;z<4&&p;z++)if(X[a][z])p*=fall(b[z],X[a][z])/fall(D[z],X[a][z]); Q[0]+=p;}
           for(auto&y:pv){ if(b[y.q]>=D[y.q])continue; double p=y.c; for(int z=0;z<4&&p;z++){int dl=z==y.q; p*=fall(b[z],y.u[z])*fall(D[z]-dl-b[z],y.w[z])/fall(D[z],y.u[z]+y.w[z]+dl);} Q[1+y.q]+=p; } } } }
     // -------- cuts / small sets
-    Ty b; b.fill(0); auto leaf=[&](int s,double w,int mode){ int f4[4],p2[16],p3[16]; for(int q=0;q<16;q++)p2[q]=0; for(int q=1;q<16;q++)if(b[q])for(int z=q;z;z=(z-1)&q)p2[z]+=b[q]; (void)p3; for(int a=0;a<4;a++)f4[a]=p2[1<<a];
+    Ty b; b.fill(0); auto leaf=[&](int s,double w,int mode){ int f4[4],p2[16]; for(int q=0;q<16;q++)p2[q]=0; for(int q=1;q<16;q++)if(b[q])for(int z=q;z;z=(z-1)&q)p2[z]+=b[q]; for(int a=0;a<4;a++)f4[a]=p2[1<<a];
       double y[4]; for(int a=0;a<4;a++)y[a]=mode==0?(f4[a]==0||f4[a]==n):(f4[a]==s);
       double l=mode==0?1:ell(s);
       // rooted at E
@@ -97,10 +97,9 @@ int main(int ac,char**av){ n=atoi(av[1]);v=atoi(av[2]);m=atof(av[3]);Lm=atoi(av[
     if(on('L')||on('O')||on('Q')||on('B'))for(int s:cuts)go(s,0); if(on('G')||on('I')||on('J')){go(1,1);go(2,1);}
     // -------- panels, from the greedy tensors
     if(on('H'))for(auto&fh:FH){ int h=fh.first,s=(v-h)/2; double tot=C(v,s); for(int z=0;z<h;z++)tot*=v-s-z; for(int i=0;i<n;i++){ if(!MS[t*n+i])continue; V4 D=ND[i]; auto Q=[&](const V4&b){return &PT[((long)t*nn+node(i,b))*5];};
-        V4 b; function<void(int,V4,int,int,double,double)> walk; V4 st; int aE,aF,ab; walk=[&](int k,V4 c,int uE,int uF,double w,double cost){ if(k==h){ V4 cb; for(int z=0;z<4;z++)cb[z]=D[z]-c[z]; double tc=(cost+Q(cb)[0]-MS[t*n+i]*0-0)*w; tc-=0; 
-              int bE=n-aE-PC(uE),bF=n-aF-PC(uF),bb=cb[3]; double full=tc; // subtract the constant 1 (mass of the ordered pairs)
-              full-=w*MS[t*n+i]*l2; for(int kb:fh.second.b){Blk&q=B[kb]; auto e=q.at.find(V4{aE,uE,0,0}); if(e==q.at.end())continue; double kd=KT[q.r[0]][q.D[0]][aE][aE][aE]*KT[q.r[1]][q.D[1]][bE][bE][bE]; put(q,e->second,e->second,full*kd/(m-1)); auto ff=q.at.find(V4{aF,uF,0,0}); if(ff==q.at.end())continue; double kc=KT[q.r[0]][q.D[0]][aE][aF][ab]*KT[q.r[1]][q.D[1]][bE][bF][bb]; put(q,e->second,ff->second,full*kc);} return; }
-            for(int z=0;z<4;z++)if(c[z]<D[z]){ double co=cost+Q(c)[1+z]*D0(D,c,z); V4 c2=c; c2[z]++; walk(k+1,c2,uE|((z&1)<<k),uF|((z>>1)<<k),w*(D[z]-c[z]),co); } };
+        V4 b; function<void(int,V4,int,int,double,double)> walk; int aE,aF,ab; walk=[&](int k,V4 c,int uE,int uF,double w,double cost){ if(k==h){ V4 cb; for(int z=0;z<4;z++)cb[z]=D[z]-c[z]; double full=(cost+Q(cb)[0]-MS[t*n+i]*l2)*w; int bE=n-aE-PC(uE),bF=n-aF-PC(uF),bb=cb[3]; // greedy count minus 1
+              for(int kb:fh.second.b){Blk&q=B[kb]; auto e=q.at.find(V4{aE,uE,0,0}); if(e==q.at.end())continue; double kd=KT[q.r[0]][q.D[0]][aE][aE][aE]*KT[q.r[1]][q.D[1]][bE][bE][bE]; put(q,e->second,e->second,full*kd/(m-1)); auto ff=q.at.find(V4{aF,uF,0,0}); if(ff==q.at.end())continue; double kc=KT[q.r[0]][q.D[0]][aE][aF][ab]*KT[q.r[1]][q.D[1]][bE][bF][bb]; put(q,e->second,ff->second,full*kc);} return; }
+            for(int z=0;z<4;z++)if(c[z]<D[z]){ double co=cost+Q(c)[1+z]; V4 c2=c; c2[z]++; walk(k+1,c2,uE|((z&1)<<k),uF|((z>>1)<<k),w*(D[z]-c[z]),co); } };
         for(b[0]=0;b[0]<=min(s,D[0]);b[0]++)for(b[1]=0;b[1]<=D[1];b[1]++)for(b[2]=0;b[2]<=D[2];b[2]++){b[3]=s-b[0]-b[1]-b[2]; if(b[3]<0||b[3]>D[3])continue; aE=b[1]+b[3];aF=b[2]+b[3];ab=b[3]; double w=1; for(int z=0;z<4;z++)w*=C(D[z],b[z]); walk(0,b,0,0,w/tot,Q(b)[0]);} } }
   }
   FILE*x=fopen((o+".txt").c_str(),"w"); fprintf(x,"%d %d %.17g %d %d %zu\n",n,v,m,Lm,T,B.size()); for(auto&t:ty){for(int q=0;q<16;q++)fprintf(x,"%d ",t[q]); fputc('\n',x);} for(auto&b:B){fprintf(x,"%s|%d|",b.key.c_str(),b.N); for(auto&z:b.ix)fprintf(x,"%d,%d,%d,%d;",z[0],z[1],z[2],z[3]); fputc('\n',x);} fclose(x);

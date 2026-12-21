@@ -1,0 +1,10 @@
+n=12 v=144 t= 1.00 k=    2048  P(fail): red 0.001  sym 0.016   coin-model union bound 0.019   forced/run red 45 sym 1.7
+n=12 v=144 t= 2.00 k=    4096  P(fail): red 0.006  sym 0.060   coin-model union bound 0.075   forced/run red 50 sym 3.3
+n=12 v=144 t= 3.00 k=    6144  P(fail): red 0.019  sym 0.139   coin-model union bound 0.168   forced/run red 53 sym 4.3
+n=12 v=144 t= 4.00 k=    8192  P(fail): red 0.036  sym 0.214   coin-model union bound 0.299   forced/run red 55 sym 5.4
+n=12 v=144 t= 6.00 k=   12288  P(fail): red 0.090  sym 0.401   coin-model union bound 0.672   forced/run red 57 sym 6.8
+n=16 v=256 t= 1.00 k=   32768  P(fail): red 0.000  sym 0.013   coin-model union bound 0.013   forced/run red 88 sym 1.8
+n=16 v=256 t= 2.00 k=   65536  P(fail): red 0.005  sym 0.043   coin-model union bound 0.053   forced/run red 95 sym 3.5
+n=16 v=256 t= 4.00 k=  131072  P(fail): red 0.020  sym 0.170   coin-model union bound 0.214   forced/run red 101 sym 5.8
+n=16 v=256 t= 6.00 k=  196608  P(fail): red 0.067  sym 0.333   coin-model union bound 0.481   forced/run red 105 sym 7.3
+n=16 v=256 t= 8.00 k=  262144  P(fail): red 0.140  sym 0.475   coin-model union bound 0.854   forced/run red 107 sym 8.8

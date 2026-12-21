@@ -61,7 +61,7 @@ void rooted(int mode,int n,int s,double K,double l,int np,const signed char*pat,
 // endp[mask][col] : expected endpoint cost of a block with these counts ; step[q][mask][col] : pivot cost when the next free point is in cell q
 void path(int n,double K,int i,int np,const signed char*pat,const int*typ,const double*wt,const int*col,int nc,int nm,const int*mk,double*endp,double*step,double*mass){ init();
   int D[4]={n-10+i,5-i,5-i,i}, E[4]={0,5-i,0,i}, F[4]={0,0,5-i,i};
-  static double ff[41][7]; for(int a=0;a<41;a++) for(int b=0;b<7;b++) ff[a][b]=fall(a,b);
+  static double ff[41][12]; for(int a=0;a<41;a++) for(int b=0;b<12;b++) ff[a][b]=fall(a,b);
   for(int p=0;p<np;p++){ const signed char*g=pat+16*p; if(g[3]+g[7]+g[11]+g[15]!=i) continue; int c=col[typ[p]]; double w=wt[p]; mass[c]+=w; int G[4],H[4],Z[4]; for(int j=0;j<4;j++){ Z[j]=g[j+12]; G[j]=g[j+4]+Z[j]; H[j]=g[j+8]+Z[j]; }
     auto U=[&](const int*r,double f){ double den=1; for(int j=0;j<4;j++) den*=ff[D[j]][r[j]]; for(int m=0;m<nm;m++){ const int*b=mk+4*m; double x=f; for(int j=0;j<4&&x;j++) x*=ff[b[j]][r[j]]; if(x) endp[(size_t)m*nc+c]+=x/den; } };
     U(E,w);U(F,w);U(G,w*(K-2));

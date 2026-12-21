@@ -33,7 +33,7 @@ class Orders:
         s.tri=[t for t in it.product(range(5),repeat=4) if t[0]<=t[1]<=t[2] and t[3]<=t[0] and min(ccells(n,t))>=0]; assert len(s.tri)==44
 class Lin:
     """linear rows sharing the same support cols"""
-    def __init__(s,cols,R,keyf): s.cols,s.R,s.keyf=cols,R,keyf
+    def __init__(s,cols,R,keyf,mx=None): s.cols,s.R,s.keyf,s.mx=cols,R,keyf,np.ones(len(R)) if mx is None else mx      # R = true row / mx
 class Block:
     def __init__(s,tag,cols,T,mult=1.): s.tag,s.cols,s.T,s.mult=tag,cols,T,mult      # T = true matrix / mult ; index order as in proof.md
 def reg(T): return (T+T.transpose(0,2,1))/2
@@ -56,9 +56,9 @@ def triple_rows(O,K,sizes=None,cover=None):
             p=[(i,j) for i in range(8) for j in range(i,8) if i&j==0 and c[i]*(c[j]-(i==j))>0]
             R.append(np.array([(K-3)*A[:,i]*(A[:,j]-(i==j))/(c[i]*(c[j]-(i==j)))-1 for i,j in p])@agg); keys.append(('both',ti,np.array(p)))
         R=np.vstack(R); fl=[(k[0],k[1],tuple(map(int,b))) for k in keys for b in k[2]]
-        mx=np.abs(R).max(1); g=(R.min(1)<-1e-12*mx); R=R[g]/mx[g,None]; fl=[(a,b,*c) for (a,b,c),x in zip(fl,g) if x]
+        mx=np.abs(R).max(1); g=(R.min(1)<-1e-12*mx); mx=mx[g]; R=R[g]/mx[:,None]; fl=[(a,b,*c) for (a,b,c),x in zip(fl,g) if x]
         # exact duplicates (colour classes seen twice) are dropped
-        _,u=np.unique(np.round(R,12),axis=0,return_index=True); out.append(Lin(cols,R[u],[fl[x] for x in u]))
+        _,u=np.unique(np.round(R,12),axis=0,return_index=True); out.append(Lin(cols,R[u],[fl[x] for x in u],mx[u]))
     return out
 KT=None
 def ktab():
@@ -151,10 +151,12 @@ def panel_block(O,K,paths,s,h):
     for p in paths:
         t=np.zeros((len(p.cols),N,N)); L.panel(n,s,h,D_(K),p.i,len(p.cols),p.nm,P(np.arange(p.nm,dtype=np.int32)),P(p.end),P(p.step),P(p.mass),P(z),N,P(t)); T[p.cols]+=t
     return Block(('panel',s,h),np.arange(O.nt),reg(T))
-def int_rows(O,K,mode,sizes,ks):
+def int_rows(O,K,mode,sizes,ks,raw=False):
     """(R-k)(R-k-1)>=0 averaged over the sets S with counts b in the cells (neither,E,F,both) of a pair (E,F)"""
     n=O.n; out=[]; g=O.pat; I=g[:,3]+g[:,7]+g[:,11]+g[:,15]
     for i in range(5):
         D=(n-10+i,5-i,5-i,i); cols=np.unique(O.typ[I==i]); col=np.full(O.nt,-1); col[cols]=range(len(cols)); B=[(b,k) for s in sizes for b in occ(D,s) for k in ks]; bb=np.array([b for b,k in B]); kk=np.array([k for b,k in B]); R=np.zeros((len(B),len(cols)))
-        L.introw(mode,n,D_(K),i,O.np,P(O.pat),P(O.typ),P(O.wt),P(I32(col)),len(cols),len(B),P(I32(bb)),P(I32(kk)),P(R)); mx=np.abs(R).max(1); m=(R.min(1)<-1e-12*mx)&(mx>1e-12); out.append(Lin(cols,R[m]/mx[m,None],[(('im','ip')[mode],i,int(k),*b) for (b,k),u in zip(B,m) if u]))
+        L.introw(mode,n,D_(K),i,O.np,P(O.pat),P(O.typ),P(O.wt),P(I32(col)),len(cols),len(B),P(I32(bb)),P(I32(kk)),P(R)); mx=np.abs(R).max(1); m=(R.min(1)<-1e-12*mx)&(mx>1e-12)
+        if raw: m[:]=True; mx[:]=1
+        out.append(Lin(cols,R[m]/mx[m,None],[(('im','ip')[mode],i,int(k),*b) for (b,k),u in zip(B,m) if u],mx[m]))
     return out
