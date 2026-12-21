@@ -1,0 +1,11 @@
+21 D 9 w 1 th 1 | open: the local bounds sum to >= th | 
+21 D 9 w 1 th 1.01 | open: the local bounds sum to >= th | 
+21 D 9 w 1 th 1.02 | open: the local bounds sum to >= th | 
+21 D 9 w 1 th 1.04 | open: the local bounds sum to >= th | 
+21 D 9 w 1 th 1.06 | round 4 t* [-1.6e-07,-6.9e-08] EXCLUDED (floating) 260s | 
+21 D 10 w 1 th 1 | open: the local bounds sum to >= th | 
+21 D 10 w 1 th 1.01 | open: the local bounds sum to >= th | 
+21 D 10 w 1 th 1.02 | open: the local bounds sum to >= th | 
+21 D 10 w 1 th 1.04 | open: the local bounds sum to >= th | 
+21 D 10 w 1 th 1.06 | open: the local bounds sum to >= th | 
+SUMMARY v=21 w=1 nc=8 D9:1o,1.01o,1.02o,1.04o,1.06X D10:1o,1.01o,1.02o,1.04o,1.06o

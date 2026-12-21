@@ -1,0 +1,33 @@
+25 D 8 w 0 th 1 | open: the local bounds sum to >= th | 
+25 D 8 w 0 th 1.01 | open: the local bounds sum to >= th | 
+25 D 8 w 0 th 1.02 | open: the local bounds sum to >= th | 
+25 D 8 w 0 th 1.04 | open: the local bounds sum to >= th | 
+25 D 8 w 0 th 1.06 | round 3 t* [-2.7e-07,-2.0e-07] EXCLUDED (floating) 44s | 
+25 D 9 w 0 th 1 | open: the local bounds sum to >= th | 
+25 D 9 w 0 th 1.01 | open: the local bounds sum to >= th | 
+25 D 9 w 0 th 1.02 | open: the local bounds sum to >= th | 
+25 D 9 w 0 th 1.04 | open: the local bounds sum to >= th | 
+25 D 9 w 0 th 1.06 | open: the local bounds sum to >= th | 
+25 D 9 w 0 th 1.09 | round 3 t* [-3.0e-07,-2.1e-07] EXCLUDED (floating) 55s | 
+25 D 10 w 0 th 1 | open: the local bounds sum to >= th | 
+25 D 10 w 0 th 1.01 | open: the local bounds sum to >= th | 
+25 D 10 w 0 th 1.02 | open: the local bounds sum to >= th | 
+25 D 10 w 0 th 1.04 | open: the local bounds sum to >= th | 
+25 D 10 w 0 th 1.06 | open: the local bounds sum to >= th | 
+25 D 10 w 0 th 1.09 | open: the local bounds sum to >= th | 
+25 D 10 w 0 th 1.13 | round 2 t* [-1.3e-07,-4.2e-08] EXCLUDED (floating) 52s | 
+25 D 11 w 0 th 1 | open: the local bounds sum to >= th | 
+25 D 11 w 0 th 1.01 | open: the local bounds sum to >= th | 
+25 D 11 w 0 th 1.02 | open: the local bounds sum to >= th | 
+25 D 11 w 0 th 1.04 | open: the local bounds sum to >= th | 
+25 D 11 w 0 th 1.06 | open: the local bounds sum to >= th | 
+25 D 11 w 0 th 1.09 | open: the local bounds sum to >= th | 
+25 D 11 w 0 th 1.13 | round 3 t* [-4.5e-07,-3.6e-07] EXCLUDED (floating) 92s | 
+25 D 12 w 0 th 1 | open: the local bounds sum to >= th | 
+25 D 12 w 0 th 1.01 | open: the local bounds sum to >= th | 
+25 D 12 w 0 th 1.02 | open: the local bounds sum to >= th | 
+25 D 12 w 0 th 1.04 | open: the local bounds sum to >= th | 
+25 D 12 w 0 th 1.06 | open: the local bounds sum to >= th | 
+25 D 12 w 0 th 1.09 | open: the local bounds sum to >= th | 
+25 D 12 w 0 th 1.13 | round 4 t* [-2.1e-07,-1.2e-07] EXCLUDED (floating) 138s | 
+SUMMARY v=25 w=0 nc=8 D8:1o,1.01o,1.02o,1.04o,1.06X D9:1o,1.01o,1.02o,1.04o,1.06o,1.09X D10:1o,1.01o,1.02o,1.04o,1.06o,1.09o,1.13X D11:1o,1.01o,1.02o,1.04o,1.06o,1.09o,1.13X D12:1o,1.01o,1.02o,1.04o,1.06o,1.09o,1.13X

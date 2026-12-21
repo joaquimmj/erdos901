@@ -1,0 +1,24 @@
+21 D 9 w 0 th 1 | open: the local bounds sum to >= th | 
+21 D 9 w 0 th 1.01 | open: the local bounds sum to >= th | 
+21 D 9 w 0 th 1.02 | open: the local bounds sum to >= th | 
+21 D 9 w 0 th 1.04 | open: the local bounds sum to >= th | 
+21 D 9 w 0 th 1.06 | round 5 t* [-1.6e-07,-7.8e-08] EXCLUDED (floating) 116s | 
+21 D 10 w 0 th 1 | open: the local bounds sum to >= th | 
+21 D 10 w 0 th 1.01 | open: the local bounds sum to >= th | 
+21 D 10 w 0 th 1.02 | open: the local bounds sum to >= th | 
+21 D 10 w 0 th 1.04 | open: the local bounds sum to >= th | 
+21 D 10 w 0 th 1.06 | open: the local bounds sum to >= th | 
+21 D 10 w 0 th 1.09 | round 4 t* [-4.8e-07,-4.0e-07] EXCLUDED (floating) 97s | 
+21 D 11 w 0 th 1 | open: the local bounds sum to >= th | 
+21 D 11 w 0 th 1.01 | open: the local bounds sum to >= th | 
+21 D 11 w 0 th 1.02 | open: the local bounds sum to >= th | 
+21 D 11 w 0 th 1.04 | open: the local bounds sum to >= th | 
+21 D 11 w 0 th 1.06 | open: the local bounds sum to >= th | 
+21 D 11 w 0 th 1.09 | round 3 t* [-2.8e-07,-1.9e-07] EXCLUDED (floating) 95s | 
+21 D 12 w 0 th 1 | open: the local bounds sum to >= th | 
+21 D 12 w 0 th 1.01 | open: the local bounds sum to >= th | 
+21 D 12 w 0 th 1.02 | open: the local bounds sum to >= th | 
+21 D 12 w 0 th 1.04 | open: the local bounds sum to >= th | 
+21 D 12 w 0 th 1.06 | open: the local bounds sum to >= th | 
+21 D 12 w 0 th 1.09 | round 3 t* [-1.3e-07,-3.7e-08] EXCLUDED (floating) 107s | 
+SUMMARY v=21 w=0 nc=8 D9:1o,1.01o,1.02o,1.04o,1.06X D10:1o,1.01o,1.02o,1.04o,1.06o,1.09X D11:1o,1.01o,1.02o,1.04o,1.06o,1.09X D12:1o,1.01o,1.02o,1.04o,1.06o,1.09X

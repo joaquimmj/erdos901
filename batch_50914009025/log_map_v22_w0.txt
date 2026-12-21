@@ -1,0 +1,32 @@
+22 D 9 w 0 th 1 | open: the local bounds sum to >= th | 
+22 D 9 w 0 th 1.01 | open: the local bounds sum to >= th | 
+22 D 9 w 0 th 1.02 | open: the local bounds sum to >= th | 
+22 D 9 w 0 th 1.04 | open: the local bounds sum to >= th | 
+22 D 9 w 0 th 1.06 | open: the local bounds sum to >= th | 
+22 D 9 w 0 th 1.09 | round 2 t* [-5.6e-07,-4.8e-07] EXCLUDED (floating) 36s | 
+22 D 10 w 0 th 1 | open: the local bounds sum to >= th | 
+22 D 10 w 0 th 1.01 | open: the local bounds sum to >= th | 
+22 D 10 w 0 th 1.02 | open: the local bounds sum to >= th | 
+22 D 10 w 0 th 1.04 | open: the local bounds sum to >= th | 
+22 D 10 w 0 th 1.06 | open: the local bounds sum to >= th | 
+22 D 10 w 0 th 1.09 | round 3 t* [-2.6e-07,-1.7e-07] EXCLUDED (floating) 58s | 
+22 D 11 w 0 th 1 | open: the local bounds sum to >= th | 
+22 D 11 w 0 th 1.01 | open: the local bounds sum to >= th | 
+22 D 11 w 0 th 1.02 | open: the local bounds sum to >= th | 
+22 D 11 w 0 th 1.04 | open: the local bounds sum to >= th | 
+22 D 11 w 0 th 1.06 | open: the local bounds sum to >= th | 
+22 D 11 w 0 th 1.09 | round 3 t* [-1.4e-07,-5.6e-08] EXCLUDED (floating) 65s | 
+22 D 12 w 0 th 1 | open: the local bounds sum to >= th | 
+22 D 12 w 0 th 1.01 | open: the local bounds sum to >= th | 
+22 D 12 w 0 th 1.02 | open: the local bounds sum to >= th | 
+22 D 12 w 0 th 1.04 | open: the local bounds sum to >= th | 
+22 D 12 w 0 th 1.06 | open: the local bounds sum to >= th | 
+22 D 12 w 0 th 1.09 | round 29 t* [-8.2e-08,1.6e-09] shares 0.28 0.05 0.09 0.18 0.37 0.02 0.01 sum of the local bounds 1.0872 per degree 0.67 0.84 1.03 1.19 1.37 1.52 1.64 cuts 61 solve 20s sep 4s total 748s | 
+22 D 12 w 0 th 1.13 | round 2 t* [-5.4e-07,-4.6e-07] EXCLUDED (floating) 61s | 
+22 D 13 w 0 th 1 | open: the local bounds sum to >= th | 
+22 D 13 w 0 th 1.01 | open: the local bounds sum to >= th | 
+22 D 13 w 0 th 1.02 | open: the local bounds sum to >= th | 
+22 D 13 w 0 th 1.04 | open: the local bounds sum to >= th | 
+22 D 13 w 0 th 1.06 | open: the local bounds sum to >= th | 
+22 D 13 w 0 th 1.09 timeout b'the local bounds 1.0889 per degree 0.67 0.84 1.03 1.19 1.37 1.52 1.65 1.76 cuts 56 solve 22s sep 6s total 143s\nround 5 t* [-2.2e-10,2.1e-08] shares 0.25 0.09 0.13 0.19 0.26 0.05 0.02 0.01 sum of the local bounds 1.0899 per degree 0.67 0.84 1.03 1.19 1.37 1.52 1.65 1.77 cuts 9 solve 26s sep 6s total 175s\nround 6 t* [-5.7e-09,8.8e-08] shares 0.25 0.10 0.13 0.18 0.26 0.05 0.02 0.01 sum of the local bounds 1.0899 per degree 0.67 0.84 1.03 1.19 1.37 1.52 1.65 1.76 cuts 47 solve 27s sep 7s total 208s\n'
+SUMMARY v=22 w=0 nc=8 D9:1o,1.01o,1.02o,1.04o,1.06o,1.09X D10:1o,1.01o,1.02o,1.04o,1.06o,1.09X D11:1o,1.01o,1.02o,1.04o,1.06o,1.09X D12:1o,1.01o,1.02o,1.04o,1.06o,1.09?,1.13X D13:1o,1.01o,1.02o,1.04o,1.06o,1.09?

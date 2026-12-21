@@ -1,0 +1,14 @@
+23 D 9 w 1 th 1 | open: the local bounds sum to >= th | 
+23 D 9 w 1 th 1.01 | open: the local bounds sum to >= th | 
+23 D 9 w 1 th 1.02 | open: the local bounds sum to >= th | 
+23 D 9 w 1 th 1.04 | open: the local bounds sum to >= th | 
+23 D 9 w 1 th 1.06 | open: the local bounds sum to >= th | 
+23 D 9 w 1 th 1.09 | round 3 t* [-3.0e-07,-2.3e-07] EXCLUDED (floating) 185s | 
+23 D 10 w 1 th 1 | open: the local bounds sum to >= th | 
+23 D 10 w 1 th 1.01 | open: the local bounds sum to >= th | 
+23 D 10 w 1 th 1.02 | open: the local bounds sum to >= th | 
+23 D 10 w 1 th 1.04 | open: the local bounds sum to >= th | 
+23 D 10 w 1 th 1.06 | open: the local bounds sum to >= th | 
+23 D 10 w 1 th 1.09 | round 4 t* [-1.1e-07,-2.1e-08] EXCLUDED (floating) 289s | 
+23 D 11 w 1 th 1 timeout b'blocks 6 dims [183, 183, 183, 183, 183, 183] links 154 rows [25737, 25740, 25740, 25738, 25743, 25743]\nsetup 55s, positions [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]\nround 0 t* [-1.6e-11,5.7e-10] shares 0.28 0.18 0.15 0.13 0.13 0.13 sum of the local bounds 0.8898 per degree 0.67 0.74 0.84 0.98 1.13 1.29 cuts 30 solve 36s sep 7s total 98s\n'
+SUMMARY v=23 w=1 nc=8 D9:1o,1.01o,1.02o,1.04o,1.06o,1.09X D10:1o,1.01o,1.02o,1.04o,1.06o,1.09X D11:1?

@@ -1,0 +1,25 @@
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+22 D 9 w 1 th 1 | open: the local bounds sum to >= th | 
+22 D 9 w 1 th 1.01 | open: the local bounds sum to >= th | 
+22 D 9 w 1 th 1.02 | open: the local bounds sum to >= th | 
+22 D 9 w 1 th 1.04 | open: the local bounds sum to >= th | 
+22 D 9 w 1 th 1.06 | open: the local bounds sum to >= th | 
+22 D 9 w 1 th 1.09 | round 3 t* [-7.8e-07,-7.0e-07] EXCLUDED (floating) 91s | 
+22 D 10 w 1 th 1 | open: the local bounds sum to >= th | 
+22 D 10 w 1 th 1.01 | open: the local bounds sum to >= th | 
+22 D 10 w 1 th 1.02 | open: the local bounds sum to >= th | 
+22 D 10 w 1 th 1.04 | open: the local bounds sum to >= th | 
+22 D 10 w 1 th 1.06 | open: the local bounds sum to >= th | 
+22 D 10 w 1 th 1.09 | round 3 t* [-9.1e-08,-2.8e-09] EXCLUDED (floating) 118s | 
+22 D 11 w 1 th 1 | open: the local bounds sum to >= th | 
+22 D 11 w 1 th 1.01 | open: the local bounds sum to >= th | 
+22 D 11 w 1 th 1.02 | open: the local bounds sum to >= th | 
+22 D 11 w 1 th 1.04 | open: the local bounds sum to >= th | 
+22 D 11 w 1 th 1.06 | open: the local bounds sum to >= th | 
+22 D 11 w 1 th 1.09 | round 3 t* [-1.6e-07,-6.6e-08] EXCLUDED (floating) 149s | 
+22 D 12 w 1 th 1 | open: the local bounds sum to >= th | 
+22 D 12 w 1 th 1.01 | open: the local bounds sum to >= th | 
+22 D 12 w 1 th 1.02 | open: the local bounds sum to >= th | 
+22 D 12 w 1 th 1.04 timeout b' 154 rows [13383, 13390, 13390, 13384, 13389, 13387, 13385]\nsetup 28s, positions [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]\nround 0 t* [-2.1e-10,7.3e-09] shares 0.26 0.16 0.13 0.12 0.11 0.11 0.11 sum of the local bounds 0.9307 per degree 0.62 0.74 0.87 1.01 1.14 1.26 1.41 cuts 30 solve 23s sep 8s total 59s\nround 1 t* [-2.8e-10,1.0e-08] shares 0.26 0.16 0.13 0.12 0.11 0.11 0.11 sum of the local bounds 0.9327 per degree 0.62 0.74 0.87 1.01 1.15 1.27 1.41 cuts 68 solve 23s sep 2s total 84s\n'
+SUMMARY v=22 w=1 nc=8 D9:1o,1.01o,1.02o,1.04o,1.06o,1.09X D10:1o,1.01o,1.02o,1.04o,1.06o,1.09X D11:1o,1.01o,1.02o,1.04o,1.06o,1.09X D12:1o,1.01o,1.02o,1.04?
