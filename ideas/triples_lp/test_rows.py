@@ -8,7 +8,7 @@ from fractions import Fraction as Fr
 from math import comb
 import inspect, check_cert as cc
 # expose the local row functions of check() by running it on an empty certificate
-src=inspect.getsource(cc.check).replace("json.load(open(path))","path").replace("    for tag,m in d","    return row_P,row_Q,I,tot\n    for tag,m in d",1)
+src=inspect.getsource(cc.check).replace("json.load(open(path))","path").replace("    for tag,m in d","    return row_P,row_Q,I,row_cubic\n    for tag,m in d",1)
 ns=dict(vars(cc)); exec(src,ns); rows=lambda n,v,K: ns["check"](dict(n=n,v=v,K=K,mult={}))
 def T(H,n):
     c={}
@@ -26,7 +26,7 @@ f=lambda H,S,V: sum(e<=S or e<=V-S for e in H)
 for n,v in ((2,5),(3,6),(3,7)):
     V=frozenset(range(v)); al=[frozenset(c) for c in combinations(V,n)]
     for rep in range(3):
-        K=random.randint(3,9); H=random.sample(al,K); rP,rQ,I,_=rows(n,v,K); Tc=T(H,n)
+        K=random.randint(3,9); H=random.sample(al,K); rP,rQ,I,rC=rows(n,v,K); Tc=T(H,n)
         for _ in range(12):
             q=[0]*4
             for x in range(v): q[random.randrange(4)]+=1
@@ -51,6 +51,15 @@ for n,v in ((2,5),(3,6),(3,7)):
                             s+=(fs-1)*(f(H,U,V)-1) if k is None else (fs-k)*(fs-k-1)
                     tot+=s/m
                 r,c=rQ(tuple(p),tuple(q),k); assert val(r,Tc,c)==tot,(n,v,p,q,k); cnt+=1
+        P=[[frozenset(q[x] for x in e) for e in H] for q in permutations(range(v))]
+        for _ in range(8):                           # cubic rows C and D, average over all relabellings of H
+            for k in (0,1,2):
+                c=[0]*8; al8=range(8) if not k else (0,1,6,7)
+                for x in range(v): c[random.choice(al8)]+=1
+                cell=[j for j in range(8) for _ in range(c[j])]; S,U,W=(frozenset(x for x in range(v) if cell[x]>>b&1) for b in (2,1,0)); tot=0
+                for h in P:
+                    a,b,g=f(h,S,V),f(h,U,V),f(h,W,V); tot+=(a-1)*(b-1)*(g-1) if not k else (a-k)*(a-k-1)*(g-1)
+                r,c0=rC(tuple(c),k); assert val(r,Tc,c0)==Fr(tot,len(P)),(n,v,c,k); cnt+=1
         for i in I:
             for s in range(v+1):
                 for a in range(i+1):

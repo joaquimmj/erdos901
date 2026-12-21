@@ -10,7 +10,7 @@ non-2-colourable H; a nonnegative combination that is < 0 for all T in [0, K^3] 
 Usage: check_cert.py cert.json ..."""
 import sys, json
 from fractions import Fraction as Fr
-from math import comb
+from math import comb, factorial
 from itertools import product
 from functools import lru_cache
 can=lambda t:(t[0],)+tuple(sorted(t[1:]))
@@ -40,6 +40,34 @@ def coef(groups, target):
                 if good: z=tuple(z); new[z]=new.get(z,0)+w*ways
         st=new
     return st.get(tuple(target),0)
+def placements(v,R):            # labelled placements of a triple with region sizes R
+    x=factorial(v)
+    for q in R.values(): x//=factorial(q)
+    return x
+def embed(n,c):
+    """{ordered type: number of ordered triples (e1,e2,e3) with e1 in cells with bit 4, e2 bit 2, e3 bit 1}.
+    Generating function: each vertex of cell k picks a set of edges among the bits of k."""
+    pop=lambda j:[(j>>2)&1,(j>>1)&1,j&1]
+    st={(0,)*7:1}                                     # counts of vertices whose membership pattern is 1..7
+    for k in (7,6,5,3):
+        subs=[j for j in range(1,8) if j&~k==0]
+        for idx,j in enumerate(subs):                 # choose x of the vertices of cell k still free for pattern j
+            new={}
+            for key,w in st.items():
+                s,free=(key,c[k]) if idx==0 else key
+                room=n-max(sum(s[q-1] for q in range(1,8) if q>>b&1) for b in range(3) if j>>b&1)
+                for x in range(min(room,free)+1):
+                    z=list(s); z[j-1]+=x; z=(tuple(z),free-x); new[z]=new.get(z,0)+w*comb(free,x)
+            st=new
+        new={}
+        for (s,_),w in st.items(): new[s]=new.get(s,0)+w
+        st=new
+    out={}
+    for s,w in st.items():                            # cells 4,2,1 complete e1,e2,e3
+        for k,b in ((4,2),(2,1),(1,0)):
+            w*=comb(c[k],n-sum(s[q-1] for q in range(1,8) if q>>b&1))
+        if w: t=(s[6],s[5],s[4],s[2]); out[t]=out.get(t,0)+w
+    return out
 def check(path):
     d=json.load(open(path)); n,v,K=d["n"],d["v"],d["K"]; TY=types(n,v); tot={}; const=Fr(0)
     pair=lambda i:(i,0,0,n-i)
@@ -88,6 +116,26 @@ def check(path):
         for cls in ((0,1),(2,3)):
             for t,x in pairlin(p,q,cls).items(): r[t]=r.get(t,0)-(2*k+1)*x
         return r,K*k*(k+1)
+    def mono3(c):               # {type: probability that e1 is mono for S, e2 for T, e3 for U}
+        r={}
+        for g in range(8):
+            x=[c[k^g] for k in range(8)]              # want e1 in cells with bit 4, e2 bit 2, e3 bit 1
+            for t,w in embed(n,x).items(): r[t]=r.get(t,0)+w
+        return {t:Fr(w,placements(v,regions(n,v,t))) for t,w in r.items()}
+    def row_cubic(c,k):         # (fS-1)(fT-1)(fU-1), or for k>0 (S=T) (fS-k)(fS-k-1)(fU-1)
+        assert sum(c)==v and min(c)>=0
+        size=lambda b:sum(c[j] for j in range(8) if j>>b&1)
+        f1=lambda s:Fr(comb(s,n)+comb(v-s,n),comb(v,n))
+        S,T_,U=size(2),size(1),size(0); r=dict(mono3(c))
+        def sub(a,b,m):         # subtract m*f_a f_b : the pair (e1,e2) read as the triple (e1,e2,e2)
+            q=[0]*8
+            for j in range(8): x,y=j>>a&1,j>>b&1; q[4*x+2*y+y]+=c[j]
+            M=mono3(q)
+            for i in I: r[pair(i)]=r.get(pair(i),0)-m*M.get(pair(i),0)
+        if not k:
+            sub(2,1,1); sub(2,0,1); sub(1,0,1); return r,K*(f1(S)+f1(T_)+f1(U))-1
+        assert c[2]==c[3]==c[4]==c[5]==0
+        sub(2,1,1); sub(2,0,2*k+1); return r,K*((2*k+1)*f1(S)+k*(k+1)*f1(U))-k*(k+1)
     for tag,m in d["mult"].items():
         m=Fr(m); name,_,arg=tag.partition(":"); arg=tuple(map(int,arg.split(","))) if arg else ()
         if name=="E1": add(m,{pair(n):Fr(1)},-K)                               # K single edges
@@ -104,6 +152,8 @@ def check(path):
             elif name[0]=="I": r,k=row_Q(arg[:4],arg[4:],int(name[1:]))
             elif name=="U":
                 i=arg[0]+arg[1]; b=comb(i,arg[0])*comb(n-i,arg[2])*comb(n-i,arg[3])*comb(v-2*n+i,n-arg[0]-arg[2]-arg[3]); r={arg:Fr(-1)}; r[pair(i)]=r.get(pair(i),0)+b; k=0
+            elif name=="C": r,k=row_cubic(arg,0)
+            elif name[0]=="D": assert int(name[1:])>=1; r,k=row_cubic(arg,int(name[1:]))
             else: raise ValueError(tag)
             add(m,r,k)
     worst=const+sum(x for x in tot.values() if x>0)*K**3
