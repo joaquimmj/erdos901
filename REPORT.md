@@ -514,9 +514,12 @@ Méthode, code et certificats exacts : `ideas/triples_lp/` (voir son README).
 |---|---|---|---|---|---|---|---|---|
 | Comptage simple | 48 | 48 | 39 | 39 | 34 | 34 | 31 | 31 |
 | Ledesma Márquez (18/12/2026) | 52 | 52 | 42 | 42 | 37 (global) | 37 | 37 | 37 |
-| **Ici** | **53** | 51 | **44** | **43** | **39** | **38** | 36 | 35 |
+| **Ici** | **54** | **53** | **46** | **45** | **40** | **40** | 37 | 37 |
 
 Chaque valeur en gras est vérifiée par `check_cert.py` (fractions exactes, sans solveur). Contrôles : le LP ne dépasse aucune
 valeur connue (m(3,7) = 7 et m(4,8) = 35 retrouvés exactement ; 24 <= m(4,9) = 26 ; 23 <= m(4,10) = 25 ; 20 <= m(4,11) = 23),
-et 304 lignes sont comparées à leur définition par force brute. Non relu ; nouveauté établie seulement contre les sources
+et 531 lignes sont comparées à leur définition par force brute (lignes cubiques comprises). Non relu ; nouveauté établie seulement contre les sources
 de la veille du 21/12.
+
+Vers m(5) ≥ 38 : il reste à exclure 37 arêtes pour v = 19 à 26. État détaillé, y compris une fausse exclusion trouvée et retirée
+(v = 21 et 23, lignes de bruit numérique) : `ideas/triples_lp/NOTES.md`.

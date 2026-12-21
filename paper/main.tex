@@ -27,10 +27,10 @@ integer program. A heuristic search over component sizes gives
 $m(8)\le 1163$, $m(11)\le 21568$, $m(13)\le 158061$, $m(14)\le 426775$, $m(16)\le 3076791$ and
 $m(17)\le 8614403$, below the published bounds $1212$, $25449$, $200889$, $528218$, $3308499$
 and $10375782$, and new bounds for several $n$ between 18 and 32. For $n=5$, where $51$ has stood
-since 1969, we show by computer, with two integer-programming solvers (HiGHS and SCIP) on
-separately written models, that every 5-uniform non-2-colourable hypergraph with at most 50 edges
-has at least 14 vertices, and by exact search that no such hypergraph lies within distance 2 of
-the 51-edge Abbott--Hanson hypergraph. Code and data are public.
+since 1969, a linear program on the counts of ordered edge triples, with certificates checked in
+exact rational arithmetic, gives lower bounds on the number of edges for a given number $v$ of
+vertices: $54$, $53$, $46$, $45$, $40$, $40$ for $v=13,\dots,18$. We also show by exact search that no
+50-edge example lies within distance 2 of the 51-edge Abbott--Hanson hypergraph. Code and data are public.
 \end{abstract}
 
 \section{Introduction}
@@ -41,7 +41,8 @@ bounds are $c\,2^n\sqrt{n/\log n}\le m(n)\le C\,n^2 2^n$ \cite{RS,CK,E},
 and nothing in this note changes them: like the Abbott--Moser bound $m(n)\le(\sqrt7+o(1))^n$, our
 recursive constructions are exponentially larger than $n^2 2^n$ for large $n$.
 Our subject is the exact values for small $n$. Known: $m(1)=1$, $m(2)=3$, $m(3)=7$ (Fano plane),
-$m(4)=23$ \cite{S,T,O}, and $32\le m(5)\le 51$ \cite{GL,AH}. Table~2 of Aglave et
+$m(4)=23$ \cite{S,T,O}, and $m(5)\le 51$ \cite{AH}. For $n=5$ the best published lower bound was $32$ \cite{GL}; the
+unrefereed manuscript \cite{LM} of December 2026 gives $37$. Table~2 of Aglave et
 al.\ \cite{AASS} lists the best published upper bounds for $n\le 17$; some rest on Mathews, Panda
 and Shannigrahi \cite{MPS}.
 
@@ -51,8 +52,8 @@ and Shannigrahi \cite{MPS}.
 skeleton; a heuristic search over component sizes improves the published upper bounds for $n=8,11,13,14,16,17$
 (Table~\ref{tab:main}). The $n=8$ hypergraph is given explicitly and certified by a SAT solver
 with a DRAT proof.
-\item For $n=5$: $m(5,13)\ge 51$, where $m(n,v)$ is the minimum on at most $v$ vertices
-(Section~\ref{sec:m5}); no 50-edge repair of the 51-edge hypergraph at distance 2, nor at
+\item For $n=5$: exactly certified lower bounds on $m(5,v)$, the minimum on at most $v$ vertices,
+for $13\le v\le 18$, by a linear program on edge triples (Theorem~\ref{thm:lp}); no 50-edge repair of the 51-edge hypergraph at distance 2, nor at
 distances 3 and 4 on its own vertices (Section~\ref{sec:repair}).
 \item Negative results: several natural families provably contain nothing below the records
 (Section~\ref{sec:negative}).
@@ -153,6 +154,30 @@ exactly 12. A 5-set is monochromatic in exactly $14$ of the $\binom{12}{6}=924$ 
 red and six blue vertices, so at least $924/14=66$ edges are needed. The Steiner system $S(4,5,11)$
 has 66 blocks and is not 2-colourable. (This value also appears in Linzmayer's thesis.)
 \end{proof}
+\begin{theorem}\label{thm:lp}
+$m(5,13)\ge54$, $m(5,14)\ge53$, $m(5,15)\ge46$, $m(5,16)\ge45$, $m(5,17)\ge40$ and $m(5,18)\ge40$.
+\end{theorem}
+\begin{proof}[Proof (computer-assisted, exact certificates)]
+Let $H$ be a non-2-colourable $5$-uniform hypergraph with exactly $K$ edges on $v$ vertices (fewer edges or
+vertices are padded, which preserves non-2-colourability). For a vertex set $S$ let $f(S)$ be the number of edges
+contained in $S$ or in its complement; then $f(S)\ge1$ is an integer for every $S$. For $t=(t_{123},t_{12},t_{13},t_{23})$
+let $T_t$ be the number of ordered triples $(e_1,e_2,e_3)$ of edges, repetitions allowed, with
+$|e_1\cap e_2\cap e_3|=t_{123}$ and $|(e_i\cap e_j)\setminus e_k|=t_{ij}$; $T$ is invariant under permutations of the
+three edges, which leaves 50 unknowns. With $x_e=1$ if $e$ is an edge of $H$ and $0$ otherwise, the following are nonnegative:
+$x_ex_{e'}(f(S)-1)$; $x_e(f(S)-1)(f(S')-1)$; $x_e(f(S)-k)(f(S)-k-1)$; $(f(S)-1)(f(S')-1)(f(S'')-1)$; and
+$(f(S)-k)(f(S)-k-1)(f(S')-1)$ for integers $k$. The average of each of them over all vertex permutations is an affine
+function of $T$. Together with the counts of edges, pairs and triples ($K$, $K^2$, and $K$ choices of $e_3$ for each pair)
+and the bound on the number of $e_3$ in a given position, they form a linear system. For the six pairs $(v,K)=(13,53)$, $(14,52)$,
+$(15,45)$, $(16,44)$, $(17,39)$, $(18,39)$ the system is infeasible: a nonnegative rational combination of the
+inequalities is negative at every $T$ in the range $0\le T_t\le K^3$.
+\end{proof}
+The multipliers were found in floating point and rounded; the check (\texttt{ideas/triples\_lp/check\_cert.py}) uses only
+integers and fractions and recomputes every row from its definition. The row formulas were also compared with a brute-force
+average over all permutations on small hypergraphs. The same system gives $m(3,7)\ge7$ and $m(4,8)\ge35$, which are sharp, and
+$m(4,9)\ge24$, $m(4,10)\ge24$, $m(4,11)\ge20$, where the true values are $26$, $25$, $23$. The manuscript \cite{LM} has
+$52,52,42,42$ for $v=13,\dots,16$ and $37$ for every $v$. The best known upper bounds for $v=13,\dots,17$ are $65,65,61,57,51$.
+
+Before this we had obtained a weaker bound by a different method, which we keep as an independent check.
 \begin{theorem}\label{thm:m513}
 $m(5,13)\ge 51$: a 5-uniform non-2-colourable hypergraph with at most 50 edges has at least 14
 vertices.
@@ -178,7 +203,7 @@ DRAT-style certificate is available: a SAT encoding did not finish.
 The same integer program gives $m(4,10)=25$ (HiGHS; the upper bound is an explicit certified
 example); we have not found this value in the literature. Trivially $m(4,v)=23$ for $v\ge 11$, by
 \"Osterg{\aa}rd's theorem and the 11-vertex Seymour--Toft hypergraph. The best previously recorded
-lower bound for $m(5,13)$ appears to be the counting bound $48$.
+lower bound for $m(5,13)$ was the counting bound $48$; the bound $52$ appeared in \cite{LM} in December 2026.
 
 \section{Exact repairs of the record hypergraphs}\label{sec:repair}
 Agarwal \cite{Agarwal} reports (not peer reviewed) that no 50-edge non-2-colourable hypergraph
@@ -230,11 +255,11 @@ the weight condition, checks by enumeration that the skeleton is not 2-colourabl
 the cost. Explicit hypergraphs up to 28 vertices are checked by brute force, and with CaDiCaL plus
 DRAT and Glucose. The solvers' infeasibility claims (HiGHS, SCIP) are not independently
 certified. Code, data and the logs of the computations reported here are in the repository
-\url{https://github.com/joaquimmj/erdos901} (branch \texttt{calibrage-groupes}, logs of cloud runs
+\url{https://github.com/joaquimmj/erdos901} (branch \texttt{papers-polish}, logs of cloud runs
 on branch \texttt{results}).
 
 \section{Status and caveats}
-This is a working draft. A search of arXiv (through October 2026), OEIS, Wikipedia and the
+This is a working draft. The manuscript \cite{LM} is unrefereed and we have not replayed its proofs. A search of arXiv (through October 2026), OEIS, Wikipedia and the
 2026 survey of Grill and Linzmayer found no upper bound below Table~2 of \cite{AASS}. However, an
 unpublished manuscript by Linzmayer and Grill, ``Some upper bounds for property B for small values
 of $n$ by heuristic search'' (2024, presented at Sum(m)it280), could not be read; some of the
@@ -248,6 +273,7 @@ bounds above may already be known there.
 \bibitem{CK} D.~Cherkashin, J.~Kozik, A note on random greedy coloring of uniform hypergraphs, Random Structures Algorithms 47 (2015).
 \bibitem{E} P.~Erd\H{o}s, On a combinatorial problem II, Acta Math. Acad. Sci. Hungar. 15 (1964).
 \bibitem{GL} K.~Grill, D.~Linzmayer, Improved lower bounds for Property B, arXiv:2403.05674v3 (2024).
+\bibitem{LM} A.~Ledesma M\'arquez, Improved lower bounds for Property B at small uniformities and local obstructions around the Abbott--Hanson hypergraph, Zenodo, doi:10.5281/zenodo.25370871, 2026 (not peer reviewed).
 \bibitem{MPS} J.~Mathews, M.~K. Panda, S.~Shannigrahi, On the construction of non-2-colorable uniform hypergraphs, Discrete Appl. Math. 180 (2015).
 \bibitem{O} P.~R.~J. \"Osterg{\aa}rd, On the minimum size of 4-uniform hypergraphs without property B, Discrete Appl. Math. 163 (2014).
 \bibitem{RS} J.~Radhakrishnan, A.~Srinivasan, Improved bounds and algorithms for hypergraph 2-coloring, Random Structures Algorithms 16 (2000).

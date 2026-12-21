@@ -10,6 +10,7 @@ Les inégalités suivantes, moyennées sur toutes les positions possibles des co
 - `P` : x_e x_e' (f(S) - 1) >= 0, pour chaque intersection |e & e'| et chaque répartition de S ;
 - `Q` : x_e (f(S) - 1)(f(S') - 1) >= 0, pour chaque position relative de e, S, S' ;
 - `I` : x_e (f(S) - k)(f(S) - k - 1) >= 0 (f(S) est entier) ;
+- `C`, `D` : (f(S)-1)(f(S')-1)(f(S'')-1) >= 0 et (f(S)-k)(f(S)-k-1)(f(S')-1) >= 0 (lignes cubiques, `gen3.cpp`) ;
 - `U` : chaque e'' n'est compté qu'une fois ; `E1`, `E2`, `L` : K arêtes, K^2 paires, K triplets par paire.
 
 Si une combinaison positive de ces lignes est < 0, il y a contradiction (Farkas). Ajouter des arêtes ou des
@@ -21,3 +22,6 @@ preuve**, en fractions exactes, bibliothèque standard seule, lignes recalculée
 `sdp.py` : ajoute la matrice de Gram conditionnelle (Schrijver) ; n'améliore pas les bornes.
 
     g++ -O2 -o gen gen.cpp; python3 certify.py 5 15 43; python3 check_cert.py certs/*.json; python3 test_rows.py
+    g++ -O2 -o gen3 gen3.cpp; python3 certify3.py 5 16 44 2     # avec les lignes cubiques
+
+Suite de l'attaque (LP enraciné, coloration gloutonne) et pièges : `NOTES.md`.
