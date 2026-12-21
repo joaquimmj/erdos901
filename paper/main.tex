@@ -12,7 +12,7 @@
 \title{Weighted products and exact searches for hypergraphs without Property~B\\[4pt]
 \large Working draft --- not peer reviewed, not for circulation}
 \author{Joaquim Manji-Jung}
-\date{Version of 4 December 2026}
+\date{Version of 21 December 2026}
 
 \begin{document}
 \maketitle
@@ -27,10 +27,10 @@ integer program. A heuristic search over component sizes gives
 $m(8)\le 1163$, $m(11)\le 21568$, $m(13)\le 158061$, $m(14)\le 426775$, $m(16)\le 3076791$ and
 $m(17)\le 8614403$, below the published bounds $1212$, $25449$, $200889$, $528218$, $3308499$
 and $10375782$, and new bounds for several $n$ between 18 and 32. For $n=5$, where $51$ has stood
-since 1969, we show by computer, with two integer-programming solvers (HiGHS and SCIP) on
-separately written models, that every 5-uniform non-2-colourable hypergraph with at most 50 edges
-has at least 14 vertices, and by exact search that no such hypergraph lies within distance 2 of
-the 51-edge Abbott--Hanson hypergraph. Code and data are public.
+since 1969, linear programming over triples of edges, with certificates checked in exact
+arithmetic, gives lower bounds on the number of edges when the number $v$ of vertices is fixed:
+$53$, $44$, $43$, $39$ and $38$ for $v=13$, $15$, $16$, $17$ and $18$. An exact search shows that no
+50-edge example lies within distance 2 of the 51-edge Abbott--Hanson hypergraph. Code and data are public.
 \end{abstract}
 
 \section{Introduction}
@@ -41,7 +41,11 @@ bounds are $c\,2^n\sqrt{n/\log n}\le m(n)\le C\,n^2 2^n$ \cite{RS,CK,E},
 and nothing in this note changes them: like the Abbott--Moser bound $m(n)\le(\sqrt7+o(1))^n$, our
 recursive constructions are exponentially larger than $n^2 2^n$ for large $n$.
 Our subject is the exact values for small $n$. Known: $m(1)=1$, $m(2)=3$, $m(3)=7$ (Fano plane),
-$m(4)=23$ \cite{S,T,O}, and $32\le m(5)\le 51$ \cite{GL,AH}. Table~2 of Aglave et
+$m(4)=23$ \cite{S,T,O}, and $32\le m(5)\le 51$ \cite{GL,AH}. Several reports of 2026, none of them
+peer reviewed to our knowledge, raise the lower bounds of \cite{GL}: $m(5)\ge 33$ \cite{Agarwal},
+then $35$ \cite{MathRSI,WP}, then $m(5)\ge 37$, $m(6)\ge 70$, $m(7)\ge 145$, $m(8)\ge 300$ and
+$m(9)\ge 620$ by Ledesma M\'arquez \cite{LM}, with a Lean formalisation; see also
+\cite{Hen,Math0,KM}. We found no upper bound in them below those of \cite{AASS}. Table~2 of Aglave et
 al.\ \cite{AASS} lists the best published upper bounds for $n\le 17$; some rest on Mathews, Panda
 and Shannigrahi \cite{MPS}.
 
@@ -51,8 +55,8 @@ and Shannigrahi \cite{MPS}.
 skeleton; a heuristic search over component sizes improves the published upper bounds for $n=8,11,13,14,16,17$
 (Table~\ref{tab:main}). The $n=8$ hypergraph is given explicitly and certified by a SAT solver
 with a DRAT proof.
-\item For $n=5$: $m(5,13)\ge 51$, where $m(n,v)$ is the minimum on at most $v$ vertices
-(Section~\ref{sec:m5}); no 50-edge repair of the 51-edge hypergraph at distance 2, nor at
+\item For $n=5$: lower bounds for $m(5,v)$, the minimum on at most $v$ vertices, for
+$13\le v\le 18$, $v\ne 14$ (Section~\ref{sec:m5}, Table~\ref{tab:m5v}); no 50-edge repair of the 51-edge hypergraph at distance 2, nor at
 distances 3 and 4 on its own vertices (Section~\ref{sec:repair}).
 \item Negative results: several natural families provably contain nothing below the records
 (Section~\ref{sec:negative}).
@@ -178,7 +182,49 @@ DRAT-style certificate is available: a SAT encoding did not finish.
 The same integer program gives $m(4,10)=25$ (HiGHS; the upper bound is an explicit certified
 example); we have not found this value in the literature. Trivially $m(4,v)=23$ for $v\ge 11$, by
 \"Osterg{\aa}rd's theorem and the 11-vertex Seymour--Toft hypergraph. The best previously recorded
-lower bound for $m(5,13)$ appears to be the counting bound $48$.
+lower bound for $m(5,13)$ before December 2026 appears to be the counting bound $48$.
+
+\subsection{Linear programming over triples of edges}\label{sec:lp}
+\begin{theorem}\label{thm:lp}
+$m(5,13)\ge 53$, $m(5,15)\ge 44$, $m(5,16)\ge 43$, $m(5,17)\ge 39$ and $m(5,18)\ge 38$.
+\end{theorem}
+\begin{proof}[Proof (computer-assisted, exact certificates)]
+Adding isolated vertices or edges keeps a hypergraph non-2-colourable, so $m(5,v)\ge K+1$ follows if
+no non-2-colourable $H$ has exactly $v$ vertices and $K$ edges. Suppose $H$ is one. For a vertex set
+$S$ let $f(S)$ be the number of edges contained in $S$ or in its complement; $f(S)$ is an integer
+and $f(S)\ge1$ for all $S$. For a type $t$ let $T_t$ be the number of ordered triples of edges,
+repetitions allowed, whose Venn diagram has type $t$. The following are linear in the $T_t$ after
+averaging over all sets $S,S'$ in a given position relative to the edges $e,e'$ named:
+\[
+\sum_{e,e'}\bigl(f(S)-1\bigr)\ge0,\qquad
+\sum_{e}\bigl(f(S)-1\bigr)\bigl(f(S')-1\bigr)\ge0,
+\]
+the first sum being over ordered pairs with $|e\cap e'|$ fixed. Moreover there are $K$ edges and $K^2$
+ordered pairs, each pair extends to $K$ triples, and the number of extensions of a pair to a triple
+of given type is at most the number of 5-sets in that position. For each of the five pairs $(v,K)$
+an explicit rational combination of these relations, with nonnegative multipliers on the
+inequalities, reads $L(T)\ge0$, where $L(T)<0$ for all $T_t\in[0,K^3]$: a contradiction.
+\end{proof}
+The multipliers (25 to 42 per case) were found in floating point and rounded. The checker uses only
+rational arithmetic, calls no solver, and recomputes every relation by a method different from the
+generator's; 304 instances of the averaged inequalities were compared with their definition by brute
+force. As controls, the method gives $m(3,7)\ge7$ and $m(4,8)\ge35$, both sharp, and exceeds no
+known value. For $v=13$ it is independent of Theorem~\ref{thm:m513} and stronger.
+
+\begin{table}[ht]\centering
+\begin{tabular}{lcccccc}\toprule
+$v$ & 13 & 14 & 15 & 16 & 17 & 18\\\midrule
+counting & 48 & 48 & 39 & 39 & 34 & 34\\
+Ledesma M\'arquez \cite{LM} & 52 & \textbf{52} & 42 & 42 & 37 & 37\\
+Theorem~\ref{thm:lp} & \textbf{53} & --- & \textbf{44} & \textbf{43} & \textbf{39} & \textbf{38}\\
+\midrule
+upper bound & 65 & 65 & 61 & 57 & 51 & 51\\\bottomrule
+\end{tabular}
+\caption{Bounds on $m(5,v)$. The entries 37 are the bound of \cite{LM} for all $v$. The upper bounds
+for $v\le16$ were found independently here and in \cite{LM}.}\label{tab:m5v}
+\end{table}
+Together with $m(5,14)\ge52$ from \cite{LM}, a 5-uniform non-2-colourable hypergraph with at most 50
+edges has at least 15 vertices.
 
 \section{Exact repairs of the record hypergraphs}\label{sec:repair}
 Agarwal \cite{Agarwal} reports (not peer reviewed) that no 50-edge non-2-colourable hypergraph
@@ -186,7 +232,10 @@ is obtained from the 51-edge Abbott--Hanson hypergraph $A$ by deleting two edges
 our search confirms this independently. We call \emph{distance $k$}
 the deletion of $k+1$ edges and addition of $k$ new 5-sets. Deleted sets are enumerated up to the
 automorphism group of $A$ (order $322560$); for each, the proper colourings of what is left are
-listed, and an exact cover search decides whether $k$ new 5-sets can kill all of them.
+listed, and an exact cover search decides whether $k$ new 5-sets can kill all of them. Two later reports, not
+peer reviewed, go further than the proposition below: a non-2-colourable hypergraph with at most 50
+edges contains at most 43 edges of a copy of $A$ according to Iordanis \cite{Ior}, and at most 35
+according to Ledesma M\'arquez \cite{LM}, new vertices being allowed in both.
 \begin{proposition}
 No 5-uniform non-2-colourable hypergraph with 50 edges is at distance at most 2 from $A$. None is
 at distance 3 or 4 if the new edges use only the 17 vertices of $A$.
@@ -213,7 +262,9 @@ weighted product with at most 8 components of weight $\ge2$ and 10 of weight 1 w
 Two local-search campaigns on proper colourings (80 runs of 5.5 hours on 13 to 20 vertices, then a
 compiled version on 14 to 22 vertices) found no 50-edge example; the fewest proper colourings left
 were 261 (13 vertices), and at 17 vertices every run converges to $A$ minus one edge (325 proper
-colourings). Every 51-edge hypergraph we found is isomorphic to $A$.
+colourings). Every 51-edge hypergraph we found is isomorphic to $A$. Iordanis \cite{Ior} independently
+excludes 1470 cyclic symmetry types on 13 to 25 vertices, and Wu and Peng \cite{WP} exclude
+invariance under a full vertex cycle at any order.
 
 For $n=6$ (target $\le146$): 149 group-invariant searches are infeasible (cyclic $\mathbb Z_v$,
 $13\le v\le 16$; dihedral $D_v$, $13\le v\le 19$; subgroups of $\mathrm{Aut}$ of the 147-edge
@@ -230,12 +281,13 @@ the weight condition, checks by enumeration that the skeleton is not 2-colourabl
 the cost. Explicit hypergraphs up to 28 vertices are checked by brute force, and with CaDiCaL plus
 DRAT and Glucose. The solvers' infeasibility claims (HiGHS, SCIP) are not independently
 certified. Code, data and the logs of the computations reported here are in the repository
-\url{https://github.com/joaquimmj/erdos901} (branch \texttt{calibrage-groupes}, logs of cloud runs
+\url{https://github.com/joaquimmj/erdos901} (branch \texttt{papers-polish}, logs of cloud runs
 on branch \texttt{results}).
 
 \section{Status and caveats}
-This is a working draft. A search of arXiv (through October 2026), OEIS, Wikipedia and the
-2026 survey of Grill and Linzmayer found no upper bound below Table~2 of \cite{AASS}. However, an
+This is a working draft. A search on 21 December 2026 of arXiv, Zenodo, GitHub, OEIS, Wikipedia
+and erdosproblems.com found no upper bound below Table~2 of \cite{AASS}. The text of the 2026 survey
+of Grill and Linzmayer \cite{GLsurvey} was not accessible to us in that search. However, an
 unpublished manuscript by Linzmayer and Grill, ``Some upper bounds for property B for small values
 of $n$ by heuristic search'' (2024, presented at Sum(m)it280), could not be read; some of the
 bounds above may already be known there.
@@ -248,10 +300,18 @@ bounds above may already be known there.
 \bibitem{CK} D.~Cherkashin, J.~Kozik, A note on random greedy coloring of uniform hypergraphs, Random Structures Algorithms 47 (2015).
 \bibitem{E} P.~Erd\H{o}s, On a combinatorial problem II, Acta Math. Acad. Sci. Hungar. 15 (1964).
 \bibitem{GL} K.~Grill, D.~Linzmayer, Improved lower bounds for Property B, arXiv:2403.05674v3 (2024).
+\bibitem{GLsurvey} K.~Grill, D.~Linzmayer, An overview of Property B, Springer, 2026, doi:10.1007/978-3-032-18810-6\_9.
+\bibitem{Hen} A.~Henriksson, Lower bounds for Property B from matchings in vertex links, Zenodo, doi:10.5281/zenodo.24988368, 2026 (not peer reviewed).
+\bibitem{Ior} S.~Iordanis, Certified partial results for Property B at uniformity 5, version 2, Zenodo, doi:10.5281/zenodo.24813592, 2026 (not peer reviewed).
+\bibitem{KM} Repository \texttt{kylemath/GraphColourDeductiveSolver}, directory \texttt{property\_b\_m5}, GitHub, December 2026 (not peer reviewed).
+\bibitem{LM} A.~Ledesma M\'arquez, Improved lower bounds for Property B at small uniformities and local obstructions around the Abbott--Hanson hypergraph, Zenodo, doi:10.5281/zenodo.25370871, 2026; Lean code: \texttt{AbrahamCete/erdos-901-lean} (not peer reviewed).
+\bibitem{Math0} Repository \texttt{Foundation-0/math0}, pull request 170, GitHub, December 2026 (not peer reviewed).
+\bibitem{MathRSI} Hypergraph two-coloring: improved lower bounds for Property B, technical report, repository \texttt{lisresearchgroup/math-rsi}, GitHub, December 2026 (not peer reviewed).
 \bibitem{MPS} J.~Mathews, M.~K. Panda, S.~Shannigrahi, On the construction of non-2-colorable uniform hypergraphs, Discrete Appl. Math. 180 (2015).
 \bibitem{O} P.~R.~J. \"Osterg{\aa}rd, On the minimum size of 4-uniform hypergraphs without property B, Discrete Appl. Math. 163 (2014).
 \bibitem{RS} J.~Radhakrishnan, A.~Srinivasan, Improved bounds and algorithms for hypergraph 2-coloring, Random Structures Algorithms 16 (2000).
 \bibitem{S} P.~D. Seymour, A note on a combinatorial problem of Erd\H{o}s and Hajnal, J. London Math. Soc. 8 (1974).
 \bibitem{T} B.~Toft, On colour-critical hypergraphs, in: Infinite and Finite Sets, 1975.
+\bibitem{WP} P.~Wu, Q.~Peng, Lower bounds for Property B at uniformities five, six and seven, Zenodo, doi:10.5281/zenodo.25062560, 2026 (not peer reviewed).
 \end{thebibliography}
 \end{document}

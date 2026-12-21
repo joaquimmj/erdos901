@@ -7,11 +7,11 @@ Colonne « ici » : **non relu, non annoncé**. Voir `REPORT.md` pour le détail
 |---|---|---|---|---|
 | 3 | 7 (exact) | Fano | 7 | |
 | 4 | 23 (exact) | Seymour / Toft | 23 (Östergård) | |
-| 5 | 51 | Abbott–Hanson : 2⁴ + 5·m(3) | 32 (33 annoncé par Agarwal, non relu) | |
-| 6 | 147 | Abbott–Moser : m(2)·m(3)² | 64 | |
-| 7 | 421 | Abbott–Hanson : 2⁶ + 7·m(5) | 128 | |
-| 8 | 1212 | Aglave et al., multi-cœur k = 5 | 263 | **1163** : produit pondéré, `constructions/wprod1163.txt`, CaDiCaL + DRAT + Glucose |
-| 9 | 2401 | Abbott–Moser : m(3)⁴ | 538 | |
+| 5 | 51 | Abbott–Hanson : 2⁴ + 5·m(3) | 32 (37 annoncé par Ledesma Márquez, non relu) | |
+| 6 | 147 | Abbott–Moser : m(2)·m(3)² | 64 (70 annoncé par Ledesma Márquez, non relu) | |
+| 7 | 421 | Abbott–Hanson : 2⁶ + 7·m(5) | 128 (145 annoncé par Ledesma Márquez, non relu) | |
+| 8 | 1212 | Aglave et al., multi-cœur k = 5 | 263 (300 annoncé par Ledesma Márquez, non relu) | **1163** : produit pondéré, `constructions/wprod1163.txt`, CaDiCaL + DRAT + Glucose |
+| 9 | 2401 | Abbott–Moser : m(3)⁴ | 538 (620 annoncé par Ledesma Márquez, non relu) | |
 | 10 | 7803 | Abbott–Moser : m(2)·m(5)² | | |
 | 11 | 25449 | Mathews et al. : 15·2⁸ + 9·m(9) | | **21568** : produit pondéré, vérifié par `verify/check_wprod.py` |
 | 12 | 55223 | Abbott–Moser : m(3)⁴·m(4) | | |
@@ -31,4 +31,4 @@ Colonne « ici » : **non relu, non annoncé**. Voir `REPORT.md` pour le détail
 
 Source : `results/wprod/merged.txt` (toutes les lignes passent `verify/check_wprod.py`). Les bornes pour n = 13, 14, 17 utilisent m(8) ≤ 1163. Balayages plus larges en cours.
 
-**Structure d'un éventuel contre-exemple pour n = 5** : m(5, 12) = 66 (comptage) et **m(5, 13) ≥ 51** (ILP, HiGHS et SCIP indépendamment ; non annoncé) : un hypergraphe 5-uniforme non 2-coloriable à 50 arêtes a au moins 14 sommets, et aucun n'est à distance 2 du 51 (à distance 3 et 4 sur ses 17 sommets).
+**Structure d'un éventuel contre-exemple pour n = 5** : m(5, 12) = 66 (comptage) et **m(5, 13) ≥ 53** (certificat exact, `ideas/triples_lp` ; m(5, 13) ≥ 51 aussi par ILP). Avec m(5, 14) ≥ 52 (Ledesma Márquez, non relu), un hypergraphe 5-uniforme non 2-coloriable à 50 arêtes a au moins 15 sommets, et aucun n'est à distance 2 du 51 (à distance 3 et 4 sur ses 17 sommets).
