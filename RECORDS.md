@@ -18,16 +18,16 @@ Colonne « ici » : **non relu, non annoncé**. Voir `REPORT.md` pour le détail
 | 13 | 200889 | Aglave et al., bloc modifié k = 4 | | **158061** : produit pondéré, vérifié par `verify/check_wprod.py` |
 | 14 | 528218 | Aglave et al., multi-cœur k = 5 | | **426775** : produit pondéré, vérifié par `verify/check_wprod.py` |
 | 15 | 857157 | Abbott–Moser : m(3)⁵·m(5) | | |
-| 16 | 3308499 | Aglave et al., bloc modifié k = 5 | | **3076791** : produit pondéré, vérifié par `verify/check_wprod.py` |
+| 16 | 3308499 | Aglave et al., bloc modifié k = 5 | | **3059984** : produit pondéré (`ideas/manycomp/found_n16.txt`), vérifié par `verify/check_wprod.py` |
 | 17 | 10375782 | Aglave et al., multi-cœur k = 7 | | **8614403** : produit pondéré, vérifié par `verify/check_wprod.py` |
 | 19 | aucune (69295337 par les récurrences publiées) | | | **57378724** : produit pondéré, vérifié |
-| 22 | aucune (1605775675 par les récurrences publiées) | | | **1227253898** : produit pondéré, vérifié |
-| 23 | aucune (4128022710 par les récurrences publiées) | | | **2762815277** : produit pondéré, vérifié |
-| 24 | aucune (6986938812 par les récurrences publiées) | | | **6704463563** : Abbott–Moser m(3)⁸·m(8) avec le nouveau m(8) |
-| 26 | aucune (74418941476 par les récurrences publiées avec les bornes d'ici) | | | **68165636028** : produit pondéré, vérifié |
-| 29 | aucune (1325927957008 par les récurrences publiées) | | | **1152782738670** : produit pondéré, vérifié |
-| 31 | aucune (11008689486571 par les récurrences publiées) | | | **9024192916272** : produit pondéré, vérifié |
-| 32 | aucune (30493315563999 par les récurrences publiées) | | | **22883271841992** : produit pondéré, vérifié |
+| 22 | **894851971** (tirage aléatoire, Erdős 1964, premier moment + altération) ; récurrences : (1605775675 par les récurrences publiées) | | | **1227253898** : produit pondéré, vérifié ; explicite seulement, PAS un record |
+| 23 | **1964421028** (tirage aléatoire, Erdős 1964, premier moment + altération) ; récurrences : (4128022710 par les récurrences publiées) | | | **2762815277** : produit pondéré, vérifié ; explicite seulement, PAS un record |
+| 24 | **4291489579** (tirage aléatoire, Erdős 1964, premier moment + altération) ; récurrences : (6986938812 par les récurrences publiées) | | | **6704463563** : Abbott–Moser m(3)⁸·m(8) avec le nouveau m(8) ; explicite seulement, PAS un record |
+| 26 | **20257166782** (tirage aléatoire, Erdős 1964, premier moment + altération) ; récurrences : (74418941476 par les récurrences publiées avec les bornes d'ici) | | | **68165636028** : produit pondéré, vérifié ; explicite seulement, PAS un record |
+| 29 | **202878933035** (tirage aléatoire, Erdős 1964, premier moment + altération) ; récurrences : (1325927957008 par les récurrences publiées) | | | **1152782738670** : produit pondéré, vérifié ; explicite seulement, PAS un record |
+| 31 | **930931668128** (tirage aléatoire, Erdős 1964, premier moment + altération) ; récurrences : (11008689486571 par les récurrences publiées) | | | **9024192916272** : produit pondéré, vérifié ; explicite seulement, PAS un record |
+| 32 | **1987351650053** (tirage aléatoire, Erdős 1964, premier moment + altération) ; récurrences : (30493315563999 par les récurrences publiées) | | | **22883271841992** : produit pondéré, vérifié ; explicite seulement, PAS un record |
 
 Source : `results/wprod/merged.txt` (toutes les lignes passent `verify/check_wprod.py`). Les bornes pour n = 13, 14, 17 utilisent m(8) ≤ 1163. Balayages plus larges en cours.
 

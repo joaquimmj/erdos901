@@ -537,3 +537,9 @@ par des pairs. Conséquences :
 - l'objectif m(5) >= 38 est abandonné ; nos exclusions de 37 arêtes (v = 19, 20, 26) et m(5,17), m(5,18) >= 40 sont dépassées ;
 - **restent les meilleures valeurs trouvées : m(5,13) >= 54, m(5,14) >= 53, m(5,15) >= 46, m(5,16) >= 45** ;
 - nouvelle cible : m(5) >= 42 (41 arêtes, v = 21 à 29). Détails de la veille : `ideas/veille/veille_2.md`.
+
+**Correction (21/12) : nos bornes pour n = 22, 23, 24, 26, 29, 31, 32 ne sont pas des records.** Le tirage aléatoire d'Erdős (1964) donne mieux dès
+n = 22 (894 851 971 contre 1 227 253 898 ; facteur 11 à n = 32) : `ideas/upper_next/NOTES.md`, recalculé séparément. Elles restent des
+constructions explicites. Pour n <= 21 les produits restent meilleurs. **m(16) <= 3 059 984** était déjà dans `ideas/manycomp/` sans être reporté.
+**n = 6 et 7** (`ideas/lower_n67/`) : bornes à ordre fixé en cours de vérification, à ne pas citer.
+**Asymptotique** (`ideas/asymptotic/`) : aucune borne générale améliorée ; un théorème pour une classe restreinte, confirmé à la relecture.

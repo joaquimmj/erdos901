@@ -1,0 +1,28 @@
+n=6 v=14 count=215 LP: m>=219 margin(218)=-4.20e-06 margin(219)=0.00e+00 rows=1782 N=71 dropped=13 w=(1,0
+n=6 v=14 count=215 LP: m>=219 margin(218)=-3.91e-06 margin(219)=0.00e+00 rows=1093 N=71 dropped=13 w=(0,1
+n=6 v=16 count=143 LP: m>=149 margin(148)=-2.27e-05 margin(149)=0.00e+00 rows=2202 N=78 dropped=13 w=(1,0
+n=6 v=16 count=143 LP: m>=149 margin(148)=-2.25e-05 margin(149)=0.00e+00 rows=1349 N=78 dropped=13 w=(0,1
+n=6 v=18 count=111 LP: m>=118 margin(117)=-7.90e-05 margin(118)=0.00e+00 rows=2514 N=80 dropped=13 w=(1,0
+n=6 v=18 count=111 LP: m>=118 margin(117)=-7.90e-05 margin(118)=0.00e+00 rows=1586 N=80 dropped=13 w=(0,1
+n=6 v=20 count=93 LP: m>=101 margin(100)=-5.12e-05 margin(101)=0.00e+00 rows=2795 N=80 dropped=13 w=(1,0)
+n=6 v=20 count=93 LP: m>=101 margin(100)=-3.31e-05 margin(101)=0.00e+00 rows=1833 N=80 dropped=13 w=(0,1)
+n=6 v=22 count=81 LP: m>=90 margin(89)=-3.53e-05 margin(90)=0.00e+00 rows=3049 N=80 dropped=13 w=(1,0) kO
+n=6 v=22 count=81 LP: m>=89 margin(88)=-2.24e-04 margin(89)=0.00e+00 rows=2139 N=80 dropped=13 w=(0,1) kO
+n=6 v=24 count=73 LP: m>=82 margin(81)=-2.33e-04 margin(82)=0.00e+00 rows=3324 N=80 dropped=13 w=(1,0) kO
+n=6 v=24 count=73 LP: m>=82 margin(81)=-2.01e-04 margin(82)=0.00e+00 rows=2501 N=80 dropped=13 w=(0,1) kO
+n=6 v=26 count=68 LP: m>=77 margin(76)=-2.59e-04 margin(77)=0.00e+00 rows=3582 N=80 dropped=13 w=(1,0) kO
+n=6 v=26 count=68 LP: m>=77 margin(76)=-2.11e-04 margin(77)=0.00e+00 rows=2939 N=80 dropped=13 w=(0,1) kO
+n=6 v=28 count=63 LP: m>=73 margin(72)=-3.22e-04 margin(73)=0.00e+00 rows=3865 N=80 dropped=13 w=(1,0) kO
+n=6 v=28 count=63 LP: m>=73 margin(72)=-1.79e-04 margin(73)=0.00e+00 rows=3441 N=80 dropped=13 w=(0,1) kO
+n=6 v=30 count=60 LP: m>=70 margin(69)=-3.19e-04 margin(70)=0.00e+00 rows=4135 N=80 dropped=13 w=(1,0) kO
+n=6 v=30 count=60 LP: m>=70 margin(69)=-1.17e-04 margin(70)=0.00e+00 rows=4041 N=80 dropped=13 w=(0,1) kO
+n=7 v=18 count=442 LP: m>=454 margin(453)=-1.66e-06 margin(454)=0.00e+00 rows=3277 N=115 dropped=15 w=(1,
+n=7 v=20 count=323 LP: m>=336 margin(335)=-1.21e-06 margin(336)=0.00e+00 rows=3746 N=119 dropped=15 w=(1,
+n=7 v=22 count=259 LP: m>=273 margin(272)=-8.49e-06 margin(273)=0.00e+00 rows=4135 N=120 dropped=15 w=(1,
+n=7 v=24 count=219 LP: m>=234 margin(233)=-1.95e-05 margin(234)=0.00e+00 rows=4541 N=120 dropped=15 w=(1,
+n=7 v=26 count=192 LP: m>=208 margin(207)=-1.18e-05 margin(208)=0.00e+00 rows=4924 N=120 dropped=15 w=(1,
+n=7 v=28 count=173 LP: m>=188 margin(187)=-5.15e-05 margin(188)=0.00e+00 rows=5322 N=120 dropped=15 w=(1,
+n=7 v=30 count=159 LP: m>=174 margin(173)=-1.25e-05 margin(174)=0.00e+00 rows=5699 N=120 dropped=15 w=(1,
+n=7 v=32 count=148 LP: m>=163 margin(162)=-1.58e-05 margin(163)=0.00e+00 rows=6093 N=120 dropped=15 w=(1,
+n=7 v=34 count=139 LP: m>=154 margin(153)=-1.60e-05 margin(154)=0.00e+00 rows=6482 N=120 dropped=15 w=(1,
+n=7 v=36 count=132 LP: m>=147 margin(146)=-5.23e-06 margin(147)=0.00e+00 rows=6900 N=120 dropped=15 w=(1,

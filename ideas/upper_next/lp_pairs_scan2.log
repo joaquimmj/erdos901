@@ -1,0 +1,8 @@
+pair-covered m(5,16) >= 45  w=1 rows=4878 margin(K-1)=-6.79e-05
+pair-covered m(5,18) >= 40  w=1 rows=6976 margin(K-1)=-4.78e-04
+pair-covered m(5,21) >= 35  w=1 rows=11138 margin(K-1)=-1.25e-03
+pair-covered m(5,23) >= 34  w=1 rows=14688 margin(K-1)=-8.28e-04
+pair-covered m(5,25) >= 34  w=1 rows=18955 margin(K-1)=-8.06e-04
+pair-covered m(5,27) >= 39  w=1 rows=24021 margin(K-1)=-1.70e-04
+pair-covered m(5,29) >= 43  w=1 rows=29962 margin(K-1)=-1.36e-05
+pair-covered m(5,30) >= 48  w=1 rows=32628 margin(K-1)=-8.96e-03

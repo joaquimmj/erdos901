@@ -1,0 +1,21 @@
+n=6 v=13 count=215 LP: m>=229 margin(228)=-1.25e-05 margin(229)=0.00e+00 rows=971 N=64 dropped=13 w=(0,0)
+n=6 v=14 count=215 LP: m>=219 margin(218)=-9.37e-07 margin(219)=0.00e+00 rows=807 N=71 dropped=13 w=(0,0)
+n=6 v=15 count=143 LP: m>=154 margin(153)=-2.02e-05 margin(154)=0.00e+00 rows=1236 N=75 dropped=13 w=(0,0
+n=6 v=16 count=143 LP: m>=149 margin(148)=-2.17e-05 margin(149)=0.00e+00 rows=965 N=78 dropped=13 w=(0,0)
+n=6 v=17 count=111 LP: m>=120 margin(119)=-7.32e-05 margin(120)=0.00e+00 rows=1421 N=79 dropped=13 w=(0,0
+n=6 v=18 count=111 LP: m>=118 margin(117)=-7.79e-05 margin(118)=0.00e+00 rows=1051 N=80 dropped=13 w=(0,0
+n=6 v=19 count=93 LP: m>=103 margin(102)=-8.49e-05 margin(103)=0.00e+00 rows=1568 N=80 dropped=13 w=(0,0)
+n=6 v=20 count=93 LP: m>=101 margin(100)=-2.57e-05 margin(101)=0.00e+00 rows=1132 N=80 dropped=13 w=(0,0)
+n=6 v=21 count=81 LP: m>=91 margin(90)=-1.73e-04 margin(91)=0.00e+00 rows=1707 N=80 dropped=13 w=(0,0) kO
+n=6 v=22 count=81 LP: m>=89 margin(88)=-2.24e-04 margin(89)=0.00e+00 rows=1202 N=80 dropped=13 w=(0,0) kO
+n=6 v=23 count=73 LP: m>=83 margin(82)=-1.64e-04 margin(83)=0.00e+00 rows=1870 N=80 dropped=13 w=(0,0) kO
+n=6 v=24 count=73 LP: m>=82 margin(81)=-2.01e-04 margin(82)=0.00e+00 rows=1303 N=80 dropped=13 w=(0,0) kO
+n=6 v=25 count=68 LP: m>=78 margin(77)=-1.01e-04 margin(78)=0.00e+00 rows=2045 N=80 dropped=13 w=(0,0) kO
+n=6 v=26 count=68 LP: m>=77 margin(76)=-2.11e-04 margin(77)=0.00e+00 rows=1391 N=80 dropped=13 w=(0,0) kO
+n=6 v=27 count=63 LP: m>=74 margin(73)=-8.65e-05 margin(74)=0.00e+00 rows=2251 N=80 dropped=13 w=(0,0) kO
+n=6 v=28 count=63 LP: m>=73 margin(72)=-1.79e-04 margin(73)=0.00e+00 rows=1506 N=80 dropped=13 w=(0,0) kO
+n=6 v=29 count=60 LP: m>=70 margin(69)=-4.54e-04 margin(70)=0.00e+00 rows=2481 N=80 dropped=13 w=(0,0) kO
+n=6 v=30 count=60 LP: m>=70 margin(69)=-1.17e-04 margin(70)=0.00e+00 rows=1608 N=80 dropped=13 w=(0,0) kO
+n=6 v=31 count=57 LP: m>=68 margin(67)=-1.20e-04 margin(68)=0.00e+00 rows=2742 N=80 dropped=13 w=(0,0) kO
+n=6 v=32 count=57 LP: m>=67 margin(66)=-2.73e-04 margin(67)=0.00e+00 rows=1734 N=80 dropped=13 w=(0,0) kO
+n=6 v=33 count=55 LP: m>=65 margin(64)=-5.41e-04 margin(65)=0.00e+00 rows=3033 N=80 dropped=13 w=(0,0) kO

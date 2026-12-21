@@ -1,0 +1,8 @@
+# Proposed matrix entries for .github/workflows/batch.yml (NOT launched). Total about 430 min of runner time.
+# Low expected value: products would have to drop 27 % (n = 22) and 29 % (n = 23) to beat the certified random bound.
+# 1. weight local search at n = 22, 23 with the new m(16) and a fresh seed; anything printed below the random
+#    alteration bounds (894851971, 1964421028) would be a real explicit record; check with verify/check_wprod.py.
+- { name: un_wl22, cmd: "python3 search/wlocal.py --n 22 --to 22 --known 8:1163,11:21568,13:158061,14:426775,16:3059984,17:8614403,19:57378724 --seconds 10800 --pmax 15 --seed 7 --ilp 30" }   # 180 min
+- { name: un_wl23, cmd: "python3 search/wlocal.py --n 23 --to 23 --known 8:1163,11:21568,13:158061,14:426775,16:3059984,17:8614403,19:57378724,22:1227253898 --seconds 10800 --pmax 15 --seed 7 --ilp 30" }   # 180 min
+# 2. certified Erdos bounds with alteration for n = 34..48 (about 1 to 4 min per n)
+- { name: un_alter, cmd: "python3 ideas/upper_next/alter_run.py 34 48" }   # about 60 min
