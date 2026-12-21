@@ -6,10 +6,9 @@ au plus 26 (à v = 27, tout degré est >= 7 et 7*27 = 189 > 185).
 
 ## Statut par ordre v, K = 37
 - v <= 18 : exclu, certificats exacts (`certs/`, `check_cert.py`) : m(5,13)>=54, 5,14>=53, 5,15>=46, 5,16>=45, 5,17>=40, 5,18>=40.
-- v = 19 : exclu en flottant par le LP enraciné (`rlp.py`), tous les degrés minimaux d = 5..9 ; certificat exact à faire.
-  Certifié exactement sans racine : m(5,19) >= 37, m(5,20) >= 37.
-- v = 20 : LP enraciné : exclu en flottant côté degré maximal d = 10 ; d >= 11 à faire ; côté bas ouvert pour d = 6..9.
-- v = 21..25 : OUVERT. v = 26 : exclu en flottant (marge -1e-4, `lp3.py --pairs`), à certifier.
+- v = 19, 20, 26 : exclus, certificats exacts dans `../root_exact/certs` (`check_root.py` : v = 19, racine de degré minimal 5..9 ;
+  `check_joint.py` : v = 20 et 26, toutes les racines ensemble). Relecture hostile en cours.
+- v = 21..25 : OUVERT. C'est tout ce qui manque pour m(5) >= 38.
 
 ## Outils
 - `rgen.cpp`, `rlp.py` : LP sur les triples, enraciné en un sommet x de degré d (218 inconnues). `test_rgen.py` : force brute.
