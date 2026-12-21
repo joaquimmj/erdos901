@@ -492,3 +492,16 @@ Tout a été arrêté à la demande : workflow multi-agents `breakthrough-hunt-2
 - Workflow round 2 : travaux partiels des agents copiés tels quels dans `ideas/{manycomp,bigwindow,neighbourhood,cheapfaces,cegar_maxsat}/` (non relus, non vérifiés, aucune amélioration revendiquée).
 
 Pour reprendre m(5,13) ≥ 52 : relancer d = 18 et d = 19 découpés par nombre d'arêtes (configuration de `batch/v`).
+
+## Veille du 21/12/2026 : nos résultats n = 5 sont dépassés
+
+| Source | Résultats | Effet ici |
+|---|---|---|
+| Ledesma Márquez, 18/12, doi 10.5281/zenodo.25370871 (v2 : 25378480), Lean dans `AbrahamCete/erdos-901-lean` | m(5) ≥ 37, m(6) ≥ 70, m(7) ≥ 145, m(8) ≥ 300, ..., m(12) ≥ 5361 ; m(5,13) et m(5,14) ≥ 52 ; m(5,15) et m(5,16) ≥ 42 ; aucun 50 ne garde 36 arêtes ou plus du 51 | dépasse m(5,13) ≥ 51 et nos réparations du 51 (distances 2 à 4) ; mêmes bornes sup. que nous pour v = 11 à 16 |
+| Wu-Peng, 11/12, doi 10.5281/zenodo.25062560 | m(5) ≥ 35, m(6) ≥ 69, m(7) ≥ 140 | |
+| Iordanis, 04/12, doi 10.5281/zenodo.24813592 | aucun 50 ne garde 44 arêtes du 51 ; aucun 50 invariant sous 1 470 types de cycles, 13 à 25 sommets | recoupe nos recherches par groupes |
+| Goyal, 13/12, doi 10.5281/zenodo.25143688 | constructions explicites, k ≥ 2^21 | sans effet pour n petit |
+
+Lu : résumés, README Lean, début du manuscrit de Ledesma Márquez. Les preuves Lean n'ont pas été rejouées ici.
+Aucune borne supérieure sous la table 2 d'Aglave et al. trouvée pour n = 8, 11, 13, 14, 16, 17 : nos bornes restent, à ce jour, sans concurrent connu. Non lus : Linzmayer-Grill (heuristique) et le corps du chapitre « An Overview of Property B » (Springer).
+Le calcul m(5,13) >= 52 est abandonné (déjà démontré). Reste de l'essai du jour : à 51 arêtes et 13 sommets, toute paire est dans au moins 6 arêtes, donc tout degré est au moins 18 (comptage 7(51-λ)+28λ >= 462, puis λ = 5 exclu par SAT sur 3 configurations, sans certificat).
