@@ -1,0 +1,30 @@
+--- a/ideas/triples_lp/check_cert.py
++++ b/ideas/triples_lp/check_cert.py
+@@ -68,8 +68,13 @@
+             w*=comb(c[k],n-sum(s[q-1] for q in range(1,8) if q>>b&1))
+         if w: t=(s[6],s[5],s[4],s[2]); out[t]=out.get(t,0)+w
+     return out
++def need(c,msg="malformed certificate"):         # not an assert: must survive python -O
++    if not c: raise ValueError(msg)
++def nodup(kv):
++    need(len({k for k,_ in kv})==len(kv),"duplicate key"); return dict(kv)
++ARITY=dict(E1=0,E2=0,L=1,P=5,U=4,Q=8,I=8,C=8,D=8)
+ def check(path):
+-    d=json.load(open(path)); n,v,K=d["n"],d["v"],d["K"]; TY=types(n,v); tot={}; const=Fr(0)
++    d=json.load(open(path),object_pairs_hook=nodup); n,v,K=d["n"],d["v"],d["K"]; need(all(type(x) is int for x in (n,v,K)) and 1<=n<=v and 1<=K<=comb(v,n)); TY=types(n,v); tot={}; const=Fr(0)
+     pair=lambda i:(i,0,0,n-i)
+     def add(mult,row,k):
+         nonlocal const
+@@ -138,6 +143,12 @@
+         sub(2,1,1); sub(2,0,2*k+1); return r,K*((2*k+1)*f1(S)+k*(k+1)*f1(U))-k*(k+1)
+     for tag,m in d["mult"].items():
+         m=Fr(m); name,_,arg=tag.partition(":"); arg=tuple(map(int,arg.split(","))) if arg else ()
++        fam=name if name in ("E1","E2") else name[:1]; need(len(arg)==ARITY.get(fam,-1),tag)
++        need(m>=0 or fam in ("E1","E2","L"),"negative multiplier "+tag)
++        if fam in "QI": need(all(0<=x<=y for x,y in zip(arg[:4],arg[4:])) and sum(arg[:4])==n and sum(arg[4:])==v,tag)
++        if fam=="I": need(arg[5]==arg[6]==0,tag)
++        if fam in "CD": need(min(arg)>=0 and sum(arg)==v,tag)
++        if fam=="D": need(int(name[1:])>=1 and arg[2]==arg[3]==arg[4]==arg[5]==0,tag)
+         if name=="E1": add(m,{pair(n):Fr(1)},-K)                               # K single edges
+         elif name=="E2": add(m,{pair(i):Fr(1,K) for i in I},-K)               # K^2 ordered pairs
+         elif name=="L":                                                       # K choices of e3 for every pair

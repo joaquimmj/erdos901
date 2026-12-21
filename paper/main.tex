@@ -163,17 +163,19 @@ vertices are padded, which preserves non-2-colourability). For a vertex set $S$ 
 contained in $S$ or in its complement; then $f(S)\ge1$ is an integer for every $S$. For $t=(t_{123},t_{12},t_{13},t_{23})$
 let $T_t$ be the number of ordered triples $(e_1,e_2,e_3)$ of edges, repetitions allowed, with
 $|e_1\cap e_2\cap e_3|=t_{123}$ and $|(e_i\cap e_j)\setminus e_k|=t_{ij}$; $T$ is invariant under permutations of the
-three edges, which leaves 50 unknowns. With $x_e=1$ if $e$ is an edge of $H$ and $0$ otherwise, the following are nonnegative:
+three edges, which leaves at most 50 unknowns. With $x_e=1$ if $e$ is an edge of $H$ and $0$ otherwise, the following are nonnegative:
 $x_ex_{e'}(f(S)-1)$; $x_e(f(S)-1)(f(S')-1)$; $x_e(f(S)-k)(f(S)-k-1)$; $(f(S)-1)(f(S')-1)(f(S'')-1)$; and
 $(f(S)-k)(f(S)-k-1)(f(S')-1)$ for integers $k$. The average of each of them over all vertex permutations is an affine
 function of $T$. Together with the counts of edges, pairs and triples ($K$, $K^2$, and $K$ choices of $e_3$ for each pair)
-and the bound on the number of $e_3$ in a given position, they form a linear system. For the six pairs $(v,K)=(13,53)$, $(14,52)$,
+and the bound on the number of $e_3$ in a given position, they form a linear system; the sets $S,S',S''$ range over all cuts with prescribed cell sizes relative to $e$, $e'$,
+and the equalities may be used with multipliers of either sign. For the six pairs $(v,K)=(13,53)$, $(14,52)$,
 $(15,45)$, $(16,44)$, $(17,39)$, $(18,39)$ the system is infeasible: a nonnegative rational combination of the
 inequalities is negative at every $T$ in the range $0\le T_t\le K^3$.
 \end{proof}
 The multipliers were found in floating point and rounded; the check (\texttt{ideas/triples\_lp/check\_cert.py}) uses only
-integers and fractions and recomputes every row from its definition. The row formulas were also compared with a brute-force
-average over all permutations on small hypergraphs. The same system gives $m(3,7)\ge7$ and $m(4,8)\ge35$, which are sharp, and
+integers and fractions and recomputes every row from its definition. A second checker, written separately with other counting
+formulas (\texttt{ideas/referee/check2.py}), accepts the same certificates and finds the same rows as exact fractions. The row
+formulas were also compared with brute-force averages on random small hypergraphs ($n\le4$, $v\le7$). The same system gives $m(3,7)\ge7$ and $m(4,8)\ge35$, which are sharp, and
 $m(4,9)\ge24$, $m(4,10)\ge24$, $m(4,11)\ge20$, where the true values are $26$, $25$, $23$. The manuscript \cite{LM} has
 $52,52,42,42$ for $v=13,\dots,16$ and $37$ for every $v$. The best known upper bounds for $v=13,\dots,17$ are $65,65,61,57,51$.
 

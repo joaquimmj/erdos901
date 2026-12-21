@@ -517,9 +517,14 @@ Méthode, code et certificats exacts : `ideas/triples_lp/` (voir son README).
 | **Ici** | **54** | **53** | **46** | **45** | **40** | **40** | 37 | 37 |
 
 Chaque valeur en gras est vérifiée par `check_cert.py` (fractions exactes, sans solveur). Contrôles : le LP ne dépasse aucune
-valeur connue (m(3,7) = 7 et m(4,8) = 35 retrouvés exactement ; 24 <= m(4,9) = 26 ; 23 <= m(4,10) = 25 ; 20 <= m(4,11) = 23),
+valeur connue (m(3,7) = 7 et m(4,8) = 35 retrouvés exactement ; 24 <= m(4,9) = 26 ; 24 <= m(4,10) = 25 ; 20 <= m(4,11) = 23),
 et 531 lignes sont comparées à leur définition par force brute (lignes cubiques comprises). Non relu ; nouveauté établie seulement contre les sources
 de la veille du 21/12.
 
 Vers m(5) ≥ 38 : il reste à exclure 37 arêtes pour v = 19 à 26. État détaillé, y compris une fausse exclusion trouvée et retirée
 (v = 21 et 23, lignes de bruit numérique) : `ideas/triples_lp/NOTES.md`.
+
+**Relecture hostile du 21/12** (`ideas/referee/`) : les six bornes tiennent (second et troisième vérificateurs écrits à part, mêmes lignes en
+fractions exactes). Le premier vérificateur acceptait en revanche des certificats falsifiés (lignes mal formées, `python -O`) ; aucun des
+23 certificats n'utilisait ces failles, qui sont corrigées. Ce n'est pas une relecture par des pairs.
+**37 arêtes exclues à v = 19, 20 et 26** (certificats exacts, `ideas/root_exact/`, relecture en cours) : m(5) >= 38 se ramène à v = 21 à 25.
