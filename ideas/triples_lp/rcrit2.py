@@ -16,7 +16,7 @@ def best(mom,D,deg3):
     p=np.array(h.getSolution().col_value)/sc
     viol=max(0,(lo-(A*sc)@p).max()); p[0]+=viol+1e-12; return p
 class Crit2:
-    verb=False
+    verb=False; th=1.0; tol=1e-6
     def __init__(s,M,rs=(0,),D=None,cond=True):
         n,v,W=M.n,M.v,M.W; s.M=M; s.D=D or M.d; C=np.array([[comb(a,b) if a>=b>=0 else 0 for b in range(n+2)] for a in range(v+1)],float); g=lambda A,b: C[A,b] if b>=0 else np.zeros(np.shape(A))
         fr=lambda *a: F(a[0])/np.prod([float(F(q)) for q in a[1:]]) if min(a)>=0 else np.inf
@@ -105,24 +105,24 @@ class Crit2:
     def cuts(s,T,num=25):
         rows=[];tags=[]; t1=np.r_[1.,T]
         for r,tab in s.U:
-            e=np.zeros(s.M.N+1); e[0]=-1; ps=[]
+            e=np.zeros(s.M.N+1); e[0]=-s.th; ps=[]
             for i,R in enumerate(tab):
                 p=best(R@t1,s.D,True); e+=p@R; ps.append(p)
             s.un=e@t1
-            if s.un<-1e-6: rows.append(e); tags.append("H:%d;%s"%(r,";".join(",".join("%r"%x for x in p) for p in ps)))
+            if s.un<-s.tol: rows.append(e); tags.append("H:%d;%s"%(r,";".join(",".join("%r"%x for x in p) for p in ps)))
         s.worst=0; L=s.lib[0]
         for r,m0,i0,P,Ds in s.G:
             V=np.stack([np.full((len(P),s.M.v),T[i0])]+[sum(T[i]*X for i,X in D.items())+np.zeros((len(P),s.M.v)) for D in Ds]); mv=lambda: np.tensordot(L,V,1)
-            Q=mv(); val=Q.min(0).sum(1)/T[i0]-1; o=np.argsort(val)[:12]; new=[]
+            Q=mv(); val=Q.min(0).sum(1)/T[i0]-s.th; o=np.argsort(val)[:12]; new=[]
             for j in o:                                    # improve the library on the most violated patterns
                 for i in range(s.M.v):
                     p=best(V[:,j,i]/T[i0],s.D,False)
                     if p@V[:,j,i]<Q[:,j,i].min()-1e-6*T[i0] and all(np.abs(p-q).max()>1e-7 for q in new[-60:]): new.append(p)
             if new: L=np.vstack([L,new]); Q=mv()
-            val=Q.min(0).sum(1)/T[i0]-1; ch=Q.argmin(0); o=np.argsort(val)[:num]; s.worst=min(s.worst,val[o[0]])
+            val=Q.min(0).sum(1)/T[i0]-s.th; ch=Q.argmin(0); o=np.argsort(val)[:num]; s.worst=min(s.worst,val[o[0]])
             for j in o:
                 if val[j]>-1e-6: break
-                e=np.zeros(s.M.N+1); p=L[ch[j]]; e[1+i0]+=p[:,0].sum()-1
+                e=np.zeros(s.M.N+1); p=L[ch[j]]; e[1+i0]+=p[:,0].sum()-s.th
                 for c,D in enumerate(Ds):
                     for i,X in D.items(): e[1+i]+=X[j]@p[:,c+1]
                 rows.append(e); tags.append("G:%d,%d:%s;%s"%(r,m0,",".join(map(str,P[j])),";".join(",".join("%r"%x for x in q) for q in p)))

@@ -21,7 +21,7 @@ static double cnt(const int*c,const Ty&t){ int n1=n-(t[0]>>2&1),n2=n-(t[0]>>1&1)
      for(int x=0;x<=o1&&x<=f7;x++)for(int y=0;x+y<=o1&&y<=d6;y++)for(int z=0;x+y+z<=o1&&z<=d5;z++){ double w4=w3*C(f7,x)*C(d6,y)*C(d5,z)*C(c4,o1-x-y-z); if(!w4)continue;
        int P=f7-x+d3,Q=d6-y+c2,R=f7-x+d3+d5-z+c1; for(int m=0;m<=o2;m++) r+=w4*C(P,m)*C(Q,o2-m)*C(R-m,o3); }}}}
   return r*w0;}
-map<Ty,int> id; vector<Ty> ty,ot; vector<double> tot; vector<int> ix; vector<int> byM[8]; int N=0; double K,D;
+map<Ty,int> id; vector<Ty> ty,ot; vector<double> tot; vector<int> ix; vector<int> byM[8]; int N=0; double K,D,DM;
 Ty can(Ty t){ Ty b=t; int p[6][3]={{0,1,2},{0,2,1},{1,0,2},{1,2,0},{2,0,1},{2,1,0}}; for(auto&q:p){ int m[3]={t[0]>>2&1,t[0]>>1&1,t[0]&1}; int pr[3][3]={{0,t[2],t[3]},{t[2],0,t[4]},{t[3],t[4],0}}; Ty u={m[q[0]]*4+m[q[1]]*2+m[q[2]],t[1],pr[q[0]][q[1]],pr[q[0]][q[2]],pr[q[1]][q[2]]}; if(u<b)b=u;} return b;}
 bool okT(const Ty&t){int n1=n-(t[0]>>2&1),n2=n-(t[0]>>1&1),n3=n-(t[0]&1); int r1=n1-t[1]-t[2]-t[3],r2=n2-t[1]-t[2]-t[4],r3=n3-t[1]-t[3]-t[4]; return min({r1,r2,r3})>=0&&t[1]+t[2]+t[3]+t[4]+r1+r2+r3<=W;}
 struct Form{ char k; int j; }; // kinds f,x,y,r ; j integer shift for f ; x: root bit j
@@ -31,7 +31,7 @@ static void terms(Form f,int root,vector<Term>&t,double&c){ // root: is the root
   if(f.k=='f'){c=-f.j; t={{1,0,1|(root<<1)},{1,1,1|((1-root)<<1)}};}
   else if(f.k=='x'){c=0; t={{1,0,root?2:1}};}
   else if(f.k=='y'){c=K-(double)f.j; t={{-1,1,3}};}
-  else if(f.k=='h'){c=D-K; t={{1,1,3}};}                     // D - deg(y), root of maximum degree          // A={y}, edges inside the complement
+  else if(f.k=='h'){c=DM-K; t={{1,1,3}};}                    // DM - deg(y), DM = bound on the maximum degree          // A={y}, edges inside the complement
   else {c=D-1; t={{-1,1,2}};} }
 double *row; double cst;
 static void tri(double s,const int*c,const Term&a,const Term&b,const Term&e){ int g=(a.comp<<2)|(b.comp<<1)|e.comp; int d[8]; for(int k=0;k<8;k++)d[k]=c[k^g^0];
@@ -49,7 +49,7 @@ static void product(const int*c,int rb,Form f0,Form f1,Form f2){ // cells c[4a+2
   for(int q=0;q<3;q++){int A=(q+1)%3,B=(q+2)%3; if(k[q])for(auto&a:t[A])for(auto&b:t[B])pai(k[q]*a.s*b.s,c,2-A,2-B,a,b); if(k[A]*k[B])for(auto&a:t[q])z+=k[A]*k[B]*a.s*sing(c,2-q,a);}
   rr[0]=z; double mx=0; for(double x:rr)mx=max(mx,x<0?-x:x); if(mx==0)return; fwrite(rr.data(),8,N+1,fo); nr++;
   fprintf(ft,"%c%d,%c%d,%c%d:%d:%d,%d,%d,%d,%d,%d,%d,%d\n",f0.k,f0.j,f1.k,f1.j,f2.k,f2.j,rb,c[0],c[1],c[2],c[3],c[4],c[5],c[6],c[7]); }
-int main(int ac,char**av){ int hi=getenv("ROOTMAX")!=0; n=atoi(av[1]);v=atoi(av[2]);int w=atoi(av[3]);K=atof(av[4]);D=atof(av[5]);int d0=atoi(av[6]); W=v-1; string o=av[7]; const char*fam=ac>8?av[8]:"all"; int part=ac>9?atoi(av[9]):0,parts=ac>10?atoi(av[10]):1; auto on=[&](const char*s){return !strcmp(fam,"all")||strstr(fam,s);};
+int main(int ac,char**av){ int hi=getenv("ROOTMAX")!=0; if(hi)DM=atof(getenv("ROOTMAX")); n=atoi(av[1]);v=atoi(av[2]);int w=atoi(av[3]);K=atof(av[4]);D=atof(av[5]);int d0=atoi(av[6]); W=v-1; string o=av[7]; const char*fam=ac>8?av[8]:"all"; int part=ac>9?atoi(av[9]):0,parts=ac>10?atoi(av[10]):1; auto on=[&](const char*s){return !strcmp(fam,"all")||strstr(fam,s);};
   F[0]=1;for(int i=1;i<64;i++)F[i]=F[i-1]*i; for(int i=0;i<64;i++)for(int j=0;j<=i;j++)Cb[i][j]=j&&j<i?Cb[i-1][j-1]+Cb[i-1][j]:1;
   for(int m=0;m<8;m++)for(int a=0;a<=n;a++)for(int b=0;b<=n;b++)for(int c=0;c<=n;c++)for(int e=0;e<=n;e++){Ty t={m,a,b,c,e}; if(!okT(t))continue; Ty u=can(t); if(!id.count(u)){id[u]=N++;ty.push_back(u);} byM[m].push_back(ot.size()); ot.push_back(t); ix.push_back(id[u]);
      int n1=n-(m>>2&1),n2=n-(m>>1&1),n3=n-(m&1),o1=n1-a-b-c,o2=n2-a-b-e,o3=n3-a-c-e,o0=W-a-b-c-e-o1-o2-o3; tot.push_back(F[W]/F[a]/F[b]/F[c]/F[e]/F[o1]/F[o2]/F[o3]/F[o0]);}

@@ -12,7 +12,7 @@ class RLP:
     def __init__(s,n,v,K,d,w=0,pairs=True,fam="all",d0=None,rootmax=False):
         s.n,s.v,s.K,s.d=n,v,K,d; s.d0=d0=(d0 or -(-(v-1)//(n-1))) if pairs else 0; W=s.W=v-1
         with tempfile.TemporaryDirectory() as D:
-            subprocess.run([H+"/rgen",str(n),str(v),str(w),str(K),str(d),str(d0),D+"/r",fam],env=dict(os.environ,**({"ROOTMAX":"1"} if rootmax else {})),check=True,stderr=subprocess.DEVNULL)
+            subprocess.run([H+"/rgen",str(n),str(v),str(w),str(K),str(d),str(d0),D+"/r",fam],env=dict(os.environ,**({"ROOTMAX":str(d if rootmax is True else rootmax)} if rootmax else {})),check=True,stderr=subprocess.DEVNULL)
             f=open(D+"/r.tag").read().split("\n"); N=s.N=int(f[0]); s.ty=[tuple(map(int,l.split())) for l in f[1:N+1]]; s.tags=[l for l in f[N+1:] if l]
             s.R=np.fromfile(D+"/r.bin").reshape(-1,N+1)
         s.id={t:i for i,t in enumerate(s.ty)}; s.ot=[(m,a,b,c,e) for m in range(8) for a in range(n+1) for b in range(n+1-a) for c in range(n+1-a) for e in range(n+1-a) if can((m,a,b,c,e)) in s.id]
@@ -49,7 +49,13 @@ class RLP:
             for i in range(N): h.addRow(-1e30,0.,0,np.array([],np.int32),np.array([],float))
             h.addRow(-1e30,1.,0,np.array([],np.int32),np.array([],float)); s.esc=cols(np.array([e for _,e in s.eq]),True); s.done=0; s.sc=np.zeros(0)
         if len(A)>s.done: s.sc=np.r_[s.sc,cols(s.R[A[s.done:]],False)]; s.done=len(A)
-        s.h.run(); x=np.array(s.h.getSolution().col_value); y=-np.array(s.h.getSolution().row_dual)[:N]; q=len(s.eq)
+        s.h.setOptionValue("simplex_iteration_limit",5000); s.h.run()
+        if s.h.getModelStatus()!=highspy.HighsModelStatus.kOptimal:      # degenerate stall: cold dual simplex, then interior point
+            for strat,sv_ in ((1,"simplex"),(1,"ipm")):
+                s.h.clearSolver(); s.h.setOptionValue("simplex_strategy",strat); s.h.setOptionValue("solver",sv_); s.h.setOptionValue("simplex_iteration_limit",30000); s.h.run()
+                if s.h.getModelStatus()==highspy.HighsModelStatus.kOptimal: break
+            s.h.setOptionValue("simplex_strategy",4); s.h.setOptionValue("solver","simplex"); s.stalls=getattr(s,"stalls",0)+1
+        x=np.array(s.h.getSolution().col_value); y=-np.array(s.h.getSolution().row_dual)[:N]; q=len(s.eq)
         return s.h.getObjectiveValue(),x[q:]/s.sc,x[:q]/s.esc,y*sv
     def run(s,add=400,verb=False,cuts=None,maxr=200):
         """active set; cuts(T) may return extra violated rows. returns margin, multipliers"""
