@@ -505,3 +505,18 @@ Pour reprendre m(5,13) ≥ 52 : relancer d = 18 et d = 19 découpés par nombre 
 Lu : résumés, README Lean, début du manuscrit de Ledesma Márquez. Les preuves Lean n'ont pas été rejouées ici.
 Aucune borne supérieure sous la table 2 d'Aglave et al. trouvée pour n = 8, 11, 13, 14, 16, 17 : nos bornes restent, à ce jour, sans concurrent connu. Non lus : Linzmayer-Grill (heuristique) et le corps du chapitre « An Overview of Property B » (Springer).
 Le calcul m(5,13) >= 52 est abandonné (déjà démontré). Reste de l'essai du jour : à 51 arêtes et 13 sommets, toute paire est dans au moins 6 arêtes, donc tout degré est au moins 18 (comptage 7(51-λ)+28λ >= 462, puis λ = 5 exclu par SAT sur 3 configurations, sans certificat).
+
+## Nouvelles bornes inférieures de m(5, v) (21/12) : LP sur les triples d'arêtes
+
+Méthode, code et certificats exacts : `ideas/triples_lp/` (voir son README).
+
+| v | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
+|---|---|---|---|---|---|---|---|---|
+| Comptage simple | 48 | 48 | 39 | 39 | 34 | 34 | 31 | 31 |
+| Ledesma Márquez (18/12/2026) | 52 | 52 | 42 | 42 | 37 (global) | 37 | 37 | 37 |
+| **Ici** | **53** | 51 | **44** | **43** | **39** | **38** | 36 | 35 |
+
+Chaque valeur en gras est vérifiée par `check_cert.py` (fractions exactes, sans solveur). Contrôles : le LP ne dépasse aucune
+valeur connue (m(3,7) = 7 et m(4,8) = 35 retrouvés exactement ; 24 <= m(4,9) = 26 ; 23 <= m(4,10) = 25 ; 20 <= m(4,11) = 23),
+et 304 lignes sont comparées à leur définition par force brute. Non relu ; nouveauté établie seulement contre les sources
+de la veille du 21/12.
