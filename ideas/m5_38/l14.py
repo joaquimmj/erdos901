@@ -4,7 +4,7 @@ class Drv:
     def __init__(s,v,K,w=2,G=100,Rmax=2,thr=3):
         s.v,s.K,s.w,s.G=v,K,w,G; M=s.M=LP4(v,K,w,thr); keep=np.abs(M.R).max(1)>0; s.base=M.R[keep]; s.tag=np.array([t for t,k in zip(M.tags,keep) if k]); s.ns=ipm.nullspace(M.E,M.rhs); M.R=None
         s.O=[Ord(M,k,G) for k in range(5)]; h=v//2; s.P=Psd2(M); s.L=Loc(M,sizes=[h,h-1] if w else [h],Rmax=Rmax); s.I=Integ(M); s.H=Path(M); from panel import Panel; s.N=Panel(M,jobs=((1,None),(2,None),(3,None),(4,None),(5,None)),kernels=(0,)); from path2 import Path2; s.H2=Path2(M); from blocks3 import Blocks3; s.G1=Blocks3(M,groups=('G1',)); s.cuts=[]; s.info=[]; s.act=np.zeros(len(s.base),bool); s.X=[]; s.box=np.zeros((0,0))
-        half=(v+1)//2; s.act[:]=[(t[0]!="P" or sum(int(q) for q in t.split("|")[1].split(","))==half) for t in s.tag]; s.x=None
+        half=(v+1)//2; s.spec=np.array([not t.startswith(("I","T","F","CC","DD")) for t in s.tag]); s.act[:]=[(t[0]!="P" or sum(int(q) for q in t.split("|")[1].split(","))==half) for t in s.tag]; s.x=None
         from math import factorial as F, comb; m4,i4=M.ot[4]; C=comb(v,5); T0=np.zeros(M.N)
         for r in (4,3,2,1):
             for m,i in zip(*M.ot[r]):
@@ -28,7 +28,7 @@ class Drv:
         for r,b,a in s.I.cuts(T)[0]: s.addrow(r,(b[0],b,a)); n["int"]+=1
         for r,b,a in s.H.cuts(T): s.addrow(r,("path",b,a)); n["path"]+=1
         for r,b,a in s.H2.cuts(T): s.addrow(r,("path2",b,a)); n["path2"]=n.get("path2",0)+1
-        val=s.base@x; bad=np.nonzero((val<-1e-9)&~s.act)[0]; bad=bad[np.argsort(val[bad])][:400]; s.act[bad]=True; n["base"]=len(bad)
+        val=s.base@x; bad=np.nonzero((val<-1e-9)&~s.act&s.spec)[0]; bad=bad[np.argsort(val[bad])][:400]; s.act[bad]=True; n["base"]=len(bad)
         if sep:
             s.M.env["NT"]="3"; s.M.env["NF"]="2233"; s.M.seed=int(time.time()*10)%10**8; R,tg=seprows(s.M,x,ns,80)
             for q,t in zip(R,tg): s.addrow(q/s.M.col,("sep",t,None)); n["sep"]+=1

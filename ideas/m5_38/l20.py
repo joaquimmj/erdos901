@@ -34,11 +34,14 @@ def proved(c,T,say,tries=8):
             p=p+r+1e-12*c.w; assert c.values(p,NT).min()>=0; return p,p@c.W
     return None
 if __name__=="__main__":
-    DOM=os.environ.get("DOM")=="1"; LMIN=float(os.environ.get("LMIN","1e-12")); H3T=int(os.environ.get("H3T","6")); TG=float(os.environ.get("TARGET","1e-5")); NT=int(os.environ.get("NT","4")); v,K,S=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]); t0=time.time(); D=Drv(v,K,1); XB=os.environ.get('XB',''); __import__('xb').add(D,XB); D.O=D.O if os.environ.get("ORD")=="1" else []; tag=f"{v}_{K}"
-    BR=tuple(int(z) for z in os.environ["BR"].split(",")) if os.environ.get("BR") else None; BF=__import__("brsolve").brows(D,*BR) if BR else []; tag+=f"_{BR[0]}" if BR else ""      # case a<=L<=b
+    DOM=os.environ.get("DOM")=="1"; LMIN=float(os.environ.get("LMIN","1e-12")); H3T=int(os.environ.get("H3T","6")); TG=float(os.environ.get("TARGET","1e-5")); NT=int(os.environ.get("NT","4")); v,K,S=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]); t0=time.time(); D=Drv(v,K,1); XB=os.environ.get('XB',''); __import__('xb').add(D,XB); D.O=D.O if os.environ.get("ORD")=="1" else []; No=type('No',(),dict(cuts=lambda s,T: [[]])); D.I=No(); No2=type('No2',(),dict(cuts=lambda s,T: [])); D.H2=No2();      # integrality and path2 rows have no specification
+    PPK=int(os.environ.get('PP','0')); PPD=None
+    if PPK: from pp import newblocks; D.X,ky,VS=newblocks(D.M,D.x0*D.M.col,PPK); PPD=dict(k=PPK,keys=ky,V=VS)
+    tag=f"{v}_{K}"
+    BR=tuple(int(z) for z in os.environ["BR"].split(",")) if os.environ.get("BR") else None; BF=__import__("brsolve").brows(D,*BR) if BR else []; tag+=f"_{BR[0]}" if BR else ""; BX=os.environ.get("BX"); BX and __import__("brsolve").boxrows(D,[tuple(float(z) for z in q.split(",")) for q in BX.split(";")])      # case a<=L<=b
     OT=1e-9      # order rows: violation threshold at this precision
-    say=lambda *a: print(f"v={v} K={K}",*a,f"[{time.time()-t0:.0f}s]",flush=True); q=pickle.load(open(sys.argv[4],"rb")); D.act=q["act"] if len(q["act"])==len(D.act) else D.act; T0=D.x0*D.M.col
-    h3=os.environ.get("H3")=="1"; same=q.get("K",K)==K; g=[i for i,a in enumerate(q["info"]) if same and a[0]!="ord" and (q.get("proved") or not a[0].startswith("cov"))]; D.cuts=[q["cuts"][i] for i in g]; D.info=[q["info"][i] for i in g]
+    say=lambda *a: print(f"v={v} K={K}",*a,f"[{time.time()-t0:.0f}s]",flush=True); q=pickle.load(open(sys.argv[4],"rb")); D.act=(q["act"] if len(q["act"])==len(D.act) else D.act)&D.spec; T0=D.x0*D.M.col
+    h3=os.environ.get("H3")=="1"; same=q.get("K",K)==K; g=[i for i,a in enumerate(q["info"]) if same and a[0]!="ord" and (q.get("proved") or not a[0].startswith("cov")) and a[0] in("path","dist","cov","cov3")]; D.cuts=[q["cuts"][i] for i in g]; D.info=[q["info"][i] for i in g]
     x=(q["x"] if "x" in q else D.ns[0]+D.ns[1]@q["wv"]) if same else D.x0; CV=[]
     for a in os.environ.get("COV","1,0 2,0").split():
         h,s=map(int,a.split(",")); c=Cov(D.M,h,s or None,ref=T0); c.w=weight(c)
@@ -85,7 +88,7 @@ if __name__=="__main__":
                     full.add(p.tobytes())
                 done=not new
             done=done or all(a[2].tobytes() in full for a,yy in zip(D.info,yc) if a[0]=="cov3" and yy>1e-9*yc.max())
-            if done: pickle.dump(dict(v=v,K=K,w=1,Rmax=2,xb=XB,br=BR,brf=BF,jw={z.s:list(z.J.W) for z in C3S if hasattr(z,'J')},act=D.act.copy(),cuts=D.cuts,info=D.info,names=D.names,U=P.U,sb=20.,dual=R["dual"],wv=R["w"],bound=R["bound"]),open(sys.argv[5],"wb"))
+            if done: pickle.dump(dict(v=v,K=K,w=1,Rmax=2,xb=XB,pp=PPD,br=BR,brf=BF,jw={z.s:list(z.J.W) for z in C3S if hasattr(z,'J')},act=D.act.copy(),cuts=D.cuts,info=D.info,names=D.names,U=P.U,sb=20.,dual=R["dual"],wv=R["w"],bound=R["bound"]),open(sys.argv[5],"wb"))
             else: best=0.
         hist.append(zl); pickle.dump(dict(v=v,K=K,x=x,act=D.act,cuts=D.cuts,info=D.info,proved=1),open(sys.argv[5]+".st","wb"))
         if len(hist)>6 and max(hist[-5:])-min(hist[-5:])<1e-3*abs(zl):
