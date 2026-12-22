@@ -6,14 +6,15 @@ L = sum over the pairs of vertices of codegree^2, an integer in 0..18490 (SPEC43
 
 | v | exact | not excluded so far (best value z > 0 in floating point) |
 |---|---|---|
-| 17, 18, 19, 27, 28, 29 | everything | |
-| 20 | L <= 1250 | L >= 1251: running |
-| 21 | L <= 1250 | L >= 1251: running |
-| 22 | L <= 1050 | L >= 1051: running |
-| 23 | L <= 900 and L >= 1501 | 901..1500: z up to 1.8e-6 |
-| 24 | L <= 900 and L >= 1501 | 901..1500: z up to 1.8e-6 (1251..1500 running) |
-| 25 | L >= 1251 (L <= 800 excluded in floating point only) | 801..1250: z up to 9e-7; with three cover sizes and weighted pair counting still 3.8e-7 on 801..900 |
-| 26 | L >= 1051 (700..799 and 950..1049 excluded in floating point only) | 800..949: z about 1e-7; L < 700 not run separately |
+| 17, 18, 19, 20, 27, 28, 29 | everything | |
+| 21 | L <= 1250 | L >= 1251: z up to 5.9e-7 |
+| 22 | L <= 1050 | 1051..1500: z up to 2.1e-6; L >= 1501 running |
+| 23 | L <= 900 and L >= 1501 | 901..1500: z up to 1.9e-6 with the strongest settings (down to 5e-8 on 901..1000) |
+| 24 | L <= 900 and L >= 1501 | 901..1500: z up to 1.8e-6 (with the strongest settings 6.6e-7 on 901..1000, 1.3e-6 on 1001..1100, the rest running) |
+| 25 | L >= 1251 (L <= 800 excluded in floating point only) | 801..1250: z between 3.8e-7 and 8.4e-7 with the strongest settings |
+| 26 | L >= 1051 (751..850 and 901..1050 excluded in floating point only, by as little as 1.3e-8) | 851..900: z 5e-8; L <= 750 running |
+
+Strongest settings: narrow intervals of L, three-vertex cover cuts with three numbers of red vertices, weighted pair counting (branch `batch/m43b`).
 
 z > 0 only means that this relaxation cannot exclude the case. It does not say that a hypergraph exists.
 
