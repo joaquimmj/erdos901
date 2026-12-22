@@ -5,10 +5,10 @@ Status on 22 December 2026.
 | Statement | State |
 |---|---|
 | m(5) >= 38 (no non-2-colourable 5-graph with 37 edges) | exact certificates in `certs/`, checked by `check_m5_38.py`; see `SPEC.md` |
-| 41 edges impossible for v = 17..22 and 24..29 | **floating point only**, not proved |
-| 41 edges, v = 23 | **open**: the relaxation is still feasible (margin about 4.6e-7) |
+| m(5) >= 42 (41 edges) | exact certificates for v = 17..29 in `../m5_42/` |
 
-So m(5) >= 42 is **not** established here. It needs v = 23, then exact certificates and an independent check.
+This folder holds the 37-edge proof and the exploratory floating-point scripts. The 41-edge pickles in `float41/` are history: the one for v = 21
+(`cf_21_41.pkl`) used a polynomial that is negative on some configurations and is **invalid**; it was solved again for `../m5_42/`.
 The local cover cuts used for v = 21, 22, 24, 25 are priced over every admissible configuration, but in floating point.
 
 John Aziz claims m(5) >= 41 (github.com/johnaziz23/property-b-41, 14 December 2026). The path rows (`path.py`) and
