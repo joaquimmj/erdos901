@@ -6,9 +6,9 @@
 One verdict line per file, then one line about the theorem. Exit code 0 iff every file is accepted AND v = 17..29 are all present;
 3 iff every file is accepted but the set of v is incomplete; 1 if a file is rejected; 2 on bad usage.
 Written from SPEC43.md alone. All arithmetic is in Python integers and Fractions; cover43.cpp (compiled on each run) only does the
-finite positivity test of section 6. Section numbers in comments are those of SPEC43.md.
+finite positivity test of section 6 and pair43.cpp only sums the integers of 4.7. Section numbers in comments are those of SPEC43.md.
 """
-import json, os, re, subprocess, sys, tempfile
+import json, os, re, struct, subprocess, sys, tempfile
 from fractions import Fraction as F
 from functools import lru_cache
 from itertools import combinations, permutations, product
@@ -282,23 +282,69 @@ def cov_visits(h, N, exch):
     return tot
 
 
+def weighted_pairs(h, s, b, K, dmin, w):
+    """3.6 (iv) for the weight vector w: (coefficients of X_0..X_{2^{h+1}-1}, bound), computed from the definition of q and need"""
+    H, two = 1 << h, [(t, u) for t, u in ((0, 1), (0, 2), (1, 2)) if u < h]
+
+    def q(U, i, j):
+        f = [U >> t & 1 for t in range(h)]
+        return [i * j] + [z for t in f for z in (t * i, t * j, t)] + [f[t] * f[u] for t, u in two] + [comb(i, 2), comb(j, 2), i, j]
+    low = [s * b] + [s, b, dmin] * h + [1] * len(two) + [comb(s, 2), comb(b, 2), dmin * s, dmin * b]
+    val = lambda U, i, j: sum(x * y for x, y in zip(w, q(U, i, j)))
+    out = [5 - bin(U).count("1") for U in range(H)]
+    M = max(val(U, i, out[U] - i) for U in range(H) for i in range(out[U] + 1))
+    return [M - val(U, out[U], 0) for U in range(H)] + [M - val(U, 0, out[U]) for U in range(H)], K * M - sum(x * y for x, y in zip(w, low))
+
+
+def weight_images(h, exch, w):
+    """the images of w under G: permutations of the free vertices and, if exch, the exchange of colours"""
+    two, res = [(t, u) for t, u in ((0, 1), (0, 2), (1, 2)) if u < h], set()
+    for pi in permutations(range(h)):
+        t3 = [w[1 + 3 * pi[t]:4 + 3 * pi[t]] for t in range(h)]
+        tu = [w[1 + 3 * h + two.index(tuple(sorted((pi[t], pi[u]))))] for t, u in two]
+        for sw in (False, True) if exch else (False,):
+            ends = list(w[-4:])
+            if sw:
+                ends = [ends[1], ends[0], ends[3], ends[2]]
+            res.add(tuple([w[0]] + [z for a in t3 for z in ((a[1], a[0], a[2]) if sw else a)] + tu + ends))
+    return sorted(res)
+
+
 THREADS = 2
-_helper = []
+_helper = {}
 
 
-def helper():
-    if not _helper:
+def pair_code(k):
+    """4.7: number of the pattern [i, d], the smaller one of [i, d] and [i, d*]"""
+    a = b = 0
+    for d in k[1]:
+        a, b = 4 * a + d, 4 * b + (0, 2, 1, 3)[d]
+    return k[0] + 6 * min(a, b)
+
+
+def pair_table(X, k, keys):
+    """4.7: (p, q, orbit, integer), p <= q in keys, summed over the ordered 4-types of the orbit"""
+    keys = sorted(keys)
+    text = "%d %d %d\n%s\n" % (k, len(X.types[4]), len(keys), " ".join(map(str, keys)))
+    text += "".join("%s %d\n" % (" ".join(map(str, m)), X.orb[m]) for m in X.types[4])
+    r = subprocess.run([helper("pair43")], input=text.encode(), capture_output=True)
+    need(r.returncode == 0 and len(r.stdout) % 32 == 0, "pp: helper failed")
+    return struct.iter_unpack("=4q", r.stdout)
+
+
+def helper(name="cover43"):
+    if name not in _helper:
         tmp = tempfile.TemporaryDirectory()
-        exe = os.path.join(tmp.name, "cover43")
-        src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cover43.cpp")
+        exe = os.path.join(tmp.name, name)
+        src = os.path.join(os.path.dirname(os.path.abspath(__file__)), name + ".cpp")
         r = subprocess.run([os.environ.get("CXX", "c++"), "-O3", "-march=native", "-std=c++17", "-pthread", src, "-o", exe], capture_output=True, text=True)
-        need(r.returncode == 0, "cannot compile cover43.cpp: " + r.stderr[-300:])
-        _helper[:] = [exe, tmp]
-    return _helper[0]
+        need(r.returncode == 0, "cannot compile " + name + ".cpp: " + r.stderr[-300:])
+        _helper[name] = exe, tmp
+    return _helper[name][0]
 
 
-def cov_test(h, N, exch, p, K, s, b):
-    """section 6; returns None if p >= 0 on all X with (i), (ii) total <= N, (iii), else a counterexample X"""
+def cov_test(h, N, exch, p, K, s, b, weights=()):
+    """section 6; returns None if p >= 0 on all X with (i), (ii) total <= N, (iii) and (iv) for the given weights, else a counterexample X"""
     need(N >= 1, "cov: N < 1")
     q = cov_symmetrised(h, exch, p)
     size = lambda f: sum(abs(f(x)) * N ** len(k) for k, x in q.items())
@@ -308,6 +354,10 @@ def cov_test(h, N, exch, p, K, s, b):
         e += 1
     lines = ["%d %d %d %d %d %d %d %d" % (h, N, exch, len(q), THREADS, K, s, b)]
     lines += [" ".join(map(str, (len(k),) + k + (x, x >> e))) for k, x in q.items()]
+    v = h + s + b
+    extra = [weighted_pairs(h, s, b, K, -(-(v - 1) // 4), z) for w in weights for z in weight_images(h, exch, w)]
+    need(all(0 <= x < 2 ** 40 for g, _ in extra for x in g) and all(abs(x) < 2 ** 40 for _, x in extra), "cov: weights too large")
+    lines += [str(len(extra))] + [" ".join(map(str, g + [x])) for g, x in extra]
     r = subprocess.run([helper()], input="\n".join(lines) + "\n", capture_output=True, text=True)
     out = r.stdout.split()
     need(r.returncode == 0 and out and out[0] in ("OK", "NEG"), "cov: helper failed")
@@ -658,7 +708,7 @@ def region_set(x, what):
 
 
 ROW_FIELDS = {"P": "a c", "D": "a r", "C": "a r", "dist": "m", "path": "i b w", "cov": "h s p", "ord": "k G L1 L2 kind", "br": "t j"}
-BLOCK_FIELDS = {"A": "d R", "B0": "", "B1": "", "loc": "s e R mode", "G1": "d n", "panel": "h s"}
+BLOCK_FIELDS = {"A": "d R", "B0": "", "B1": "", "loc": "s e R mode", "G1": "d n", "panel": "h s", "pp": "k"}
 
 
 def read_row(X, o, cov, branch, what):
@@ -666,7 +716,7 @@ def read_row(X, o, cov, branch, what):
     need(type(o) is dict and type(o.get("f")) is str and o["f"] in ROW_FIELDS, what + ": unknown row family")
     f = o["f"]
     what += " (" + f + ")"
-    fields(o, ["f", "y"] + ROW_FIELDS[f].split(), what)
+    fields(o, ["f", "y"] + ROW_FIELDS[f].split() + (["w"] if f == "cov" and "w" in o else []), what)
     y = num(o["y"], what)
     need(y >= 0, what + ": negative multiplier")
     need(cov or f not in ("C", "D", "cov"), what + ": needs covering")
@@ -704,8 +754,11 @@ def read_row(X, o, cov, branch, what):
             k = ints(z[0], None, what, 0, (2 << h) - 1)
             need(len(k) <= 4, what + ": degree > 4")
             p.append((k, num(z[1], what)))
+        W = o.get("w", [])
+        need(type(W) is list and len(W) <= 1000, what + ": bad weights")
+        W = [ints(z, 3 * h + 1 + h * (h - 1) // 2 + 4, what, 0, 10 ** 6) for z in W]
         if y > 0:
-            bad = cov_test(h, cov_N(X, h, s), 2 * s == X.v - h, p, X.K, s, X.v - h - s)
+            bad = cov_test(h, cov_N(X, h, s), 2 * s == X.v - h, p, X.K, s, X.v - h - s, W)
             need(bad is None, what + ": polynomial negative at X = %s" % (bad,))
         return y, row_cov(X, h, s, p)
     if f == "br":
@@ -732,6 +785,9 @@ def read_key(f, k, what):
         return integer(k, what, 0, 5)
     if f in ("A", "loc", "G1"):
         return ints(k, 4, what, 0, 5)
+    if f[:2] == "pp":
+        need(type(k) is list and len(k) == 2, what + ": bad key")
+        return pair_code((integer(k[0], what, 0, 5), ints(k[1], int(f[2:]), what, 0, 3)))
     k = ints(k, 2, what, 0)
     need(f != "B1" or (k[0] <= 5 and k[1] <= 1), what + ": bad key")
     return k
@@ -790,10 +846,12 @@ def read_block(X, o, cov, what):
         size = loc_sizes(X.v, s, e)
         need(min(size) >= 0 and all(size[q] >= 1 for q in R), what + ": bad cell sizes")
         par = (s, e, R, mode)
+    elif f == "pp":
+        par = (integer(o["k"], what, 1, 4),)
     else:
         h = integer(o["h"], what, 1, X.v)
         par = (h, integer(o["s"], what, 0, X.v - h))
-    den, Z = read_Y(f, o["Y"], what)
+    den, Z = read_Y(f if f != "pp" else "pp%d" % par, o["Y"], what)
     return f, par, den, Z
 
 
@@ -815,6 +873,12 @@ def fold_blocks(X, blocks, c):
             s, e, R, mode = par
             loc[mode].append((s, e, R, X.dmin if mode and s == 1 else 1, Z, acc))
             out.append((acc, den * den_loc(X, s, e, R)))
+        elif f == "pp":
+            for p, q, o, n in pair_table(X, par[0], {p for p, _ in Z}):
+                z = Z.get((p, q))
+                if z:
+                    acc[o] += n * z * (1 if p == q else 2)
+            out.append((acc, den))
         else:
             gen, d = GEN[f]
             for m, n, p, q in gen(X, *par):

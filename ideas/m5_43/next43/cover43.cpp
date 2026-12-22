@@ -1,6 +1,7 @@
-// Exact test of p(X) >= 0 on all integer X >= 0 with total <= N that satisfy (i) (X covers every colouring) and (iii) (pair counting)
-// (SPEC43, 3.6 and section 6).  Every X with total <= N is visited; (i) and (iii) are only looked at where p could be negative.
-// stdin:  h N exch nmon threads K s b, then nmon lines:  deg c_1..c_deg P Q     (P exact integer coefficient, Q lower bound, both G-invariant)
+// Exact test of p(X) >= 0 on all integer X >= 0 with total <= N that satisfy (i) (X covers every colouring), (iii) and (iv) (pair counting)
+// (SPEC43, 3.6 and section 6).  Every X with total <= N is visited; (i), (iii), (iv) are only looked at where p could be negative.
+// stdin:  h N exch nmon threads K s b, then nmon lines:  deg c_1..c_deg P Q     (P exact integer coefficient, Q lower bound, both G-invariant),
+//         then the number of conditions (iv) and for each its coefficients w_0..w_{nc-1} and its bound r (computed by check43.py, all < 2^40)
 // The caller guarantees  Q_k * 2^e <= P_k,  sum |Q_k| N^deg_k < 2^62,  sum |P_k| N^deg_k < 2^126  (N >= 1).
 // Monomials are >= 0 on X >= 0, so Q(X) >= 0 implies P(X) >= 0; when Q(X) < 0 and X covers, P(X) is evaluated exactly.
 // Overflow: a coefficient of a partially substituted Q, and every Horner partial sum, is a sum of terms Q_k * (product of at most
@@ -27,7 +28,7 @@ struct Mon { vector<int> c; L p; I q; };
 int h, N, exch, nc, order_[16], cap_[16];
 vector<Mon> mons;
 vector<char> covers;
-struct Pair { int w[16]; int r; };     // (iii): sum_c w[c] X[c] <= r, one per partial colouring of the free vertices
+struct Pair { I w[16]; I r; };         // (iii), (iv): sum_c w[c] X[c] <= r
 vector<Pair> pairs;
 atomic<long long> ticket{0};
 atomic<bool> stop{false};
@@ -41,7 +42,7 @@ struct Worker {
     int X[16], sup = 0;
     for (int i = 0; i < nc; i++) { X[order_[i]] = x[i]; if (x[i]) sup |= 1 << order_[i]; }
     if (!covers[sup]) return;
-    for (auto &g : pairs) { int t = 0; for (int c = 0; c < nc; c++) t += g.w[c] * X[c]; if (t > g.r) return; }
+    for (auto &g : pairs) { I t = 0; for (int c = 0; c < nc; c++) t += g.w[c] * X[c]; if (t > g.r) return; }
     L s = 0;
     for (auto &m : mons) { L t = m.p; for (int c : m.c) t *= X[c]; s += t; }
     if (s >= 0) return;
@@ -139,6 +140,8 @@ int main() {
     }
     pairs.push_back(g);
   }
+  int ne; if (!(cin >> ne) || ne < 0) return 2;
+  for (; ne; ne--) { Pair g{}; for (int c = 0; c < nc; c++) if (!(cin >> g.w[c]) || g.w[c] < 0) return 2; if (!(cin >> g.r)) return 2; pairs.push_back(g); }
   // red classes of single free vertices first (decreasing), then the two classes of the empty set (decreasing if colours may be exchanged)
   int k = 0;
   for (int i = 0; i < nc; i++) cap_[i] = -1;

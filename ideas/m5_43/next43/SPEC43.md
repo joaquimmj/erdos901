@@ -1,7 +1,7 @@
 # m(5) >= 44: mathematical specification of the certificates (K = 43)
 
 Status: a statement of what has to be checked, not a claim that it was. The certificates are in certs/, the checker is check43.py; README.md says which of them were accepted.
-The text is that of SPEC41.md (the proof for forty-one edges) with 43 in place of the edge number there, and two additions: condition (iii) in 3.6, and the case split of 1.5 with its rows 3.8. Sections 8 and 9 of SPEC41.md (history of the 41-edge duals) are left out.
+The text is that of SPEC41.md (the proof for forty-one edges) with 43 in place of the edge number there, and three additions: conditions (iii) and (iv) in 3.6, and the case split of 1.5 with its rows 3.8, and the square blocks 4.7. Sections 8 and 9 of SPEC41.md (history of the 41-edge duals) are left out.
 
 Conventions. K = 43. (u)_n = u(u-1)...(u-n+1), (u)_0 = 1. C(n,k) = 0 unless 0 <= k <= n. 0^0 = 1. ceil, floor on rationals.
 Indices of vertices, regions, positions, edges start at 0. "Mono" = contained in one colour class.
@@ -116,15 +116,24 @@ free set (nonempty, since h < 5) is mono. Its class is U (a subset of {0..h-1} w
      Proof. Let R' = the red vertices and the x_t with t in A, B' = the blue ones and the x_t with t in B: |R'| = s+|A|, |B'| = b+|B|, disjoint. Every pair of R' x B' lies in an edge [COV], so sum over all K edges of |e∩R'||e∩B'| >= |R'||B'|.
      Each term is <= 6, because |e∩R'|+|e∩B'| <= 5; so the sum over ANY set of edges, here the relevant ones, of 6 - |e∩R'||e∩B'| is <= 6K - |R'||B'|. A relevant edge of class U has 5-|U| red vertices outside the free set and no blue one there, so
      |e∩R'| = 5-|U|+|U∩A| and |e∩B'| = |U∩B|; for the class 2^h+U exchange the roles. (A = B = ∅ gives 6 sum X_c <= 6K - sb, which is (ii).) The set of these 3^h inequalities is mapped to itself by the group G below.
+  (iv) *Weighted pair counting* (optional field "w" of the row). A weight vector w is a list of L = 3h + 1 + h(h-1)/2 + 4 integers >= 0. For an edge e let U = its set of free vertices, i = |e ∩ red|, j = |e ∩ blue|, [t] = 1 if t in U else 0, and let
+     q(e) = ( ij;  then for t = 0..h-1 the three numbers [t]i, [t]j, [t];  then [t][u] for {t,u} = {0,1},{0,2},{1,2} (those with t,u < h);  then C(i,2), C(j,2), i, j ),
+     need = ( sb;  for t = 0..h-1: s, b, dmin;  1 for each {t,u};  C(s,2), C(b,2), dmin s, dmin b ).
+     Let M(w) = max of w.q over ALL profiles (U,i,j) with i,j >= 0, i+j = 5-|U|. Then with q_c = the value of q on an edge of class c (U: i = 5-|U|, j = 0; 2^h+U: i = 0, j = 5-|U|)
+        sum_c (M(w) - w.q_c) X_c  <=  K M(w) - w.need.
+     Proof. sum over all K edges of q(e) >= need, coordinate by coordinate: the coordinates count, for a class of pairs of vertices, the pairs of that class contained in e, and every pair of vertices lies in an edge [COV]; or they count the incidences of e with a free vertex, with the
+     red vertices, with the blue vertices, and every degree is >= dmin [COV]. As w >= 0, sum_e w.q(e) >= w.need, i.e. sum_e (M(w) - w.q(e)) <= K M(w) - w.need. All terms on the left are >= 0, so the sum over the relevant edges alone satisfies the same bound. QED
+     (iv) is required for the vectors w of the field "w" AND for all their images under G; the images are made by the checker: a permutation of the free vertices permutes the coordinates that carry t, {t,u}; the exchange of colours (only if s = b) exchanges the coordinates
+     [t]i and [t]j, C(i,2) and C(j,2), i and j. So the set of conditions is again G-invariant. Without the field "w" there is no condition (iv).
   Let G be the group of permutations of the 2^{h+1} classes induced by the h! permutations of the free vertices and, only if s = b, also by the exchange c <-> c + 2^h. For a class monomial k = (c_1,..,c_r), 0 <= r <= 4, let
   X^k = X_{c_1}...X_{c_r}. The certificate gives p as a list of pairs (k, coefficient p_k) and means
      **p(X) = sum_k p_k * (1/|G|) sum_{g in G} X^{g k}.**
-  *Obligation of the checker*: p(X) >= 0 for ALL integer vectors X >= 0 that satisfy (i), (ii) and (iii), in exact arithmetic (section 6). Then E p(X) >= 0, and as the law of X is invariant under G,
+  *Obligation of the checker*: p(X) >= 0 for ALL integer vectors X >= 0 that satisfy (i), (ii), (iii) and (iv), in exact arithmetic (section 6). Then E p(X) >= 0, and as the law of X is invariant under G,
      E p(X) = sum_k p_k E[X^k],  E[X^k] = sum over ordered r-types m of phi_r(m) T_r[m]:
   phi_r(m) for k = (c_1..c_r): (edge e_{i-1} has class c_i.) For t = 0..h-1 let u_t = {i-1 : free vertex t belongs to class c_i}; weight w = product over t of the current m_{u_t}, m_{u_t} decreased by 1 after each factor (0 if it is 0).
   Let m' be what remains, "blue" = set of edges with c_i >= 2^h. If some m'_u > 0 with u containing both a blue and a not blue edge: 0. red = sum of m'_u over u nonempty without blue edge. Then
      phi_r(m) = w * C(m'_0, s-red) / ( (v)_h * C(v-h, s) ),  for r = 0: phi_0 = p_().
-  JSON {"f":"cov","h":h,"s":s,"p":[[[c_1..c_r],num],...],"y":num}   (N is recomputed, never read.)
+  JSON {"f":"cov","h":h,"s":s,"p":[[[c_1..c_r],num],...],"w":[[L integers],...],"y":num}   (N is recomputed, never read; "w" may be absent.)
   Families called cov and cov3 in the float runs are h <= 2 and h = 3 of this one.
 
 **3.7 ord (k, G, L1, L2, kind)**, k in {1,2,3,4}. The only family with transcendental numbers; allowed by the format; README.md says whether a certificate uses it.
@@ -207,6 +216,13 @@ For 4-types in A and G1: e_0,e_1 fixed pair, J = e_2, L = e_3; for a region q = 
   then sum over (a_u), 0 <= a_u <= m'_u, sum a_u = s, a_u = m'_u if u meets Red, a_u = 0 if u meets Blue, with weight prod_u C(m'_u,a_u)/C(v-h,s): the entry ([a_J, mask_J],[a_L, mask_L]) receives sign*weights, where
   a_J = sum of a_u over u containing 0, mask_J = {k : u_k contains 0}, a_L, mask_L the same with edge 1.      JSON {"f":"panel","h":h,"s":s,"Y":...}
 
+**4.7 pp (k)**, k in {1,2,3,4}. For an ordered pair (e,e') of edges of H (e = e' allowed) and an ordered k-tuple x = (x_1..x_k) of distinct vertices let the pattern be p = [i, [d_1..d_k]], i = |e∩e'|, d_t = [x_t in e] + 2 [x_t in e'].
+  N_p(x) = number of ordered pairs (e,e') with pattern p at x.   Key: p.   X[p,q] = sum over all x of N_p(x) N_q(x).   This is a Gram matrix, so z^T X z = sum over x of (sum_p z_p N_p(x))^2 >= 0. No property of H is used.
+  N_p(x) N_q(x) counts the ordered quadruples (e_0,e_1,e_2,e_3), repetitions allowed, with pattern p for (e_0,e_1) and q for (e_2,e_3); summing over x for a quadruple of type m chooses for each t a vertex of the region u_t = d_t + 4 d'_t, all distinct:
+  phi_4(m; [i,d],[j,d']) = [i = m_3+m_7+m_11+m_15] [j = m_12+m_13+m_14+m_15] * prod_{t=1..k} (current m_{u_t}),  u_t = d_t + 4 d'_t, m_{u_t} decreased by 1 after each factor.   (No division; integers.)
+  *Reduction the checker may use.* Exchanging e and e' shows N_[i,d] = N_[i,d*], d* = d with 1 and 2 exchanged. So a coefficient z_[i,d*] may be added to z_[i,d] and only one key of each such pair be kept. A certificate names at most one key of each pair.
+  JSON {"f":"pp","k":k,"Y":[[omega, [[[i,[d_1..d_k]],int],...]],...]}
+
 ---------------------------------------------------------------------------------------------------------------------
 ## 5. Certificate file and acceptance
 
@@ -234,9 +250,9 @@ Common denominators: P: prod C(a_q,c_q); loc: C(5,e)C(v-5,s-e) prod_{q in R} siz
 ---------------------------------------------------------------------------------------------------------------------
 ## 6. The test p(X) >= 0 of a cover row
 
-Multiply p by a positive integer so that all coefficients are integers (after expansion over G). Enumerate ALL X in Z_{>=0}^{2^{h+1}} with total <= N, and for those satisfying (i) and (iii) test p(X) >= 0 in exact integers. Number of X: C(N+2^{h+1}, 2^{h+1}): 18 156 204 for h=2, N=26; 6.3e10 for h = 3, N = 24.
-Allowed reductions: p is G-invariant and so is the set of X satisfying (i), (ii), (iii). (a) h! permutations: it suffices to visit X with X_{1} >= X_{2} >= X_{4} (classes {0},{1},{2}, red). (b) if s = b also X_0 >= X_{2^h}; this is compatible with (a): exchange colours first, then permute; permutations fix the classes ∅.
-Efficient order: nested loops, one variable per level; substitute the value into the polynomial, keeping all monomials of degree <= 4 in the remaining variables; at the last level p is a polynomial of degree <= 4 in one variable (Horner). Test covering with a table indexed by the support of X. Do the tests of (i) and (iii) only when p(X) < 0.
+Multiply p by a positive integer so that all coefficients are integers (after expansion over G). Enumerate ALL X in Z_{>=0}^{2^{h+1}} with total <= N, and for those satisfying (i), (iii) and (iv) test p(X) >= 0 in exact integers. Number of X: C(N+2^{h+1}, 2^{h+1}): 18 156 204 for h=2, N=26; 6.3e10 for h = 3, N = 24.
+Allowed reductions: p is G-invariant and so is the set of X satisfying (i), (ii), (iii), (iv). (a) h! permutations: it suffices to visit X with X_{1} >= X_{2} >= X_{4} (classes {0},{1},{2}, red). (b) if s = b also X_0 >= X_{2^h}; this is compatible with (a): exchange colours first, then permute; permutations fix the classes ∅.
+Efficient order: nested loops, one variable per level; substitute the value into the polynomial, keeping all monomials of degree <= 4 in the remaining variables; at the last level p is a polynomial of degree <= 4 in one variable (Horner). Test covering with a table indexed by the support of X. Do the tests of (i), (iii) and (iv) only when p(X) < 0.
 Overflow: with 64-bit integers check first that sum |coef| * N^deg < 2^62. That bounds the final values and also every partially substituted polynomial. The checker may instead prove p >= 0 on a set of X by an exact lower bound (branch and bound), if that is written down as part of the checker.
 *Repair of a float p.* w(X) = (1+t^2/10)^2 = 1 + t^2/5 + t^4/100, t = sum_c X_c, is positive, G-invariant, of degree 4. If d >= max over the admissible X of -p/w, then p + d w >= 0. In class monomials t^r = sum over all ordered r-tuples of classes. Choose rational p first, then d from the exact enumeration, then store p + d w.
 
