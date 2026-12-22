@@ -7,7 +7,7 @@ def qpb(A,e,b,tol=1e-7,maxit=60,scale=1.,gap=0.):
     for it in range(maxit):
         rd=p+e-A.T@l; rp=A@p-b-s; mu=s@l/m
         if mu<tol*sc*sc and np.abs(rp).max()<1e-8*sc and np.abs(rd).max()<1e-8*sc: break
-        if gap and np.abs(rp).max()<1e-6*sc and np.linalg.norm(rd)<1e-3*np.linalg.norm(p) and s@l<gap*(p@p): break
+        if gap and np.abs(rp).max()<1e-6*sc and np.linalg.norm(rd)<1e-3*np.linalg.norm(p) and s@l<gap*(p@p) and abs(e@p+p@p-b@l)<2*gap*(p@p): break
         D=l/s; H=(A.T*D)@A; H[np.diag_indices(n)]+=1; cf=sl.cho_factor(H)
         def step(rc):
             g=-rd+A.T@((rc-l*rp)/s); dp=sl.cho_solve(cf,g); dp+=sl.cho_solve(cf,g-dp-A.T@(D*(A@dp))); return dp,A@dp+rp,None
