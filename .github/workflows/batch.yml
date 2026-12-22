@@ -13,9 +13,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - { v: 21, K: 42 }
+          - { v: 22, K: 42 }
           - { v: 23, K: 42 }
           - { v: 24, K: 42 }
-          - { v: 18, K: 43 }
           - { v: 19, K: 43 }
           - { v: 20, K: 43 }
           - { v: 21, K: 43 }
@@ -25,8 +26,6 @@ jobs:
           - { v: 25, K: 43 }
           - { v: 26, K: 43 }
           - { v: 27, K: 43 }
-          - { v: 28, K: 43 }
-          - { v: 29, K: 43 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

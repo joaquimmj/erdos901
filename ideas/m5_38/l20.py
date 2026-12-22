@@ -13,7 +13,7 @@ def exact2(C,p,tag,nt,N):
     """posall2: exhaustive integer check up to total N.  returns (worst -p at each total, violators)"""
     c=(p/C.osz)[C.orb]; S=2.**60/sum(abs(x)*float(N)**len(m) for x,m in zip(c,C.mono)); z=np.rint((p/C.osz)*S).astype(object)[C.orb]; fn=f"g4/ex_{tag}.txt"
     open(fn,"w").write(f"{C.h} {C.sym} {len(C.mono)}\n"+"\n".join(f"{len(m)} "+" ".join(map(str,l))+f" {int(x)}" for m,l,x in zip(C.mono,C.ml,z))+"\n"+("" if getattr(C,"DG",None) is None else f"{len(C.DG)}\n"+"".join(" ".join(map(str,g))+f" {r}\n" for g,r in zip(C.DG,C.Dr)))); o=subprocess.run(["./posall4",fn,str(N),str(nt),fn+".bad"],capture_output=True,text=True,check=True,env=dict(os.environ,PRUNE="1")).stdout
-    need=np.zeros(C.Nt+1); need[:N+1]=-np.array([float(u) for u in o.split("by_total")[1].split()])/S; return need,np.fromfile(fn+".bad",np.uint8).reshape(-1,C.nc)
+    bt=[int(u) for u in o.split("by_total")[1].split()]; mn=int(o.split(" min ")[1].split()[0]); assert len(bt)==N+1 and min(bt)==min(mn,0),"by_total does not agree with the minimum"; need=np.zeros(C.Nt+1); need[:N+1]=-np.array(bt,float)/S; return need,np.fromfile(fn+".bad",np.uint8).reshape(-1,C.nc)
 def staged(C,p,tag,nt,lim,e,top):
     """growing totals; stops when the repair already costs too much.  returns (repair cost, repair, violators, total reached)"""
     ob=p@e; full=min(top,C.Nt); B=[]
@@ -47,7 +47,7 @@ if __name__=="__main__":
     for a in (os.environ.get("H3S","0").split() if h3 else []):      # red sizes for three free vertices, 0 = balanced
         C3=CovM(D.M,3,int(a) or None,ref=T0,n0=8); C3.pf=f"g4/pool3_{tag}.npy" if a=="0" else f"g4/pool3_{tag}_{a}.npy"; C3.pool=np.load(C3.pf) if os.path.exists(C3.pf) else None; C3S.append(C3)
         if DOM: C3.restrict(K); C3.pool=C3.pool[inside(C3.pool,C3.DG,C3.Dr)] if C3.pool is not None else None
-    P=sdp2.SDP(D.ns,D.blocks(D.x0)); w0=D.ns[1].T@(D.x0-D.ns[0]); zl=5e-7; full=set(); done=False; r=0; best=0.; hist=[]; say("ready",sys.argv[4],[(c.h,c.s,c.N,len(c.X)) for c in CV],"without order rows and old covers",len(D.cuts))
+    P=sdp2.SDP(D.ns,D.blocks(D.x0)); w0=D.ns[1].T@(D.x0-D.ns[0]); zl=5e-7; full=set(); done=False; r=0; best=0.; hist=[]; eased=False; say("ready",sys.argv[4],[(c.h,c.s,c.N,len(c.X)) for c in CV],"without order rows and old covers",len(D.cuts))
     while time.time()-t0<S:
         T=np.maximum(x,0)*D.M.col; vv=[]
         for c in CV:
@@ -81,7 +81,9 @@ if __name__=="__main__":
             if done: pickle.dump(dict(v=v,K=K,w=1,Rmax=2,act=D.act.copy(),cuts=D.cuts,info=D.info,names=D.names,U=P.U,sb=20.,dual=R["dual"],wv=R["w"],bound=R["bound"]),open(sys.argv[5],"wb"))
             else: best=0.
         hist.append(zl); pickle.dump(dict(v=v,K=K,x=x,act=D.act,cuts=D.cuts,info=D.info,proved=1),open(sys.argv[5]+".st","wb"))
-        if len(hist)>6 and max(hist[-5:])-min(hist[-5:])<1e-4*abs(zl) and not any("h3" in str(u) for u in vv): break
+        if len(hist)>6 and max(hist[-5:])-min(hist[-5:])<1e-3*abs(zl):
+            if zl>-3e-7 or eased: break
+            TG=.6*abs(zl); eased=True; hist=[]; best=0.; say(f"  plateau: target lowered to {TG:.1e}"); continue          # the next bound triggers the full check
         if (best<-TG and done) or (len(hist)>4 and not h3 and abs(hist[-4]-zl)<.01*abs(zl)): break
         y=R["dual"][0]; D.prune(y,1e-6*y.max()); n=D.separate(x)
         for o in D.O:

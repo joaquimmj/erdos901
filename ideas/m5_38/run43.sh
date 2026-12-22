@@ -1,6 +1,6 @@
 #!/bin/bash
 # run43.sh v K : l20.py with three-free-vertex covers on the pair-counting domain (dom.py); every polynomial is checked exactly on all configurations
-v=$1; K=$2; cd "$(dirname "$0")"; mkdir -p g4; export OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 NT=4 H3=1 H3S=0 H3T=10 DOM=1 TARGET=4e-6
+v=$1; K=$2; cd "$(dirname "$0")"; mkdir -p g4; export OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 NT=4 H3=1 H3S=0 H3T=10 DOM=1 TARGET=3e-6
 for f in gen4 cover covgen loc panel blocks3 seg cube posall4; do g++ -O3 -march=native -std=c++17 -pthread -w -o $f $f.cpp || exit 1; done
 g++ -O3 -march=native -std=c++17 -pthread -shared -fPIC -o libpolyev.so polyev.cpp || exit 1
 cp start/pool3_${v}_${K}.npy g4/ 2>/dev/null
