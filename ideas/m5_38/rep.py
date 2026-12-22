@@ -18,6 +18,6 @@ def repair_need(C,e,need):
     N=len(need)-1; s=need.max()
     if s<=0: return 0.,np.zeros(C.no)
     V=np.vander(np.arange(N+1)/N,5,increasing=True); mom=np.array([C.U[j]@e/N**j for j in range(5)])
-    r=linprog(mom,A_ub=-V,b_ub=-(1.01*need/s+1e-9),bounds=[(None,None)]*5,method="highs")
+    r=linprog(mom,A_ub=-V,b_ub=-(1.01*need/s+1e-9),bounds=[(None,None) if C.U[j].any() else (0,0) for j in range(5)],method="highs")
     if r.status: return np.inf,None
     c=r.x*s; q=sum(c[j]/N**j*C.U[j] for j in range(5)); return float(q@e),q

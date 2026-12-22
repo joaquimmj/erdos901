@@ -1,6 +1,6 @@
 # cover7.py: separation for three free vertices with a safety margin: min e.p+|p|^2/2 s.t. p(X) >= R(t), R = polynomial in the total t shaped like the violations seen so far; the repair is the cheapest degree-4 polynomial in t.
 from cover6 import *
-import os; import itertools; MC=float(os.environ.get('MC','0.985')); MR=int(os.environ.get('MR','12000')); RP=float(os.environ.get('RP','1e-9')); GAP=float(os.environ.get('GAP','0.03')); MARG=float(os.environ.get('MARG','0'))
+import os,pickle; import itertools; MC=float(os.environ.get('MC','0.985')); MR=int(os.environ.get('MR','12000')); RP=float(os.environ.get('RP','1e-9')); GAP=float(os.environ.get('GAP','0.03')); MARG=float(os.environ.get('MARG','0'))
 from rep import tpow,repair,repair_need
 def qpb(A,e,b,tol=1e-7,maxit=60,scale=1.,gap=0.,L0=1.):
     m,n=A.shape; p=np.zeros(n); sc=scale; s=np.full(m,sc); l=np.full(m,L0)
@@ -27,6 +27,20 @@ class CovM(CovQ):
         if s.DG is not None: ok&=inside(X,s.DG,s.Dr)
         return ok
     def restrict(s,K): s.DG,s.Dr=domain(s.h,s.s,s.b,K); s.X=s.X[inside(s.X,s.DG,s.Dr)]; s.X0=s.X; s.nX=s.norm(s.X)
+    def jload(s,K,fn):
+        """weighted pair-counting rows (jdom.py): the ones already saved in fn"""
+        from jdom import J
+        s.J=J(s.h,s.s,s.b,K); s.jf=fn; W=pickle.load(open(fn,"rb")) if os.path.exists(fn) else []
+        for w in W: s.J.W[tuple(w)]=s.J.row(w)
+        s.trim([s.J.W[tuple(w)] for w in W])
+    def trim(s,R):
+        if R: s.DG=np.vstack([s.DG,np.array([a for a,_ in R])]); s.Dr=np.r_[s.Dr,[b for _,b in R]]
+        g=inside(s.X,s.DG,s.Dr); s.X=s.X[g]; s.X0=s.X; s.nX=s.norm(s.X); s.pool=s.pool[inside(s.pool,s.DG,s.Dr)] if s.pool is not None else None
+    def learn(s,p,cap=3000):
+        """new rows from the pool vectors where p is smallest; number of rows added"""
+        P=s.canon(s.pool); P=P[np.argsort(s.phi(P)@p/s.norm(P))]; n=len(s.DG); s.DG,s.Dr,_=s.J.learn(P,s.DG,s.Dr,cap=cap); s.trim([]); new=len(s.DG)-n
+        if new: t=s.jf+f".{os.getpid()}"; pickle.dump(list(s.J.W),open(t,"wb")); os.rename(t,s.jf)
+        return new
     def canon(s,X):
         """one representative per symmetry class (permutations of the free vertices, colour swap if sym), duplicates removed"""
         if not hasattr(s,"gp"):
@@ -83,7 +97,7 @@ class CovM(CovQ):
         return best
 def rp_t(s,rp):
     """values at t=0..N of the repair polynomial rp = sum_j a_j U_j"""
-    a=np.array([rp[(s.U[j]!=0)][0]/s.U[j][s.U[j]!=0][0] for j in range(5)]); return np.maximum(0,np.polyval(a[::-1],np.arange(s.Nt+1)))
+    a=np.array([rp[(s.U[j]!=0)][0]/s.U[j][s.U[j]!=0][0] if s.U[j].any() else 0. for j in range(5)]); return np.maximum(0,np.polyval(a[::-1],np.arange(s.Nt+1)))
 if __name__=="__main__":
     import pickle; from l19 import Drv
     v,K=int(sys.argv[1]),int(sys.argv[2]); q0=pickle.load(open(sys.argv[3],"rb")); D=Drv(v,K,1); T0=D.x0*D.M.col; T=np.maximum(q0["x"],0)*D.M.col

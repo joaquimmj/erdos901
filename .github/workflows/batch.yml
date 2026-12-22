@@ -1,5 +1,5 @@
 name: batch
-# 42 and 43 edges, one job per order v (floating point; results are kept as artifacts only)
+# 43 edges, one job per order v and interval a <= L <= b (floating point; results are kept as artifacts only)
 on:
   push:
     branches: ["batch/m42*", "batch/m43*"]
@@ -13,19 +13,36 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: 21, K: 42 }
-          - { v: 22, K: 42 }
-          - { v: 23, K: 42 }
-          - { v: 24, K: 42 }
-          - { v: 19, K: 43 }
-          - { v: 20, K: 43 }
-          - { v: 21, K: 43 }
-          - { v: 22, K: 43 }
-          - { v: 23, K: 43 }
-          - { v: 24, K: 43 }
-          - { v: 25, K: 43 }
-          - { v: 26, K: 43 }
-          - { v: 27, K: 43 }
+          - { v: 21, K: 43, a: 0, b: 900, iv: 0 }
+          - { v: 21, K: 43, a: 901, b: 1050, iv: 0 }
+          - { v: 21, K: 43, a: 1051, b: 1250, iv: 0 }
+          - { v: 21, K: 43, a: 1251, b: 1500, iv: 0 }
+          - { v: 21, K: 43, a: 1501, b: 18490, iv: 0 }
+          - { v: 23, K: 43, a: 0, b: 900, iv: 0 }
+          - { v: 23, K: 43, a: 901, b: 1050, iv: 0 }
+          - { v: 23, K: 43, a: 1051, b: 1250, iv: 0 }
+          - { v: 23, K: 43, a: 1251, b: 1500, iv: 0 }
+          - { v: 23, K: 43, a: 1501, b: 18490, iv: 0 }
+          - { v: 24, K: 43, a: 0, b: 900, iv: 0 }
+          - { v: 24, K: 43, a: 901, b: 1050, iv: 0 }
+          - { v: 24, K: 43, a: 1051, b: 1250, iv: 0 }
+          - { v: 24, K: 43, a: 1251, b: 1500, iv: 0 }
+          - { v: 24, K: 43, a: 1501, b: 18490, iv: 0 }
+          - { v: 25, K: 43, a: 0, b: 900, iv: 0 }
+          - { v: 25, K: 43, a: 901, b: 1050, iv: 0 }
+          - { v: 25, K: 43, a: 1051, b: 1250, iv: 0 }
+          - { v: 25, K: 43, a: 1251, b: 1500, iv: 0 }
+          - { v: 25, K: 43, a: 1501, b: 18490, iv: 0 }
+          - { v: 26, K: 43, a: 0, b: 900, iv: 0 }
+          - { v: 26, K: 43, a: 901, b: 1050, iv: 0 }
+          - { v: 26, K: 43, a: 1051, b: 1250, iv: 0 }
+          - { v: 26, K: 43, a: 1251, b: 1500, iv: 0 }
+          - { v: 26, K: 43, a: 1501, b: 18490, iv: 0 }
+          - { v: 26, K: 43, a: 0, b: 900, iv: 1 }
+          - { v: 26, K: 43, a: 901, b: 1050, iv: 1 }
+          - { v: 26, K: 43, a: 1051, b: 1250, iv: 1 }
+          - { v: 26, K: 43, a: 1251, b: 1500, iv: 1 }
+          - { v: 26, K: 43, a: 1501, b: 18490, iv: 1 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,10 +51,10 @@ jobs:
       - name: run
         run: |
           set -o pipefail
-          bash ideas/m5_38/run43.sh ${{ matrix.v }} ${{ matrix.K }} 2>&1 | tee ideas/m5_38/log_${{ matrix.v }}.txt
+          bash ideas/m5_38/run43.sh ${{ matrix.v }} ${{ matrix.K }} ${{ matrix.a }} ${{ matrix.b }} ${{ matrix.iv }} 2>&1 | tee ideas/m5_38/log_${{ matrix.v }}.txt
       - name: keep results
         if: always()
-        run: cd ideas/m5_38 && mkdir -p out && cp log_*.txt out/ && (cp g4/cl_* g4/pool3_* out/ || true) && ls -la out
+        run: cd ideas/m5_38 && mkdir -p out && cp log_*.txt out/ && (cp g4/cl_* g4/pool3_* g4/jw_* out/ || true) && ls -la out
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "m43-v${{ matrix.v }}-k${{ matrix.K }}", path: ideas/m5_38/out/, retention-days: 14 }
+        with: { name: "m43-v${{ matrix.v }}-a${{ matrix.a }}-iv${{ matrix.iv }}", path: ideas/m5_38/out/, retention-days: 14 }
