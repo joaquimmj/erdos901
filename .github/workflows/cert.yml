@@ -1,0 +1,34 @@
+name: cert
+# turns floating-point duals of run 51131082596 into exact certificates and checks them (exact integers); certificates are kept as artifacts
+on:
+  push:
+    branches: ["batch/cert43*"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  cert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ["23_1251", "23_901", "24_1351", "25_1001", "25_1101", "25_1176", "22_1701"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy==2.0.2 scipy==1.13.1 highspy
+      - name: convert and check
+        env: { GH_TOKEN: "${{ github.token }}", CASE: "${{ matrix.case }}" }
+        run: |
+          v=${CASE%_*}; a=${CASE#*_}
+          gh run download 51131082596 -R ${{ github.repository }} -n pp43-v$v-a$a-iv1 -D dl
+          grep EXCLUDED dl/log_$v.txt
+          cd ideas/m5_38; mkdir -p g4 out
+          for f in gen4 cover covgen loc panel blocks3 seg cube posall4 pp; do g++ -O3 -march=native -std=c++17 -pthread -w -o $f $f.cpp || exit 1; done
+          g++ -O3 -march=native -std=c++17 -pthread -shared -fPIC -o libpolyev.so polyev.cpp
+          python3 -W ignore exact43pp/make/mk43.py ../../dl/cl_${v}_43_$a.pkl out/c_${v}_43_$a.json | cut -c1-300
+          rc=0; python3 -I exact43pp/check/check43.py --threads 4 out/c_${v}_43_$a.json || rc=$?; test $rc -eq 3
+      - uses: actions/upload-artifact@v4
+        with: { name: "cert-${{ matrix.case }}", path: ideas/m5_38/out/, retention-days: 14 }
