@@ -28,7 +28,7 @@ class Cov:
         """min p.e, |p_o sc_o|<=1 (constant: 1e3), p>=0 on all configurations.  returns (violation, p, row, min over configurations of p/colscale)"""
         t0=time.time(); e=s.W@T; sc=s.sc if s.sc is not None else np.maximum(np.abs(e),1e-9); one=s.orb[0]
         if s.act is None: tot=s.X.sum(1); s.act=np.unique(np.r_[np.argsort(tot,kind="stable")[:800],np.random.default_rng(0).choice(len(s.X),min(len(s.X),800),replace=False)])
-        ub=np.ones(s.no); ub[one]=1e3; hp=highspy.Highs(); hp.setOptionValue("output_flag",False); hp.setOptionValue("threads",1)
+        ub=np.ones(s.no); ub[one]=1e3; hp=highspy.Highs(); hp.setOptionValue("output_flag",False); hp.setOptionValue("threads",1); hp.setOptionValue("time_limit",150.)
         inf=highspy.kHighsInf; hp.addVars(s.no,-ub,ub); 
         for j in range(s.no): hp.changeColCost(j,e[j]/sc[j])
         def add(ix):
