@@ -9,7 +9,7 @@ It does not settle the value of m(5) (known: m(5) <= 51), nor Erdős problem 901
 
     python3 check42.py --threads 4 certs/c_*_42*.json
 
-Python 3.9 or later (standard library) and a C++17 compiler. It takes about an hour on a laptop, mostly for the cover rows with three free vertices. Expected last line:
+Python 3.9 or later (standard library) and a C++17 compiler. It takes about half an hour on four cores, mostly for the cover rows with three free vertices. Expected last line:
 `THEOREM PROVED: v = 17..29 all accepted, hence m(5) >= 43 (SPEC42.md, section 1)`, exit code 0.
 `python3 test_branch.py` and `python3 test_pairs.py` test the parts that are new since the 41-edge proof.
 
@@ -45,8 +45,10 @@ The margins are small for several orders, but the arithmetic is exact, so size d
 
 - A second evaluator, written by an AI agent told to use `SPEC42.md` alone and not the checker, gives the same exact fraction for all 20 files.
 - Three adversarial passes (by AI agents) on the pair-counting condition and two on the case split (one on the mathematics, one on the program) found no error. No false certificate was accepted among about 85 forged files.
-- The same agent wrote its own enumeration for the cover rows. When this page was written 14 of the 24 rows had been verified a second time, without any violation; the others were still running.
+- The same agent verified every cover row (14 distinct polynomials) again with its own exhaustive exact enumeration, up to 7e10 vectors for one polynomial: no violation. Both enumerations follow the same principle (section 6 of the SPEC).
+- Replayed on two machines: macOS arm64 (Python 3.9, clang) and Linux x86-64 (Python 3.12, gcc, 31 minutes; workflow `verify-m5-43`).
 - An earlier version of the search program accepted some cover rows with three free vertices without really testing them. That was found, the results concerned were withdrawn and recomputed. `check42.py` tests every cover row itself and does not use that program.
+- Weak point to keep in mind: both programs implement `SPEC42.md`. If an inequality stated there were wrong, equal values would not show it; that rests on the proofs in the SPEC and on their reviews.
 - **Not done:** review by a mathematician, formal proof.
 
 ## Files
