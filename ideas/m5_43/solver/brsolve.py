@@ -12,7 +12,7 @@ def boxrows(D,lim):
     for i,(u,t) in enumerate(F):
         R.append(u@B.N+t*B.one)
         for u2,t2 in F[:i+1]: R.append(np.einsum("i,j,ijn->n",u,u2,B.C)+t*(u2@B.N)+t2*(u@B.N)+t*t2*B.one)
-    R=np.array(R)*D.M.col; R/=np.abs(R).max(1)[:,None]; D.box=np.vstack([D.box,R]) if len(D.box) else R
+    R=np.array(R)*D.M.col; R*=float(__import__('os').environ.get('BXS','1'))/np.abs(R).max(1)[:,None]; D.box=np.vstack([D.box,R]) if len(D.box) else R
 if __name__=="__main__":
     v,K,a,b=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[4]),int(sys.argv[5]); q=pickle.load(open(sys.argv[3],"rb")); D=Drv(v,K,1); D.O=[]; D.act=q["act"]; g=[i for i,z in enumerate(q["info"]) if z[0] in("path","dist","cov","cov3")]; D.cuts=[q["cuts"][i] for i in g]; D.info=[q["info"][i] for i in g]; tag=brows(D,a,b)
     P=sdp2.SDP(D.ns,D.blocks(D.x0)); t=time.time(); R=P.solve(D.A(),w=D.ns[1].T@(D.x0-D.ns[0]),gap=1e-8,tmax=400,stop_neg=-1e-3); print(f"v={v} K={K} [{a},{b}] z {R['z']:.3e} bound {R['bound']:.3e} it {R['it']} weight of the case rows {R['dual'][0][-len(tag):].sum():.2e} [{time.time()-t:.0f}s]",flush=True)

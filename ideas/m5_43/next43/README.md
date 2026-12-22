@@ -22,6 +22,8 @@ z > 0 only means that this relaxation cannot exclude the case. It does not say t
 - Products of all pairs of linear inequalities in the intersection numbers N_j (`rlt.py`; v = 25, L in 975..1049): z 8.281e-7 -> 8.279e-7.
 - Edge-criticality, usable because 42 edges are excluded: for every edge e and x in e some edge meets e exactly in x (`crit.py`): none of the 385 rows is violated.
 - Cover cuts with four free vertices (`h4.py`; v = 24, sampled): the largest possible violation tends to 0.
-- Cover cuts rooted at one edge, degree 3 (`rooted.py`; v = 25): one free vertex, all 14 positions tried: none violated (>= +0.28). Two free vertices: only 3 positions tried: none violated (>= +0.07).
+- Cover cuts rooted at one edge, degree 3 (`rooted.py`; v = 25): one free vertex (14 positions) and two free vertices (18 positions): none violated.
 - Weighted pair counting for the cover vectors: v = 26, L <= 900: z 1.25e-7 -> 1.05e-7.
-- A box of half-width 4 on all N_j at the hardest point found, with new cuts (`box.py`; v = 25): z stays at 2.8e-7.
+- Splitting on all the intersection numbers. v = 25, |N_j - 43 c_j| <= 4 with c = (6.13, 30.87, 2.14, 1.98, 0.88), new three-vertex cover cuts with 9, 10 and 11 red vertices (sampled search) until none was found: z 5.51e-7 -> 5.29e-7, still feasible. So no split on the N_j closes v = 25 with these cuts.
+  (An earlier version of this page gave 2.8e-7 "with new cuts". That number was only the cap 1.73e-8 w^2 that the rows of the box put on z; `BXS` in `brsolve.py` and `boxz.py` remove it. The rows of a split on L cap z in the same way, so the values in the table compare badly between intervals; their signs are not affected.)
+- v = 26 looks different: for L in 850..899 a second split on N_4 (window of width 8 around the optimum) gives z = -1.4e-7 (`split2.py`). One window only, not a proof, and no use for m(5) >= 44 while v = 23, 24, 25 are open.
