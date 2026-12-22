@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: ["22_1376", "22_1501", "23_1101", "23_1176"]
+        case: ["24_901", "24_1251"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
