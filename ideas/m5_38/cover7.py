@@ -52,9 +52,11 @@ class CovM(CovQ):
             tv=np.zeros(N+1); m=0.
             if MARG and R is not None and lim is not None and lim<np.inf:
                 f=MARG*lim/max(1e-300,R[0]); m=MARG*lim; tv=f*R[1]
-            ta=time.time(); q,lam,ni=qpb(A,c,tv[tt]/nr,scale=min(1.,max(1e-4,np.linalg.norm(q))),gap=GAP); p=q*s.wt/s.sc; ob=p@e; it+=1; lim=-ob+m if ob+m<0 or m==0 else lim*.7
+            ta=time.time(); sc_=min(1.,max(1e-6,np.linalg.norm(q))); q,lam,ni=qpb(A,c,tv[tt]/nr,scale=sc_,gap=GAP)
+            while np.linalg.norm(q)<.2*sc_ and sc_>1e-6: sc_=max(1e-6,min(np.linalg.norm(q),.1*sc_)); q,lam,ni=qpb(A,c,tv[tt]/nr,scale=sc_,gap=GAP)
+            p=q*s.wt/s.sc; ob=p@e; it+=1; lim=-ob+m if ob+m<0 or m==0 else lim*.7
             tb=time.time(); X,vv=s.price(p,0.,full=False); raw=vv*s.norm(X); cost,rp=repair(s,e,X,raw) if len(X) else (0.,0*p)
-            if best is None or ob+cost<best[0]: best=(ob+cost,p,lim)
+            if best is None or ob+cost<best[0]: best=(ob+cost,p,lim); s.need=np.zeros(N+1); np.maximum.at(s.need,X.sum(1).astype(int),-raw)
             if verbose: print(f"     it {it} rows {len(A)} p.e {ob:.3e} margin {m:.2e} bad {len(X)} repaired {ob+cost:.3e} qp {ni} {tb-ta:.1f}s price {time.time()-tb:.1f}s big {int((X.sum(1)>s.n0).sum())} new {len(A)-na} [{time.time()-t0:.0f}s]",flush=True)
             if cost>0 and np.isfinite(cost):
                 val=rp_t(s,rp); cu=max(cost,1e-300); R=(1.,val/cu) if R is None else (1.,.6*R[1]+.4*val/cu)
@@ -72,4 +74,4 @@ def rp_t(s,rp):
 if __name__=="__main__":
     import pickle; from l19 import Drv
     v,K=int(sys.argv[1]),int(sys.argv[2]); q0=pickle.load(open(sys.argv[3],"rb")); D=Drv(v,K,1); T0=D.x0*D.M.col; T=np.maximum(q0["x"],0)*D.M.col
-    C=CovM(D.M,3,None,ref=T0,n0=8); b=C.cut(T,verbose=True,tmax=float(sys.argv[4])); print("best repaired",b[0],"limit",b[2])
+    C=CovM(D.M,3,None,ref=T0,n0=8); C.pool=np.load(sys.argv[5]) if len(sys.argv)>5 else None; b=C.cut(T,verbose=True,tmax=float(sys.argv[4])); print("best repaired",b[0],"limit",b[2])

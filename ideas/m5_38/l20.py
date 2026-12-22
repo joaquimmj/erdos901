@@ -18,7 +18,7 @@ def staged(C,p,tag,nt,lim,e,top):
     """growing totals; stops when the repair already costs too much.  returns (repair cost, repair, violators, total reached)"""
     ob=p@e; full=min(top,C.Nt); B=[]
     for n in [q for q in (12,15,18,21,24) if q<full]+[full]:
-        need,bad=exact2(C,p,tag,nt,n); B.append(bad[rng.choice(len(bad),min(len(bad),3000),replace=False)] if len(bad) else bad); cost,r=repair_need(C,e,need)
+        need,bad=exact2(C,p,tag,nt,n); B.append(bad[rng.choice(len(bad),min(len(bad),3000),replace=False)] if len(bad) else bad); cost,r=repair_need(C,e,np.maximum(need,C.need))
         if ob+cost>-.25*lim: break
     return cost,r,np.vstack(B),n
 rng=np.random.default_rng(1)
