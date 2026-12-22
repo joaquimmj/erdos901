@@ -1,0 +1,20 @@
+name: verify-m5-43
+# Independent replay of the 20 exact certificates (42 edges, v = 17..29) on a clean machine.
+on:
+  push:
+    branches: ["m5-ge-43"]
+    paths: ["ideas/m5_43/certs/**", "ideas/m5_43/*.py", "ideas/m5_43/*.cpp", ".github/workflows/verify43.yml"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: tests of the new parts
+        run: cd ideas/m5_43 && python3 test_branch.py && python3 test_pairs.py
+      - name: check all certificates
+        run: cd ideas/m5_43 && sha256sum check42.py cover42.cpp SPEC42.md certs/*.json && time python3 -I check42.py --threads 4 certs/c_*_42*.json

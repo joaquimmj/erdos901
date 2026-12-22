@@ -1,0 +1,1 @@
+Scripts of the adversarial reviews, kept as evidence (`SCRATCH` stands for the working folder, so paths must be adapted): `pairs/` pair-counting condition 3.6 (iii); `math/`, `code/` case split, rows and checker; `independent/` second evaluator and second enumeration of the cover rows, written from SPEC42.md alone.
