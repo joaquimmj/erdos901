@@ -9,11 +9,11 @@ L = sum over the pairs of vertices of codegree^2, an integer in 0..18490 (SPEC43
 | 17, 18, 19, 27, 28, 29 | everything | |
 | 20 | L <= 1250 | L >= 1251: running |
 | 21 | L <= 1250 | L >= 1251: running |
-| 22 | (L <= 1050 excluded in floating point only) | L >= 1051: running |
-| 23 | L <= 900 (L >= 1501 excluded in floating point only) | 901..1500: z up to 1.8e-6 |
+| 22 | L <= 1050 | L >= 1051: running |
+| 23 | L <= 900 and L >= 1501 | 901..1500: z up to 1.8e-6 |
 | 24 | L <= 900 and L >= 1501 | 901..1500: z up to 1.8e-6 (1251..1500 running) |
-| 25 | L >= 1251 | 0..1250: z up to 9e-7 |
-| 26 | 1051 <= L <= 1500 (L >= 1501 excluded in floating point only) | 800..949: z about 1e-7 |
+| 25 | L >= 1251 (L <= 800 excluded in floating point only) | 801..1250: z up to 9e-7; with three cover sizes and weighted pair counting still 3.8e-7 on 801..900 |
+| 26 | L >= 1051 (700..799 and 950..1049 excluded in floating point only) | 800..949: z about 1e-7; L < 700 not run separately |
 
 z > 0 only means that this relaxation cannot exclude the case. It does not say that a hypergraph exists.
 
