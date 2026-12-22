@@ -28,7 +28,7 @@ def lp(S,c):
 def convert(fn,ordr=0,covering=None,eps=None,rmin=None):
     P=pickle.load(open(fn,"rb")); v,K=P["v"],P["K"];  covering=v!=17 if covering is None else covering; import l11,l14; cb=os.path.basename(fn).startswith("cb"); D=(l11 if cb else l14).Drv(v,K,1,Rmax=P["Rmax"]); D.act=P["act"]; D.blocks(D.x0); n0=len(D.names); assert n0+len((P.get("pp") or {"V":[]})["V"])==len(P["names"]) and all(a[0]==b[0] and np.allclose(a[1],b[1]) for a,b in zip(D.names,P["names"]))
     raw=D.P.blk+D.L.blk+([] if cb else D.N.blk+D.G1.blk); M=D.M; S=Space(v,K); S.ubf=np.array(S.ub,float); S.sig=S.L[3]; S.Ex=np.array([S.eq(q) for q in S.sig],float)*S.ubf; S.Es=np.abs(S.Ex).max(1); S.Ex/=S.Es[:,None]; kd=(float(K))**S.d; y,Y=P["dual"]; nb=int(P["act"].sum()); rmin=abs(P["bound"])/2/len(y) if rmin is None else rmin; eps=abs(P["bound"])/2e6 if eps is None else eps; terms=[]      # (family, json object, float weight, float form in x, extra)
-    S.branch=[int(z) for z in P["br"]] if P.get("br") else None
+    S.branch=[int(z) for z in P["br"]] if P.get("br") else None; S.branch4=[int(z) for z in P["br4"]] if P.get("br4") else None
     say(f"v={v} {os.path.basename(fn)}: {len(y)} rows, {len(Y)} blocks")
     def add(fam,obj,w,form=None):
         if form is None: form=S.row(obj).astype(float)
@@ -36,6 +36,8 @@ def convert(fn,ordr=0,covering=None,eps=None,rmin=None):
     lost=0.
     for (t,j,f),q in zip(P.get("brf",[]),y[len(y)-len(P.get("brf",[])):]):
         if q>=rmin: add("br",{"f":"br","t":t,"j":j},q/f)
+    for (i,j,f),q in zip(P.get("spf",[]),y[len(y)-len(P.get("spf",[])):]):
+        if q>0: add("sp",{"f":"sp","p":i,"q":j},q/f)
     for tag,q in zip(D.tag[P["act"]],y[:nb]):
         kind=tag.split(":")[0]
         if q<rmin: lost+=q; continue
@@ -110,7 +112,7 @@ def export(S,terms,covering,out,bits=170):      # the pp vectors have 30 bits, s
         if not w: continue
         if isinstance(o,tuple): bl.setdefault(o[0],[]).append([w,o[1]])
         else: rows.append({**o,"y":w})
-    C=dict(format=f"m5-{S.K}/1",v=S.v,K=S.K,covering=covering,**({"branch":S.branch} if S.branch else {}),eq=[],rows=rows,blocks=[{**json.loads(k),"Y":Y} for k,Y in bl.items()]); v0,c,part=evaluate(C,S,detail=True); two=2**bits; mu=[0]*len(S.sig)
+    C=dict(format=f"m5-{S.K}/1",v=S.v,K=S.K,covering=covering,**({"branch":S.branch} if S.branch else {}),**({"branch4":S.branch4} if S.branch4 else {}),eq=[],rows=rows,blocks=[{**json.loads(k),"Y":Y} for k,Y in bl.items()]); v0,c,part=evaluate(C,S,detail=True); two=2**bits; mu=[0]*len(S.sig)
     for it in range(3):                                              # refine mu: the LP is solved again on the exact residual
         cur=np.array([float(x/two) for x in c],float)*S.ubf; _,m=lp(S,cur); best=None
         for sg in(1,-1):

@@ -1,7 +1,7 @@
 # m(5) >= 44: mathematical specification of the certificates (K = 43)
 
 Status: a statement of what has to be checked, not a claim that it was. The certificates are in certs/, the checker is check43.py; README.md says which of them were accepted.
-The text is that of SPEC41.md (the proof for forty-one edges) with 43 in place of the edge number there, and three additions: conditions (iii) and (iv) in 3.6, and the case split of 1.5 with its rows 3.8, and the square blocks 4.7. Sections 8 and 9 of SPEC41.md (history of the 41-edge duals) are left out.
+The text is that of SPEC41.md (the proof for forty-one edges) with 43 in place of the edge number there, and three additions: conditions (iii) and (iv) in 3.6, and the case split of 1.5 with its rows 3.8 and 3.9, and the square blocks 4.7. Sections 8 and 9 of SPEC41.md (history of the 41-edge duals) are left out.
 
 Conventions. K = 43. (u)_n = u(u-1)...(u-n+1), (u)_0 = 1. C(n,k) = 0 unless 0 <= k <= n. 0^0 = 1. ceil, floor on rationals.
 Indices of vertices, regions, positions, edges start at 0. "Mono" = contained in one colour class.
@@ -33,7 +33,10 @@ its degree is 0. So the certificate for v = 17 must not use covering. A certific
      L(H) = sum over the ordered pairs (e,e') of edges, e = e' allowed, of c(|e∩e'|)   ( = sum over the pairs of vertices of codeg^2 ).
 L(H) is an integer and 0 <= L(H) <= 10 K^2 = 18490, because 0 <= c(i) <= c(5) = 10. A certificate may carry the field "branch": [a,b], integers 0 <= a <= b; it then only excludes the counterexamples (on v vertices, with
 the flag `covering` as before) that have a <= L(H) <= b. Only such a certificate may use the rows of 3.8. A certificate without the field excludes all of them, like "branch": [0,18490].
-In 1.4 a value of v may be served by several certificates, if every integer 0, 1, ..., 18490 lies in the interval of one accepted certificate for this v.
+*Second integer.* N_4(H) = number of ordered pairs of edges (e,e') with |e∩e'| = 4, an integer with 0 <= N_4(H) <= K^2 = 1849. A certificate with "branch": [a,b] may also carry "branch4": [c,d], integers 0 <= c <= d; it then only excludes
+the counterexamples with a <= L(H) <= b AND c <= N_4(H) <= d. Only such a certificate may use the rows of 3.9. Without the field: like "branch4": [0,1849]. So every certificate excludes a rectangle of pairs (L, N_4), and an order v is
+excluded when the rectangles of its accepted certificates contain every pair of integers of [0,18490] x [0,1849].
+In 1.4 a value of v may be served by several certificates, if every pair of integers of [0,18490] x [0,1849] lies in the rectangle of one accepted certificate for this v.
 (Why it helps: the unknowns T of section 2 satisfy linear and semidefinite conditions, so an average of the T of several hypergraphs satisfies them too; for one hypergraph L is one number, and 3.8 says so.)
 
 ---------------------------------------------------------------------------------------------------------------------
@@ -175,6 +178,12 @@ Row = sum over e0 of (upper bound - 1) >= 0. Bits e_0 = e0, e_1 = f, e_2 = e1 (r
      t = 1, j >= 0:    phi_4(m) = c(i)[k=j],       phi_2(m) = -a[i=j].        t = 2, j >= 0:   phi_4(m) = -c(i)[k=j],       phi_2(m) = b[i=j].
   JSON {"f":"br","t":t,"j":j,"y":num}
 
+**3.9 sp (p, q)**, only in a certificate with "branch": [a,b] and "branch4": [c,d] (1.5). 0 <= p <= 3, p < q <= 9. With the ten numbers
+     g_0 = L-a,   g_1 = b-L,   g_2 = N_4-c,   g_3 = d-N_4,   g_{4+j} = N_j  (j = 0..5),      all >= 0 for the hypergraphs of the case,
+  the value is g_p g_q >= 0. Each g is an affine form g = alpha + sum_{i=0..5} alpha_i N_i with L = sum_i c(i) N_i, c(i) = i(i-1)/2. If g_q = beta + sum beta_i N_i, then with i = |e_0∩e_1|, k = |e_2∩e_3| as in 3.8 (all ordered quadruples, repetitions allowed):
+     phi_4(m) = alpha_i beta_k,      phi_2(m) = alpha beta_i + beta alpha_i,      phi_0 = alpha beta.
+  JSON {"f":"sp","p":p,"q":q,"y":num}
+
 ---------------------------------------------------------------------------------------------------------------------
 ## 4. Square blocks
 
@@ -228,7 +237,7 @@ For 4-types in A and G1: e_0,e_1 fixed pair, J = e_2, L = e_3; for a region q = 
 
 One JSON file per v, or per case of 1.5. num = integer or string "p/q" (or decimal string), read exactly; JSON floats are refused.
 
-    { "format":"m5-43/1", "v":int, "K":43, "covering":true|false,   (optional: "branch":[a,b], see 1.5)
+    { "format":"m5-43/1", "v":int, "K":43, "covering":true|false,   (optional: "branch":[a,b], and with it "branch4":[c,d], see 1.5)
       "eq":     [ [[8 ints: ordered 3-type sigma], num mu], ... ],                        mu of any sign
       "rows":   [ row objects of section 3 ],                                             every y >= 0
       "blocks": [ {block fields of section 4, "Y":[ [num omega, [[key,int z],...]], ... ]} ] }      every omega >= 0
@@ -263,8 +272,8 @@ Overflow: with 64-bit integers check first that sum |coef| * N^deg < 2^62. That 
 2. Refuse: floats, negative y or omega, malformed types (wrong sums, negative sizes), zero denominators (a_r = 0 in D; a_r(a_t-[r=t]) = 0 in C; d_q = 0 or size_q = 0 for q in R; 2n_q > d_q; z_q > D_q in path), h outside 1..3 in cov, k outside 1..4 or L < 0 in ord, k outside 1..4 in pp, both [i,d] and [i,d*] in one vector of pp, unknown "f", unknown fields.
 3. covering = false: refuse C, D, cov, loc mode 1. For v = 17 require covering = false.
 4. cov: the enumeration of section 6 for every row with y > 0.
-5. Final theorem only if v = 17,18,...,29 are all accepted: for each v the intervals of the accepted files (the interval is [0,18490] for a file without "branch") contain every integer from 0 to 18490.
-6. "br" rows: refuse them in a file without "branch"; refuse a branch that is not a pair of integers 0 <= a <= b.
+5. Final theorem only if v = 17,18,...,29 are all accepted: for each v the rectangles [a,b] x [c,d] of the accepted files ([0,18490] for a file without "branch", [0,1849] for a file without "branch4") contain every pair of integers of [0,18490] x [0,1849].
+6. "br" rows: refuse them in a file without "branch"; refuse a branch that is not a pair of integers 0 <= a <= b. "sp" rows: refuse them in a file without "branch4"; refuse "branch4" in a file without "branch", and one that is not a pair of integers 0 <= c <= d.
 
 ---------------------------------------------------------------------------------------------------------------------
 ## 8. Test vectors

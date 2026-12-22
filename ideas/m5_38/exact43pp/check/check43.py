@@ -707,7 +707,7 @@ def region_set(x, what):
     return tuple(sorted(R))
 
 
-ROW_FIELDS = {"P": "a c", "D": "a r", "C": "a r", "dist": "m", "path": "i b w", "cov": "h s p", "ord": "k G L1 L2 kind", "br": "t j"}
+ROW_FIELDS = {"P": "a c", "D": "a r", "C": "a r", "dist": "m", "path": "i b w", "cov": "h s p", "ord": "k G L1 L2 kind", "br": "t j", "sp": "p q"}
 BLOCK_FIELDS = {"A": "d R", "B0": "", "B1": "", "loc": "s e R mode", "G1": "d n", "panel": "h s", "pp": "k"}
 
 
@@ -764,7 +764,11 @@ def read_row(X, o, cov, branch, what):
     if f == "br":
         need(branch is not None, what + ": the certificate has no branch")
         t = integer(o["t"], what, 0, 2)
-        return y, row_br(X, t, integer(o["j"], what, -1, 5 if t else -1), *branch)
+        return y, row_br(X, t, integer(o["j"], what, -1, 5 if t else -1), *branch[:2])
+    if f == "sp":
+        need(branch is not None and len(branch) == 4, what + ": the certificate has no branch4")
+        p = integer(o["p"], what, 0, 3)
+        return y, row_sp(X, p, integer(o["q"], what, p + 1, 9), branch)
     k = integer(o["k"], what, 1, 4)
     G = integer(o["G"], what, 1, 10 ** 4)
 
@@ -855,6 +859,23 @@ def read_block(X, o, cov, what):
     return f, par, den, Z
 
 
+def split_form(k, branch):
+    """3.9: g_k as (constant, [coefficients of N_0..N_5])"""
+    a, b, c, d = branch
+    L, unit = [i * (i - 1) // 2 for i in range(6)], lambda j: [int(i == j) for i in range(6)]
+    return [(-a, L), (b, [-x for x in L]), (-c, unit(4)), (d, [-x for x in unit(4)])][k] if k < 4 else (0, unit(k - 4))
+
+
+def row_sp(X, p, q, branch):
+    """3.9: g_p g_q"""
+    (a, A), (b, B) = split_form(p, branch), split_form(q, branch)
+    yield (), a * b
+    for m in X.types[2]:
+        yield m, a * B[m[3]] + b * A[m[3]]
+    for m in X.types[4]:
+        yield m, A[m[3] + m[7] + m[11] + m[15]] * B[sum(m[12:])]
+
+
 def fold_rows(X, rows, c):
     for y, form in rows:
         for m, coef in form:
@@ -934,6 +955,9 @@ def check(path):
     if type(cert) is dict and "branch" in cert:
         branch = ints(cert.pop("branch"), 2, "branch", 0)
         need(branch[0] <= branch[1], "branch: empty interval")
+        if "branch4" in cert:
+            branch += ints(cert.pop("branch4"), 2, "branch4", 0)
+            need(branch[2] <= branch[3], "branch4: empty interval")
     fields(cert, ["format", "v", "K", "covering", "eq", "rows", "blocks"], "certificate")
     need(is_int(cert["K"]) and cert["K"] == EDGES, "K must be %d" % EDGES)
     need(cert["format"] == "m5-%d/1" % EDGES, "unknown format")
@@ -946,14 +970,24 @@ def check(path):
     return v, cov, branch, evaluate(X, cert, cov, branch)
 
 
-def gap(iv):
-    """smallest integer of 0..10 K^2 outside the union of the intervals, or None"""
+def gap(iv, top=10 * EDGES ** 2):
+    """smallest integer of 0..top outside the union of the intervals, or None"""
     x = 0
     for a, b in sorted(iv):
         if a > x:
             break
         x = max(x, b + 1)
-    return x if x <= 10 * EDGES ** 2 else None
+    return x if x <= top else None
+
+
+def hole(cells):
+    """a pair (L, N_4) of [0, 10 K^2] x [0, K^2] outside all rectangles (a, b, c, d), or None; the set of rectangles that meet a line L = x changes only at the points x tried here"""
+    for x in sorted({0} | {r[0] for r in cells} | {r[1] + 1 for r in cells}):
+        if x <= 10 * EDGES ** 2:
+            y = gap([r[2:] for r in cells if r[0] <= x <= r[1]], EDGES ** 2)
+            if y is not None:
+                return x, y
+    return None
 
 
 def main(argv):
@@ -968,9 +1002,9 @@ def main(argv):
         name = os.path.basename(path)
         try:
             v, cov, branch, val = check(path)
-            head = "v=%d covering=%s%s VALUE%s=%.6e" % (v, str(cov).lower(), "" if branch is None else " %d<=L<=%d" % branch, "" if val.denominator > 10 ** 12 else "=%s" % val, val)
+            head = "v=%d covering=%s%s VALUE%s=%.6e" % (v, str(cov).lower(), "" if branch is None else " %d<=L<=%d" % branch[:2] + (" %d<=N4<=%d" % branch[2:] if branch[2:] else ""), "" if val.denominator > 10 ** 12 else "=%s" % val, val)
             if val < 0:
-                done.setdefault(v, []).append(branch or (0, 10 * EDGES ** 2))
+                done.setdefault(v, []).append((branch or (0, 10 * EDGES ** 2)) + (() if branch and branch[2:] else (0, EDGES ** 2)))
                 print("ACCEPTED %s: %s < 0" % (name, head), flush=True)
                 continue
             why = head + " is not negative"
@@ -980,9 +1014,9 @@ def main(argv):
             why = "%s: %s" % (type(e).__name__, e)
         bad += 1
         print("REJECTED %s: %s" % (name, why), flush=True)
-    missing = [v for v in range(17, 30) if gap(done.get(v, [])) is not None]
+    missing = [v for v in range(17, 30) if hole(done.get(v, [])) is not None]
     if missing:
-        print("THEOREM NOT PROVED: v not (or not completely) excluded: %s" % ", ".join("%d (L = %d)" % (v, gap(done[v])) if v in done else str(v) for v in missing))
+        print("THEOREM NOT PROVED: v not (or not completely) excluded: %s" % ", ".join("%d (L = %d, N4 = %d)" % ((v,) + hole(done[v])) if v in done else str(v) for v in missing))
     elif bad:
         print("THEOREM: v = 17..29 all accepted, but %d file(s) rejected" % bad)
     else:

@@ -3,7 +3,7 @@ Blocks are vectorised over all ordered types with integer numerators over one co
 The positivity test of the cover polynomials is in mk41.py (posall), not here."""
 import sys,os,json; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"..")); import numpy as np
 from ref41 import *; from functools import lru_cache; from collections import defaultdict
-FIELDS={"P":"a c","D":"a r","C":"a r","dist":"m","path":"i b w","cov":"h s p","ord":"k G L1 L2 kind","br":"t j","A":"d R","B0":"","B1":"","loc":"s e R mode","G1":"d n","panel":"h s","pp":"k"}
+FIELDS={"P":"a c","D":"a r","C":"a r","dist":"m","path":"i b w","cov":"h s p","ord":"k G L1 L2 kind","br":"t j","sp":"p q","A":"d R","B0":"","B1":"","loc":"s e R mode","G1":"d n","panel":"h s","pp":"k"}
 def num(x):
     if type(x) not in(int,str): raise ValueError("inexact number")
     return Q(x)
@@ -205,10 +205,13 @@ class Space:
                 g,z=(1,a) if r["t"]==1 else (-1,b)
                 q4,q2,q0=(None,[g*x for x in cc],-g*z) if j<0 else ([[g*x*y for y in e] for x in cc],[-g*z*y for y in e],0)
             c=s.fold(lambda m: q2[m[3]],s.L[2]); c=c+(s.fold(lambda m: q4[m[3]+m[7]+m[11]+m[15]][m[12]+m[13]+m[14]+m[15]],s.L[4]) if q4 else 0); c[s.one]+=Q(q0,s.K); return c
+        if f=="sp":                                                  # product of two of L-a, b-L, N_4-c, d-N_4, N_0..N_5
+            (a,b),(c0,d0)=s.branch,s.branch4; cc=np.array([0,0,1,3,6,10]); E=np.eye(6,dtype=int); G=[(-a,cc),(b,-cc),(-c0,E[4]),(d0,-E[4])]+[(0,e) for e in E]; assert 0<=r["p"]<=3 and r["p"]<r["q"]<=9; (x,u),(y,w)=G[r["p"]],G[r["q"]]; u,w=u.tolist(),w.tolist()
+            c=s.fold(lambda m: x*w[m[3]]+y*u[m[3]],s.L[2])+s.fold(lambda m: u[m[3]+m[7]+m[11]+m[15]]*w[m[12]+m[13]+m[14]+m[15]],s.L[4]); c[s.one]+=Q(x*y,s.K); return c
         raise ValueError(f)
 def evaluate(C,S=None,detail=False):
     """exact c and VALUE"""
-    assert C["format"]==f"m5-{C['K']}/1" and set(C)<={"format","v","K","covering","eq","rows","blocks","branch"}; S=S or Space(C["v"],C["K"]); S.branch=C.get("branch"); c=np.array([Q(0)]*S.N,object); part=defaultdict(lambda: 0); cov=C["covering"]; assert S.v!=17 or not cov
+    assert C["format"]==f"m5-{C['K']}/1" and set(C)<={"format","v","K","covering","eq","rows","blocks","branch","branch4"}; S=S or Space(C["v"],C["K"]); S.branch=C.get("branch"); S.branch4=C.get("branch4"); c=np.array([Q(0)]*S.N,object); part=defaultdict(lambda: 0); cov=C["covering"]; assert S.v!=17 or not cov
     for r in C["rows"]+C["blocks"]:
         assert set(r)-({"w"} if r["f"]=="cov" else set())=={"f"}|set(FIELDS[r["f"]].split())|({"Y"} if r["f"] in("A","B0","B1","loc","G1","panel","pp") else {"y"})
         if not cov: assert r["f"] not in("C","D","cov") and not(r["f"]=="loc" and r["mode"]==1),"covering"
