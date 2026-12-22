@@ -37,6 +37,16 @@ Full statements and proofs: `SPEC41.md`.
 
 The margins are small for v = 24 and 25, but the arithmetic is exact, so size does not matter for validity. Only v = 25 uses rows with exp and ln; the checker bounds them with rational numbers rounded in the safe direction.
 
+## What was checked, and what was not
+
+- The producer and the checker give the same exact fraction for 12 of the 13 orders; for v = 25 they differ by 1e-28 in relative size (rounding of exp and ln).
+- Replayed on two machines: macOS arm64 (Python 3.9, clang) and Linux x86-64 (Python 3.12, gcc; workflow `verify-m5-42`).
+- Two separate adversarial passes (by AI agents), one on the mathematics and one on the program, found no error. The combined coefficients were recomputed from the definitions on all 1062 types
+  for v = 24 and 25 and on samples for the other orders. 52 of 55 deliberate errors in the checker were detected; the other 3 change nothing in these certificates.
+- Every row and block was evaluated on real non-2-colourable hypergraphs (51 edges or more): never negative.
+- For v = 26 to 29, separate certificates made with other code (branch `papers-polish`, `ideas/four_sdp`) are also accepted by their own exact checker.
+- **Not done:** review by a mathematician, formal proof. The full positivity test for v = 23 (1.2e10 vectors per polynomial) rests on two C++ programs, `cover41.cpp` and `solver/posall.cpp`.
+
 ## Files
 
 `check41.py`, `cover41.cpp` checker; `test_check41.py` its tests; `certs/` certificates; `make/` producer and its own evaluator; `solver/` floating-point search (needs the scripts of `../m5_38`).
