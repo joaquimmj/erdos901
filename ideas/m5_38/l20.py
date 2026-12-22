@@ -38,7 +38,11 @@ if __name__=="__main__":
     BR=tuple(int(z) for z in os.environ["BR"].split(",")) if os.environ.get("BR") else None; BF=__import__("brsolve").brows(D,*BR) if BR else []; tag+=f"_{BR[0]}" if BR else ""      # case a<=L<=b
     OT=1e-9      # order rows: violation threshold at this precision
     say=lambda *a: print(f"v={v} K={K}",*a,f"[{time.time()-t0:.0f}s]",flush=True); q=pickle.load(open(sys.argv[4],"rb")); D.act=q["act"] if len(q["act"])==len(D.act) else D.act; T0=D.x0*D.M.col
-    h3=os.environ.get("H3")=="1"; same=q.get("K",K)==K; g=[i for i,a in enumerate(q["info"]) if same and a[0]!="ord" and (q.get("proved") or not a[0].startswith("cov"))]; D.cuts=[q["cuts"][i] for i in g]; D.info=[q["info"][i] for i in g]
+    # SPECONLY: rows without a specification (integrality, I, T, F, CC, DD, two-blocker paths) are never used, so that the dual converts to an exact certificate
+    good=np.array([z.split(":")[0] in("P","C","D") for z in D.tag]) if os.environ.get("SPECONLY")=="1" else np.ones(len(D.tag),bool); D.base,D.tag,D.act=D.base[good],D.tag[good],D.act[good].copy()
+    def fullact(z): f=np.zeros(len(good),bool); f[good]=z; return f
+    if not good.all(): D.I.cuts=lambda T: ([],None); D.H2.cuts=lambda T: []; q["act"]=D.act
+    h3=os.environ.get("H3")=="1"; same=q.get("K",K)==K; g=[i for i,a in enumerate(q["info"]) if same and a[0]!="ord" and (good.all() or a[0] in("path","dist","cov","cov3")) and (q.get("proved") or not a[0].startswith("cov"))]; D.cuts=[q["cuts"][i] for i in g]; D.info=[q["info"][i] for i in g]
     x=(q["x"] if "x" in q else D.ns[0]+D.ns[1]@q["wv"]) if same else D.x0; CV=[]
     for a in os.environ.get("COV","1,0 2,0").split():
         h,s=map(int,a.split(",")); c=Cov(D.M,h,s or None,ref=T0); c.w=weight(c)
@@ -85,9 +89,9 @@ if __name__=="__main__":
                     full.add(p.tobytes())
                 done=not new
             done=done or all(a[2].tobytes() in full for a,yy in zip(D.info,yc) if a[0]=="cov3" and yy>1e-9*yc.max())
-            if done: pickle.dump(dict(v=v,K=K,w=1,Rmax=2,xb=XB,br=BR,brf=BF,jw={z.s:list(z.J.W) for z in C3S if hasattr(z,'J')},act=D.act.copy(),cuts=D.cuts,info=D.info,names=D.names,U=P.U,sb=20.,dual=R["dual"],wv=R["w"],bound=R["bound"]),open(sys.argv[5],"wb"))
+            if done: pickle.dump(dict(v=v,K=K,w=1,Rmax=2,xb=XB,br=BR,brf=BF,jw={z.s:list(z.J.W) for z in C3S if hasattr(z,'J')},act=fullact(D.act),cuts=D.cuts,info=D.info,names=D.names,U=P.U,sb=20.,dual=R["dual"],wv=R["w"],bound=R["bound"]),open(sys.argv[5],"wb"))
             else: best=0.
-        hist.append(zl); pickle.dump(dict(v=v,K=K,x=x,act=D.act,cuts=D.cuts,info=D.info,proved=1),open(sys.argv[5]+".st","wb"))
+        hist.append(zl); pickle.dump(dict(v=v,K=K,x=x,act=fullact(D.act),cuts=D.cuts,info=D.info,proved=1),open(sys.argv[5]+".st","wb"))
         if len(hist)>6 and max(hist[-5:])-min(hist[-5:])<1e-3*abs(zl):
             if zl>-3e-7 or eased: break
             TG=.6*abs(zl); eased=True; hist=[]; best=0.; say(f"  plateau: target lowered to {TG:.1e}"); continue          # the next bound triggers the full check

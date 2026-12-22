@@ -13,16 +13,30 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { v: 20, K: 43, a: 0, b: 900, iv: 0 }
-          - { v: 20, K: 43, a: 901, b: 1050, iv: 0 }
-          - { v: 20, K: 43, a: 1051, b: 1250, iv: 0 }
-          - { v: 20, K: 43, a: 1251, b: 1500, iv: 0 }
-          - { v: 20, K: 43, a: 1501, b: 18490, iv: 0 }
-          - { v: 22, K: 43, a: 0, b: 900, iv: 0 }
-          - { v: 22, K: 43, a: 901, b: 1050, iv: 0 }
-          - { v: 22, K: 43, a: 1051, b: 1250, iv: 0 }
-          - { v: 22, K: 43, a: 1251, b: 1500, iv: 0 }
-          - { v: 22, K: 43, a: 1501, b: 18490, iv: 0 }
+          - { v: 26, K: 43, a: 0, b: 800, iv: 0 }
+          - { v: 26, K: 43, a: 801, b: 850, iv: 0 }
+          - { v: 26, K: 43, a: 851, b: 900, iv: 0 }
+          - { v: 26, K: 43, a: 901, b: 950, iv: 0 }
+          - { v: 26, K: 43, a: 951, b: 1050, iv: 0 }
+          - { v: 25, K: 43, a: 0, b: 800, iv: 0 }
+          - { v: 25, K: 43, a: 801, b: 850, iv: 0 }
+          - { v: 25, K: 43, a: 851, b: 900, iv: 0 }
+          - { v: 25, K: 43, a: 901, b: 950, iv: 0 }
+          - { v: 25, K: 43, a: 951, b: 1000, iv: 0 }
+          - { v: 25, K: 43, a: 1001, b: 1060, iv: 0 }
+          - { v: 25, K: 43, a: 1061, b: 1120, iv: 0 }
+          - { v: 25, K: 43, a: 1121, b: 1180, iv: 0 }
+          - { v: 25, K: 43, a: 1181, b: 1250, iv: 0 }
+          - { v: 24, K: 43, a: 0, b: 900, iv: 0 }
+          - { v: 24, K: 43, a: 901, b: 940, iv: 0 }
+          - { v: 24, K: 43, a: 941, b: 980, iv: 0 }
+          - { v: 24, K: 43, a: 1401, b: 1450, iv: 0 }
+          - { v: 24, K: 43, a: 1451, b: 1500, iv: 0 }
+          - { v: 23, K: 43, a: 901, b: 940, iv: 0 }
+          - { v: 23, K: 43, a: 941, b: 980, iv: 0 }
+          - { v: 23, K: 43, a: 981, b: 1020, iv: 0 }
+          - { v: 23, K: 43, a: 1401, b: 1450, iv: 0 }
+          - { v: 23, K: 43, a: 1451, b: 1500, iv: 0 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,7 +48,7 @@ jobs:
           bash ideas/m5_38/run43.sh ${{ matrix.v }} ${{ matrix.K }} ${{ matrix.a }} ${{ matrix.b }} ${{ matrix.iv }} 2>&1 | tee ideas/m5_38/log_${{ matrix.v }}.txt
       - name: keep results
         if: always()
-        run: cd ideas/m5_38 && mkdir -p out && cp log_*.txt out/ && (cp g4/cl_* g4/pool3_* g4/jw_* out/ || true) && ls -la out
+        run: cd ideas/m5_38 && mkdir -p out && cp log_*.txt out/ && (cp g4/cl_* g4/c_*.json g4/pool3_* g4/jw_* out/ || true) && ls -la out
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "m43-v${{ matrix.v }}-a${{ matrix.a }}-iv${{ matrix.iv }}", path: ideas/m5_38/out/, retention-days: 14 }
