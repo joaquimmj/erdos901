@@ -102,7 +102,7 @@ def convert(fn,ordr=0,covering=None,eps=None,rmin=None):
         if len(set(fam))>1: print(f"      without {f}: {lp(S,F[fam!=f].sum(0))[0]:.2e}",end="")
     print()
     return S,terms,covering
-def export(S,terms,covering,out,bits=100):
+def export(S,terms,covering,out,bits=170):      # the pp vectors have 30 bits, so their weights are about 2^-97: 100 bits would round them to 0
     """integers: every weight times 2^bits; the equality multipliers are recomputed for the rounded weights"""
     rows=[]; bl={}
     for fam,o,w,_ in terms:

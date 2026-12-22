@@ -4,6 +4,7 @@ on:
   push:
     branches: ["m5-ge-43"]
     paths: ["ideas/m5_43/next43/certs/**", "ideas/m5_43/next43/*.py", "ideas/m5_43/next43/*.cpp", ".github/workflows/verify43next.yml"]
+concurrency: { group: verify-next, cancel-in-progress: true }
 permissions:
   contents: read
 jobs:

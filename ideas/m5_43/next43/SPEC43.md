@@ -133,7 +133,7 @@ free set (nonempty, since h < 5) is mono. Its class is U (a subset of {0..h-1} w
   phi_r(m) for k = (c_1..c_r): (edge e_{i-1} has class c_i.) For t = 0..h-1 let u_t = {i-1 : free vertex t belongs to class c_i}; weight w = product over t of the current m_{u_t}, m_{u_t} decreased by 1 after each factor (0 if it is 0).
   Let m' be what remains, "blue" = set of edges with c_i >= 2^h. If some m'_u > 0 with u containing both a blue and a not blue edge: 0. red = sum of m'_u over u nonempty without blue edge. Then
      phi_r(m) = w * C(m'_0, s-red) / ( (v)_h * C(v-h, s) ),  for r = 0: phi_0 = p_().
-  JSON {"f":"cov","h":h,"s":s,"p":[[[c_1..c_r],num],...],"w":[[L integers],...],"y":num}   (N is recomputed, never read; "w" may be absent.)
+  JSON {"f":"cov","h":h,"s":s,"p":[[[c_1..c_r],num],...],"w":[[L integers],...],"y":num}   (N is recomputed, never read; "w" may be absent; the checker refuses more than 1000 vectors and entries above 10^6.)
   Families called cov and cov3 in the float runs are h <= 2 and h = 3 of this one.
 
 **3.7 ord (k, G, L1, L2, kind)**, k in {1,2,3,4}. The only family with transcendental numbers; allowed by the format; README.md says whether a certificate uses it.
@@ -232,7 +232,7 @@ One JSON file per v, or per case of 1.5. num = integer or string "p/q" (or decim
       "eq":     [ [[8 ints: ordered 3-type sigma], num mu], ... ],                        mu of any sign
       "rows":   [ row objects of section 3 ],                                             every y >= 0
       "blocks": [ {block fields of section 4, "Y":[ [num omega, [[key,int z],...]], ... ]} ] }      every omega >= 0
-    key = [x0,x1,x2,x3] for A, loc, G1;  int for B0;  [i,part] for B1;  [a,mask] for panel.
+    key = [x0,x1,x2,x3] for A, loc, G1;  int for B0;  [i,part] for B1;  [a,mask] for panel;  [i,[d_1..d_k]] for pp.
 
 **Acceptance.** Fold everything (2.3) into one vector c on the orbits:
    c = sum_rows y * row + sum_blocks sum_l omega_l z_l^T X z_l + sum_sigma mu_sigma EQ[sigma].
@@ -260,7 +260,7 @@ Overflow: with 64-bit integers check first that sum |coef| * N^deg < 2^62. That 
 ## 7. Checklist for the checker (written from this file only)
 
 1. v, K = 43, flag; dmin = ceil((v-1)/4), N, orbits, lift, d(o), all ordered types: recomputed. Check the counts of 2.6.
-2. Refuse: floats, negative y or omega, malformed types (wrong sums, negative sizes), zero denominators (a_r = 0 in D; a_r(a_t-[r=t]) = 0 in C; d_q = 0 or size_q = 0 for q in R; 2n_q > d_q; z_q > D_q in path), h outside 1..3 in cov, k outside 1..4 or L < 0 in ord, unknown "f", unknown fields.
+2. Refuse: floats, negative y or omega, malformed types (wrong sums, negative sizes), zero denominators (a_r = 0 in D; a_r(a_t-[r=t]) = 0 in C; d_q = 0 or size_q = 0 for q in R; 2n_q > d_q; z_q > D_q in path), h outside 1..3 in cov, k outside 1..4 or L < 0 in ord, k outside 1..4 in pp, both [i,d] and [i,d*] in one vector of pp, unknown "f", unknown fields.
 3. covering = false: refuse C, D, cov, loc mode 1. For v = 17 require covering = false.
 4. cov: the enumeration of section 6 for every row with y > 0.
 5. Final theorem only if v = 17,18,...,29 are all accepted: for each v the intervals of the accepted files (the interval is [0,18490] for a file without "branch") contain every integer from 0 to 18490.
